@@ -1,5 +1,5 @@
 {
-  "name": "10x-astro-starter",
+  "name": "runlog",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -50,7 +50,7 @@
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "supabase": "^2.122.0",
+    "supabase": "^2.122.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1",
     "wrangler": "^4.156.0"

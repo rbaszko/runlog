@@ -26,11 +26,11 @@ Legend:
 
 ## Phase 0 — External accounts & prerequisites (🧑)
 
-- [ ] 🧑 Cloudflare account exists, and its workers.dev subdomain is chosen (Dashboard → Workers & Pages → subdomain). The production URL will be `runlog.<subdomain>.workers.dev`.
-- [ ] 🧑 Create a hosted **Supabase project in an EU region** (Frankfurt, `eu-central-1`). A non-EU region adds a transatlantic round trip on every request, because `src/middleware.ts` calls `auth.getUser()` on every request.
-- [ ] 🧑 Note the Supabase **Project URL** and **anon/publishable key**. These are `SUPABASE_URL` and `SUPABASE_KEY`. Never use the service_role key: it bypasses RLS.
-- [ ] 🧑 The GitHub repo is pushed, and the user has admin rights on it (needed for the Cloudflare GitHub App install and for branch protection).
-- [ ] 🤖 `npx wrangler --version` reports 4.x. 🧑 `npx wrangler login` is interactive, after which 🤖 `npx wrangler whoami` should show the right account.
+- [x] 🧑 Cloudflare account exists, and its workers.dev subdomain is chosen (Dashboard → Workers & Pages → subdomain). The production URL will be `runlog.<subdomain>.workers.dev`.
+- [x] 🧑 Create a hosted **Supabase project in an EU region** (Frankfurt, `eu-central-1`). A non-EU region adds a transatlantic round trip on every request, because `src/middleware.ts` calls `auth.getUser()` on every request.
+- [x] 🧑 Note the Supabase **Project URL** and **anon/publishable key**. These are `SUPABASE_URL` and `SUPABASE_KEY`. Never use the service_role key: it bypasses RLS.
+- [x] 🧑 The GitHub repo is pushed, and the user has admin rights on it (needed for the Cloudflare GitHub App install and for branch protection).
+- [x] 🤖 `npx wrangler --version` reports 4.x. 🧑 `npx wrangler login` is interactive, after which 🤖 `npx wrangler whoami` should show the right account. (Verified 2026-11-14: wrangler 4.156.0, logged in.)
 
 **Edge cases / support**
 
@@ -41,17 +41,20 @@ Legend:
 
 Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation/tech-stack.md`, `scripts/smoke.mjs`.
 
-- [ ] 🤖 `wrangler.jsonc`: change `"name"` from `"10x-astro-starter"` to `"runlog"`. Keep `compatibility_flags: ["nodejs_compat"]`, the `assets` block and `observability.enabled: true`.
-  - Optionally add `"workers_dev": true` and `"preview_urls": false`. There are no previews, so this avoids exposing public version URLs that share production secrets.
-- [ ] 🤖 `astro.config.mjs`: change `adapter: cloudflare()` to `adapter: cloudflare({ session: false })`. Before relying on it, check that the option name exists in the installed v14 typings (`node_modules/@astrojs/cloudflare/dist/index.d.ts`).
+- [x] 🤖 `wrangler.jsonc`: change `"name"` from `"10x-astro-starter"` to `"runlog"`. Keep `compatibility_flags: ["nodejs_compat"]`, the `assets` block and `observability.enabled: true`.
+  - Done: added `"workers_dev": true` and `"preview_urls": false`. There are no previews, so this avoids exposing public version URLs that share production secrets.
+- [x] 🤖 `astro.config.mjs`: change `adapter: cloudflare()` to `adapter: cloudflare({ session: false })`. Before relying on it, check that the option name exists in the installed v14 typings (`node_modules/@astrojs/cloudflare/dist/index.d.ts`).
+  - Done via the fallback: v14 has no `session` adapter option, so Astro's top-level `session: false` is set instead. The adapter then skips the `SESSION` KV binding.
   - If it doesn't exist, the fallback is to declare an explicit `kv_namespaces` entry, or to set Astro's top-level `session` driver to a no-op.
-- [ ] 🤖 `package.json`: change `"name"` to `"runlog"`. This is cosmetic; `wrangler.jsonc` is what names the Worker.
-- [ ] 🤖 `tech-stack.md` hints: set `deployment_target: cloudflare-workers` and `ci_default_flow: cloudflare-workers-builds`, so later skills don't regenerate a Pages path.
-- [ ] 🤖 `scripts/smoke.mjs`: add a `SMOKE_MODE=readonly` option that runs only the anonymous steps (`home renders`, `dashboard redirects anonymous user`). See Phase 5 for why the full smoke test must not run against production.
-- [ ] 🤖 Run `npm run lint`, `npx astro check` and `npm run build`. Then check that `dist/` contains no `SESSION` KV binding:
+- [x] 🤖 `package.json`: change `"name"` to `"runlog"`. This is cosmetic; `wrangler.jsonc` is what names the Worker.
+- [x] 🤖 `tech-stack.md` hints: set `deployment_target: cloudflare-workers` and `ci_default_flow: cloudflare-workers-builds`, so later skills don't regenerate a Pages path.
+  - Done: both hints set; the `## Why this stack` sentence now says Workers Builds deploys and GitHub Actions is the CI gate.
+- [x] 🤖 `scripts/smoke.mjs`: add a `SMOKE_MODE=readonly` option that runs only the anonymous steps (`home renders`, `dashboard redirects anonymous user`). See Phase 5 for why the full smoke test must not run against production.
+- [!] 🤖 Run `npm run lint`, `npx astro check` and `npm run build`. Then check that `dist/` contains no `SESSION` KV binding:
   - first in the build output log;
   - then in the generated `dist/server/wrangler.json`, or wherever the adapter writes its derived config.
-- [ ] 🤖 Commit on a branch, open a PR, and confirm the existing `.github/workflows/ci.yml` (`ci` + `smoke` jobs) passes. **CI is not changed**, and no deploy job is added.
+  - Result 2026-11-14: `astro check` 0 errors; `build` OK; no SESSION/KV in the build log; `dist/server/wrangler.json` has `"kv_namespaces": []`, `name: runlog`, `preview_urls: false`.
+  - Blocked: `npm run lint` fails locally (1076 errors), but this is not caused by Phase 1. 1075 are `Delete ␍` because `core.autocrlf=true` gives CRLF working copies while the index is LF, so CI is unaffected. 1 is a parsing error in `.agents/skills/verify-10x-cli/scripts/fake-api.ts`, which is outside tsconfig. Fix: add `.gitattributes` with `* text=auto eol=lf`, and ignore `.agents/` in ESLint.
 
 ## Phase 2 — Local parity check on workerd (🤖, values from 🧑)
 

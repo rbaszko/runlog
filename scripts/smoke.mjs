@@ -1,7 +1,13 @@
 // Smoke test: proves the built app, the Cloudflare adapter and the Supabase auth flow still work together.
 // Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:4321 node scripts/smoke.mjs
+// SMOKE_MODE=readonly runs only the anonymous steps (no signup, no DB writes, no e-mail) — use it against production.
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
+const SMOKE_MODE = process.env.SMOKE_MODE ?? "full";
+if (!["full", "readonly"].includes(SMOKE_MODE)) {
+  console.error(`Unknown SMOKE_MODE "${SMOKE_MODE}" (expected "full" or "readonly")`);
+  process.exit(2);
+}
 const email = `smoke-${Date.now()}@example.com`;
 const password = "Smoke-Test-Passw0rd!";
 const jar = new Map();
@@ -35,9 +41,12 @@ async function request(path, { method = "GET", form } = {}) {
   return { status: response.status, location: response.headers.get("location") ?? "" };
 }
 
-const steps = [
+const readonlySteps = [
   ["home renders", () => request("/"), { status: 200 }],
   ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+];
+
+const writeSteps = [
   [
     "signup creates account",
     () => request("/api/auth/signup", { method: "POST", form: { email, password } }),
@@ -57,6 +66,9 @@ const steps = [
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
   ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
 ];
+
+const steps = SMOKE_MODE === "readonly" ? readonlySteps : [...readonlySteps, ...writeSteps];
+console.log(`Smoke mode: ${SMOKE_MODE} (${steps.length} steps) against ${BASE_URL}\n`);
 
 let failed = 0;
 for (const [name, run, expected] of steps) {
