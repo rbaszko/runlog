@@ -107,13 +107,13 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - **A stale `10x-astro-starter` Worker already exists** from an earlier experiment. Leave it alone, then 🧑 delete it from the dashboard after `runlog` is verified. Deleting a Worker needs human approval.
 - **The page shows the config banner in production.** The secrets are missing, or were set on a different Worker name; compare `wrangler secret list --name runlog`. `astro:env` secrets are read at **runtime** from Worker env, not baked in at build time.
 
-## Phase 5 — Verify production (🤖 read-only)
+## Phase 5 — Verify production (🤖 read-only) — ✅ done 2026-11-14
 
 - [x] 🤖 Run `BASE_URL=https://runlog.rbaszko.workers.dev SMOKE_MODE=readonly npm run smoke`. (2026-11-14: 2/2 PASS.)
 - [x] 🧑 Test the auth flow by hand with a **real** inbox: sign up → confirmation e-mail → link lands on workers.dev (this proves Phase 3) → sign in → dashboard → sign out.
   - **Do not** run the full smoke test against production. It would create `smoke-*@example.com` users in the production database, use up the e-mail rate limit with bounced mail, and fail at "signin accepts correct password", because hosted Supabase requires confirmation.
 - [x] 🤖 Run `npx wrangler tail runlog --status error` while the manual test runs: there should be no exceptions. (2026-11-14: manual sign-up → confirm → sign-in → dashboard → sign-out passed; the confirm link pointed to workers.dev; tail stayed quiet, 0 error events.)
-- [ ] 🤖 Check CPU time per request in Workers Logs (dashboard → runlog → Observability). If p99 is close to **10 ms** (the Free-plan limit; error 1102), flag it for 🧑 to decide on Workers Paid ($5/month).
+- [x] 🤖 Check CPU time per request in Workers Logs (dashboard → runlog → Observability). If p99 is close to **10 ms** (the Free-plan limit; error 1102), flag it for 🧑 to decide on Workers Paid ($5/month). (2026-11-14: p99 ≈ 3 ms, read from the dashboard; the Free plan is enough.)
 
 ## Phase 6 — Auto-deploy on `main` via Workers Builds (🧑 dashboard, external integration)
 
