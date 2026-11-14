@@ -1,8 +1,12 @@
-# 10x Astro Starter
+# RunLog
 
-![](./public/template.png)
+RunLog helps an ultra runner judge whether their training so far is enough to finish a specific race. The runner enters the target race (distance and elevation gain) and their workouts, and gets a deterministic readiness score built from a small set of rules.
 
-A modern, opinionated starter template for building fast, accessible web applications.
+- **Production:** https://runlog.rbaszko.workers.dev
+- **Product requirements:** [`context/foundation/prd.md`](context/foundation/prd.md)
+- **Deployment plan & history:** [`context/changes/deployment/deployment-plan.md`](context/changes/deployment/deployment-plan.md)
+
+Scaffolded from [10x Astro Starter](https://github.com/przeprogramowani/10x-astro-starter).
 
 ## Tech Stack
 
@@ -23,8 +27,8 @@ A modern, opinionated starter template for building fast, accessible web applica
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
+git clone https://github.com/rbaszko/runlog.git
+cd runlog
 ```
 
 2. Install dependencies:
@@ -40,6 +44,8 @@ npm install
 ```bash
 cp .env.example .dev.vars
 ```
+
+`npm run dev` and `npm run preview` run on workerd and read their secrets from `.dev.vars` (gitignored). Production reads the same variables from Worker secrets instead. If `.dev.vars` points at the **production** Supabase project, accounts you create locally land in the production database and use the same e-mail limit. For throwaway testing, point it at a local Supabase.
 
 5. Run the development server:
 
@@ -131,13 +137,15 @@ SUPABASE_KEY=<anon-key>
 
 ### Email confirmation in local development
 
-By default Supabase requires email confirmation before a user can sign in. To skip this during local development:
+By default Supabase requires email confirmation before a user can sign in. To skip it during local development, turn it off **only in a local or throwaway project**:
 
-1. Open the Supabase dashboard for your project
-2. Go to **Authentication → Email → Confirm email**
-3. Toggle it **off**
+1. Open the Supabase dashboard (or local Studio) for that project.
+2. Go to **Authentication → Email → Confirm email**.
+3. Toggle it **off**.
 
-Users can then sign in immediately after sign-up without clicking a confirmation link.
+Users can then sign in right after sign-up, without clicking a confirmation link.
+
+> **Never turn it off in the production project.** The PRD requires confirmed e-mail addresses. Production Auth is configured with Site URL `https://runlog.rbaszko.workers.dev`, that origin plus `/**` as a redirect URL, and built-in SMTP (about 2 e-mails/hour).
 
 ### Auth routes
 
@@ -210,15 +218,15 @@ npm run dev            # or: npm run build && npm run preview
 BASE_URL=http://localhost:4321 npm run smoke
 ```
 
-It needs a reachable Supabase instance (local or cloud) with email confirmation disabled.
+The full mode needs a reachable **non-production** Supabase instance (local or cloud) with email confirmation disabled.
 
 `SMOKE_MODE=readonly` runs only the anonymous steps: the home page renders, and `/dashboard` redirects to sign-in. It creates no users and sends no e-mail, so it is the only mode safe against production.
 
-> **Note:** this script exists primarily to guard the development of the starter itself — it is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Once you build your own product on top of this starter, add proper tests (unit, integration, end-to-end) suited to your application.
+> **Note:** this script is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Add unit tests for the readiness-score rules as they land, and wire them into `build:gated` so they gate deploys.
 
 ## CI
 
-GitHub Actions runs two jobs on every push and PR to `main`:
+GitHub Actions runs two jobs on every push and PR to `main`. They are **informational**: Workers Builds deploys independently, see [How deploys happen](#how-deploys-happen).
 
 - **ci** — lint, `astro check` and build. Configure `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step.
 - **smoke** — starts a local Supabase via the Supabase CLI, builds, serves the production preview on the Cloudflare runtime and runs `npm run smoke` against it. No secrets required.
