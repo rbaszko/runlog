@@ -117,16 +117,17 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 
 ## Phase 6 — Auto-deploy on `main` via Workers Builds (🧑 dashboard, external integration)
 
-- [ ] 🧑 Dashboard → Workers & Pages → `runlog` → Settings → Builds → **Connect** the GitHub repo. This installs the Cloudflare GitHub App, which should be scoped to this repo only.
-- [ ] 🧑 Build settings:
+- [x] 🧑 Dashboard → Workers & Pages → `runlog` → Settings → Builds → **Connect** the GitHub repo. This installs the Cloudflare GitHub App, which should be scoped to this repo only.
+- [x] 🧑 Build settings:
   - Production branch: `main`.
   - Build command: `npm run build:gated` (lint → astro check → build). A failure aborts before deploy; see the gate decision below.
   - Deploy command: `npx wrangler deploy`, the default.
   - Root directory: `/`.
   - **Non-production branch builds: disabled**, since there are no previews.
-- [ ] 🧑 Build variables: none by default. The build reads `.nvmrc` (26.13.0). If the Node install fails, set `NODE_VERSION=24` (newest preinstalled) and record the dev/build mismatch in `lessons.md`.
+- [x] 🧑 Build variables: none by default. The build reads `.nvmrc` (26.13.0). If the Node install fails, set `NODE_VERSION=24` (newest preinstalled) and record the dev/build mismatch in `lessons.md`.
   - Source 2026-11-14 (Cloudflare build-image docs, updated Oct 29, 2026): the image preinstalls Node 22.23.4 and 24.22.1 (default 24) and reads `.nvmrc`; Node 26 is not mentioned.
   - Supabase values are **not** needed as build variables: `astro:env` secrets are `optional` and read at runtime.
+- Result 2026-11-14: first Workers Build (commit `cebe340`) passed `build:gated` and deployed version `76a27d2b` at 100%; readonly smoke against production 2/2 PASS. No `NODE_VERSION` set.
 
 **Edge cases / support**
 
