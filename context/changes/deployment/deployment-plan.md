@@ -120,15 +120,16 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - [ ] 🧑 Dashboard → Workers & Pages → `runlog` → Settings → Builds → **Connect** the GitHub repo. This installs the Cloudflare GitHub App, which should be scoped to this repo only.
 - [ ] 🧑 Build settings:
   - Production branch: `main`.
-  - Build command: `npm run build`.
+  - Build command: `npm run build:gated` (lint → astro check → build). A failure aborts before deploy; see the gate decision below.
   - Deploy command: `npx wrangler deploy`, the default.
   - Root directory: `/`.
   - **Non-production branch builds: disabled**, since there are no previews.
 - [ ] 🧑 Build variables: set `NODE_VERSION=26.13.0` to match `.nvmrc`. Check the build image's supported Node versions (Workers Builds → build image docs). If 26 isn't offered, use the newest available version, and record the dev/build mismatch in `lessons.md`.
+  - Finding 2026-11-14 (Cloudflare build-image docs, updated Oct 29, 2026): the image preinstalls Node 22.23.4 and 24.22.1 (default 24) and reads `.nvmrc`; Node 26 is not mentioned. Plan: connect without `NODE_VERSION` first; if Node install fails, set `NODE_VERSION=24` and record the mismatch in `lessons.md`.
   - Supabase values are **not** needed as build variables: `astro:env` secrets are `optional` and read at runtime.
-- [ ] 🧑 GitHub branch protection on `main`:
-  - require a PR, plus passing `ci` and `smoke` checks before merge.
-  - **This is what keeps a broken commit from deploying.** Workers Builds deploys on every push to `main` and doesn't wait for GitHub Actions.
+- [!] 🧑 GitHub branch protection on `main`: **not available.** Decision 2026-11-14: rulesets are not enforced on a private repo on a free personal account. The user does not want to deploy from GitHub Actions or to change the GitHub plan. Replaced by the in-build gate (`build:gated`), see below.
+- [x] 🤖 In-build gate instead of branch protection: `package.json` gets `build:gated` = `npm run lint && astro check && astro build`, used as the Workers Builds build command. Lint, type or build errors stop the deploy.
+  - Residual risk, accepted: the full `smoke` (local Supabase) does not gate the deploy. It still runs in GitHub Actions, but only as information after the fact. Mitigation: work through PRs and wait for green CI before merging (convention only), run the readonly smoke after each deploy, and use `wrangler rollback` if something breaks.
 - [ ] 🤖 Make a trivial PR (for example, a README tweak) and merge it. Then confirm:
   - the build appears in the dashboard Builds tab, and in the commit's GitHub check;
   - a new version is listed by `npx wrangler deployments list --name runlog`;
