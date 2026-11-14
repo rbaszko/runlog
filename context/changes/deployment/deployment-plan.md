@@ -138,14 +138,14 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - **Builds and laptop deploys drift apart.** After Phase 6, production deploys go through `main` only. A manual `wrangler deploy` is an exceptional 🧑 action, and the next merge reconciles state.
 - **Fallback if Workers Builds proves unreliable:** add a `deploy` job to `ci.yml` using `cloudflare/wrangler-action` with `command: deploy`, `needs: [ci, smoke]`, and only `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets. Disconnect Builds first, to avoid double deploys.
 
-## Phase 7 — Operations runbook (document; 🧑 for prod-changing steps)
+## Phase 7 — Operations runbook (document; 🧑 for prod-changing steps) — ✅ done 2026-11-14
 
-- [ ] 🤖 Add a short "Deployment & operations" section to `README.md`. It covers:
+- [x] 🤖 Add a short "Deployment & operations" section to `README.md`. It covers:
   - **Logs:** `npx wrangler tail runlog --format pretty`, `--status error`, and `--search <text>`. Persistent logs are in the dashboard (Observability) or via the `mcp.cloudflare.com/mcp` MCP server.
   - **Rollback (🧑):** `npx wrangler versions list --name runlog`, then `npx wrangler rollback <version-id>`. It takes effect in seconds, but doesn't revert the database. Fix forward afterwards, because the next merge to `main` re-deploys the head.
   - **Secret rotation (🧑):** rotate the key in Supabase, then `wrangler secret put`, which goes live instantly. Watch `wrangler tail` immediately, and roll back if errors spike. Update `.dev.vars` and the GitHub CI secrets (`SUPABASE_URL`/`SUPABASE_KEY`, used by the `ci` build) if they point at the same project.
   - **Kill switch:** `wrangler rollback` to the last good version. Disabling the workers.dev route in the dashboard is a last resort.
-- [ ] 🤖 Add the lessons to `context/foundation/lessons.md`:
+- [x] 🤖 Add the lessons to `context/foundation/lessons.md`:
   - "never `wrangler pages deploy`";
   - "never run full smoke against prod";
   - "Workers Builds deploys on every push to main; `build:gated` is the only gate — smoke does not block deploys".

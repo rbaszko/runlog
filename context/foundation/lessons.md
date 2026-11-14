@@ -8,3 +8,24 @@
 - **Problem**: Agent użył `_.filter()`, mimo że lodash nie jest częścią projektu. To dodałoby niepotrzebną zależność i rozjechało lokalną konwencję pracy z natywnymi API.
 - **Rule**: Nie dodawaj lodash bez jasnego wskazania. Projekt preferuje natywne funkcje JS/TS w standardzie 2026+.
 - **Applies to**: plan, implement, impl-review
+
+## Never `wrangler pages deploy` — RunLog is a Worker
+
+- **Context**: Deploy aplikacji Astro na Cloudflare (`@astrojs/cloudflare` v14, Worker `runlog`, Static Assets).
+- **Problem**: Starsze poradniki i wcześniejszy `tech-stack.md` (`cloudflare-pages`) prowadzą do Cloudflare Pages. Adapter porzucił Pages w v13, więc `wrangler pages deploy` utworzyłby osobny, nieskonfigurowany projekt Pages bez sekretów.
+- **Rule**: Deploy wyłącznie przez Workers Builds (push na `main`) albo, wyjątkowo i za zgodą człowieka, `npx wrangler deploy`. Nigdy `wrangler pages deploy` ani `wrangler pages project create`.
+- **Applies to**: plan, implement, impl-review
+
+## Never run the full smoke test against production
+
+- **Context**: `scripts/smoke.mjs` testuje cały flow auth (signup → signin → dashboard → signout).
+- **Problem**: Na produkcji pełny smoke tworzy użytkowników `smoke-*@example.com` w produkcyjnym Supabase, zużywa limit maili wbudowanego SMTP (~2/h) na odbite wiadomości i i tak pada na „signin accepts correct password”, bo potwierdzanie e-maila jest włączone.
+- **Rule**: Przeciw produkcji (`https://runlog.rbaszko.workers.dev`) uruchamiaj wyłącznie `SMOKE_MODE=readonly npm run smoke`. Pełny smoke tylko lokalnie lub w CI z lokalnym Supabase.
+- **Applies to**: implement, impl-review
+
+## Workers Builds deploys every push to main; `build:gated` is the only gate
+
+- **Context**: Auto-deploy RunLog przez Cloudflare Workers Builds; GitHub Actions (`ci`, `smoke`) działa równolegle.
+- **Problem**: Workers Builds nie czeka na GitHub Actions, a w prywatnym repo na darmowym koncie GitHub nie wymusza ochrony gałęzi. Commit z zepsutym flow auth, który przechodzi lint i build, trafia na produkcję mimo czerwonego smoke.
+- **Rule**: Każdy push na `main` to deploy na produkcję. Pracuj przez PR-y i merguj dopiero przy zielonym CI. Nowe obowiązkowe kontrole dodawaj do `build:gated` w `package.json`, nie tylko do `ci.yml`. Po deployu uruchom readonly smoke; przy awarii `wrangler rollback` (za zgodą człowieka), potem fix forward.
+- **Applies to**: plan, implement, impl-review

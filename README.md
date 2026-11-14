@@ -51,6 +51,7 @@ npm run dev
 
 - `npm run dev` - Start development server (Cloudflare workerd runtime)
 - `npm run build` - Build for production
+- `npm run build:gated` - Lint, `astro check`, then build (the Workers Builds build command)
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint with type-checked rules
 - `npm run lint:fix` - Auto-fix ESLint issues
@@ -149,23 +150,56 @@ Users can then sign in immediately after sign-up without clicking a confirmation
 
 Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication.
 
-## Deployment
+## Deployment & operations
 
-This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/).
+Production: **https://runlog.rbaszko.workers.dev**. It is the Cloudflare Worker `runlog`, backed by a hosted Supabase project in the EU (Frankfurt).
 
-1. Build the project:
+### How deploys happen
+
+- **Cloudflare Workers Builds** deploys every push to `main`. It runs `npm run build:gated` (lint → `astro check` → build) and then `npx wrangler deploy`. A deploy usually goes live in about 2 minutes.
+- `build:gated` is the **only gate**. On this private repo, branch protection is not enforced, and the GitHub Actions `ci`/`smoke` jobs report after the fact without blocking the deploy. Work through PRs and merge only when CI is green.
+- No preview environments: non-production branch builds are disabled and `preview_urls` is `false`.
+- A manual `npx wrangler deploy` from a laptop is an exceptional action. The next push to `main` re-deploys the head.
+- `SUPABASE_URL` and `SUPABASE_KEY` are Worker **secrets**, read at runtime, not build variables. Use the publishable/anon key, never `service_role`.
+- Never use `wrangler pages deploy`. This is a Workers project, and the adapter dropped Pages in v13.
+
+### After a deploy
 
 ```bash
-npm run build
+BASE_URL=https://runlog.rbaszko.workers.dev SMOKE_MODE=readonly npm run smoke
 ```
 
-2. Deploy with Wrangler:
+Never run the full smoke test against production. It creates `smoke-*@example.com` users in the production database, uses up the Supabase e-mail limit (built-in SMTP, about 2/hour), and fails anyway, because e-mail confirmation is on.
+
+### Logs
 
 ```bash
-npx wrangler deploy
+npx wrangler tail runlog --format pretty    # live requests
+npx wrangler tail runlog --status error     # errors/exceptions only
+npx wrangler tail runlog --search "<text>"  # filter by text
 ```
 
-Set `SUPABASE_URL` and `SUPABASE_KEY` as secrets in your Cloudflare dashboard or via `npx wrangler secret put`.
+Persistent logs and CPU time are in the dashboard (Workers & Pages → runlog → Observability) or via the `mcp.cloudflare.com/mcp` MCP server. The Free plan limits CPU to 10 ms per request (error 1102); p99 was about 3 ms at launch.
+
+### Rollback (human approval)
+
+```bash
+npx wrangler versions list --name runlog
+npx wrangler rollback <version-id>
+```
+
+A rollback takes effect in seconds but **does not revert the database**, so keep migrations expand/contract. Afterwards, fix forward on `main`, because the next push re-deploys the head and undoes the rollback.
+
+### Secret rotation (human approval)
+
+1. Rotate the key in Supabase (Project Settings → API).
+2. Run `npx wrangler secret put SUPABASE_KEY`. It deploys a new version instantly.
+3. Watch `npx wrangler tail runlog --status error` right away, and roll back if errors spike.
+4. Update `.dev.vars`, and the GitHub repository secrets `SUPABASE_URL`/`SUPABASE_KEY` used by the `ci` build, if they point at the same project.
+
+### Kill switch
+
+Run `npx wrangler rollback` to the last good version. As a last resort, disable the workers.dev route in the dashboard (Workers & Pages → runlog → Settings → Domains & Routes).
 
 ## Smoke test
 
@@ -177,6 +211,8 @@ BASE_URL=http://localhost:4321 npm run smoke
 ```
 
 It needs a reachable Supabase instance (local or cloud) with email confirmation disabled.
+
+`SMOKE_MODE=readonly` runs only the anonymous steps: the home page renders, and `/dashboard` redirects to sign-in. It creates no users and sends no e-mail, so it is the only mode safe against production.
 
 > **Note:** this script exists primarily to guard the development of the starter itself — it is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Once you build your own product on top of this starter, add proper tests (unit, integration, end-to-end) suited to your application.
 
