@@ -26,7 +26,7 @@ Legend:
 
 ## Phase 0 — External accounts & prerequisites (🧑)
 
-- [x] 🧑 Cloudflare account exists, and its workers.dev subdomain is chosen (Dashboard → Workers & Pages → subdomain). The production URL will be `runlog.<subdomain>.workers.dev`.
+- [x] 🧑 Cloudflare account exists, and its workers.dev subdomain is chosen (Dashboard → Workers & Pages → subdomain). The production URL will be `runlog.rbaszko.workers.dev`.
 - [x] 🧑 Create a hosted **Supabase project in an EU region** (Frankfurt, `eu-central-1`). A non-EU region adds a transatlantic round trip on every request, because `src/middleware.ts` calls `auth.getUser()` on every request.
 - [x] 🧑 Note the Supabase **Project URL** and **anon/publishable key**. These are `SUPABASE_URL` and `SUPABASE_KEY`. Never use the service_role key: it bypasses RLS.
 - [x] 🧑 The GitHub repo is pushed, and the user has admin rights on it (needed for the Cloudflare GitHub App install and for branch protection).
@@ -74,7 +74,7 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 ## Phase 3 — Supabase production configuration (🧑, external integration) — ✅ done 2026-11-14
 
 - [x] 🧑 Supabase → Auth → URL Configuration:
-  - set **Site URL** to `https://runlog.<subdomain>.workers.dev`;
+  - set **Site URL** to `https://runlog.rbaszko.workers.dev`;
   - add the same origin plus `/**` to **Redirect URLs**.
 
   Otherwise, confirmation e-mails link to `localhost:3000`, which is what `supabase/config.toml` uses locally.
@@ -90,14 +90,16 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 
 - **Free projects pause after about 7 days without activity.** The app then shows errors on the next visit. Before real users arrive, either upgrade, or add a keep-alive. The keep-alive is a separate change (Worker Cron Trigger) and is not part of this plan.
 
-## Phase 4 — Production secrets & first manual deploy (🧑 approves)
+## Phase 4 — Production secrets & first manual deploy (🧑 approves) — ✅ done 2026-11-14
 
-- [ ] 🧑 Run `npx wrangler secret put SUPABASE_URL` and then `npx wrangler secret put SUPABASE_KEY`.
+- [x] 🧑 Run `npx wrangler secret put SUPABASE_URL` and then `npx wrangler secret put SUPABASE_KEY`.
   - If the Worker doesn't exist yet, wrangler creates it with a placeholder version; that is expected.
   - Each `secret put` **immediately deploys a new version**.
-- [ ] 🧑 First deploy from the laptop, to prove the path before automating it: `npm run build && npx wrangler deploy`.
-- [ ] 🤖 Check that `npx wrangler deployments list --name runlog` shows one active deployment, and that `npx wrangler secret list --name runlog` lists both names.
-- [ ] 🤖 Open `https://runlog.<subdomain>.workers.dev`: the home page renders with no config banner, and `/dashboard` redirects to `/auth/signin`.
+- [x] 🧑 First deploy from the laptop, to prove the path before automating it: `npm run build && npx wrangler deploy`.
+- [x] 🤖 Check that `npx wrangler deployments list --name runlog` shows one active deployment, and that `npx wrangler secret list --name runlog` lists both names.
+- [x] 🤖 Open `https://runlog.rbaszko.workers.dev`: the home page renders with no config banner, and `/dashboard` redirects to `/auth/signin`.
+  - Result 2026-11-14: the workers.dev subdomain `rbaszko` was registered during this phase (wrangler prompt), not in Phase 0. `secret list` shows `SUPABASE_URL` and `SUPABASE_KEY`. Deployments: 2× "Secret Change", then the code deploy `2d5ed417` at 100%. `/` returns 200 with no config banner; `/dashboard` returns 302 to `/auth/signin`.
+  - Cosmetic follow-up: the page `<title>` is still "10x Astro Starter".
 
 **Edge cases / support**
 
@@ -107,7 +109,7 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 
 ## Phase 5 — Verify production (🤖 read-only)
 
-- [ ] 🤖 Run `BASE_URL=https://runlog.<subdomain>.workers.dev SMOKE_MODE=readonly npm run smoke`.
+- [x] 🤖 Run `BASE_URL=https://runlog.rbaszko.workers.dev SMOKE_MODE=readonly npm run smoke`. (2026-11-14: 2/2 PASS.)
 - [ ] 🧑 Test the auth flow by hand with a **real** inbox: sign up → confirmation e-mail → link lands on workers.dev (this proves Phase 3) → sign in → dashboard → sign out.
   - **Do not** run the full smoke test against production. It would create `smoke-*@example.com` users in the production database, use up the e-mail rate limit with bounced mail, and fail at "signin accepts correct password", because hosted Supabase requires confirmation.
 - [ ] 🤖 Run `npx wrangler tail runlog --status error` while the manual test runs: there should be no exceptions.
@@ -163,7 +165,7 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 
 1. `npm run lint && npx astro check && npm run build` pass, and the build output has no `SESSION` KV.
 2. `wrangler whoami`, `wrangler deployments list --name runlog` and `wrangler secret list --name runlog` all return the expected values.
-3. The read-only smoke test passes against `https://runlog.<subdomain>.workers.dev`.
+3. The read-only smoke test passes against `https://runlog.rbaszko.workers.dev`.
 4. The manual sign-up → confirm → sign-in → dashboard → sign-out flow passes with a real inbox, and the confirm link points to workers.dev.
 5. A merge to `main` triggers a Workers Build, and a new version goes live without any GitHub-side deploy step.
 6. `wrangler tail runlog --status error` stays quiet during steps 3–5, and CPU p99 is under 10 ms.
