@@ -56,13 +56,15 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
   - Result 2026-11-14: `astro check` 0 errors; `build` OK; no SESSION/KV in the build log; `dist/server/wrangler.json` has `"kv_namespaces": []`, `name: runlog`, `preview_urls: false`.
   - Lint: initially failed locally on CRLF (`core.autocrlf=true`) and on `.agents/` being outside tsconfig. Fixed by adding `.gitattributes` (`* text=auto eol=lf`) and ignoring `.agents/` and `.claude/` in ESLint. `npm run lint` now passes.
 
-## Phase 2 — Local parity check on workerd (🤖, values from 🧑)
+## Phase 2 — Local parity check on workerd (🤖, values from 🧑) — ✅ done 2026-11-14
 
-- [ ] 🧑 Put the hosted EU project's `SUPABASE_URL` and `SUPABASE_KEY` in `.dev.vars`. The file is gitignored; check with `git check-ignore .dev.vars`.
-- [ ] 🤖 Run `npm run dev`. Since adapter v13 it runs on workerd, so `nodejs_compat` gaps show up here.
+- [x] 🧑 Put the hosted EU project's `SUPABASE_URL` and `SUPABASE_KEY` in `.dev.vars`. The file is gitignored; check with `git check-ignore .dev.vars`.
+- [x] 🤖 Run `npm run dev`. Since adapter v13 it runs on workerd, so `nodejs_compat` gaps show up here.
   - Load `/`, `/auth/signin` and `/dashboard` (should redirect).
   - Make sure the config-status banner from `src/lib/config-status.ts` is **not** shown.
-- [ ] 🤖 Run `npm run build && npm run preview`, then `BASE_URL=http://localhost:4321 SMOKE_MODE=readonly npm run smoke`.
+- [x] 🤖 Run `npm run build && npm run preview`, then `BASE_URL=http://localhost:4321 SMOKE_MODE=readonly npm run smoke`.
+  - Result 2026-11-14: dev on workerd read `.dev.vars` (publishable key); `/`, `/auth/signin`, `/auth/signup` return 200, `/dashboard` returns 302 to `/auth/signin`; no config banner; no `node:` module errors. Preview + `SMOKE_MODE=readonly` smoke: 2/2 PASS.
+  - Note: `astro preview` copies `.dev.vars` into `dist/server/.dev.vars`. It is gitignored (via `dist/`) and `wrangler deploy` does not upload `.dev.vars`, but never ship `dist/` by any other route.
 
 **Edge cases / support**
 
