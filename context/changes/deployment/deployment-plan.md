@@ -71,19 +71,20 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - **The banner says "Supabase nie jest skonfigurowany".** `astro:env` didn't read `.dev.vars`. Check the variable names, then restart dev, because the env is read at start.
 - **A runtime error like `No such module "node:…"`.** A dependency needs a Node API that workerd doesn't support. Record it in `context/foundation/lessons.md`; the fallback platform is Vercel, as infrastructure.md says.
 
-## Phase 3 — Supabase production configuration (🧑, external integration)
+## Phase 3 — Supabase production configuration (🧑, external integration) — ✅ done 2026-11-14
 
-- [ ] 🧑 Supabase → Auth → URL Configuration:
+- [x] 🧑 Supabase → Auth → URL Configuration:
   - set **Site URL** to `https://runlog.<subdomain>.workers.dev`;
   - add the same origin plus `/**` to **Redirect URLs**.
 
   Otherwise, confirmation e-mails link to `localhost:3000`, which is what `supabase/config.toml` uses locally.
 
-- [ ] 🧑 Decide on e-mail delivery. The built-in Supabase SMTP sends only about **2 e-mails/hour per project** and returns `429 over_email_send_rate_limit` beyond that.
+- [x] 🧑 Decide on e-mail delivery. The built-in Supabase SMTP sends only about **2 e-mails/hour per project** and returns `429 over_email_send_rate_limit` beyond that.
   - For the MVP, either configure custom SMTP (Resend, Brevo, etc.), which allows about 30/hour and is adjustable, or accept the limit for a small test group.
   - Record the choice here.
-- [ ] 🧑 Leave **Confirm email** ON, as the PRD expects it.
-- [ ] 🧑 Apply future `supabase/migrations/*` to production only with human approval: `npx supabase link` and then `npx supabase db push`. There are no migrations yet. Keep migrations expand/contract only, because `wrangler rollback` doesn't revert the database.
+  - **Decision 2026-11-14: built-in Supabase SMTP** (~2 e-mails/hour), accepted for a small test group. Revisit (custom SMTP) before inviting real users, or if sign-ups hit `429 over_email_send_rate_limit`.
+- [x] 🧑 Leave **Confirm email** ON, as the PRD expects it.
+- [x] 🧑 (standing rule) Apply future `supabase/migrations/*` to production only with human approval: `npx supabase link` and then `npx supabase db push`. There are no migrations yet. Keep migrations expand/contract only, because `wrangler rollback` doesn't revert the database.
 
 **Edge cases / support**
 
