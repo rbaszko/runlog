@@ -14,6 +14,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   adapter: cloudflare(),
+  // RunLog does not use Astro sessions (auth lives in Supabase cookies); disable to skip the auto-provisioned SESSION KV binding.
+  session: false,
   env: {
     schema: {
       SUPABASE_URL: envField.string({ context: "server", access: "secret", optional: true }),
