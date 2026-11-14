@@ -115,7 +115,7 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - [x] 🤖 Run `npx wrangler tail runlog --status error` while the manual test runs: there should be no exceptions. (2026-11-14: manual sign-up → confirm → sign-in → dashboard → sign-out passed; the confirm link pointed to workers.dev; tail stayed quiet, 0 error events.)
 - [x] 🤖 Check CPU time per request in Workers Logs (dashboard → runlog → Observability). If p99 is close to **10 ms** (the Free-plan limit; error 1102), flag it for 🧑 to decide on Workers Paid ($5/month). (2026-11-14: p99 ≈ 3 ms, read from the dashboard; the Free plan is enough.)
 
-## Phase 6 — Auto-deploy on `main` via Workers Builds (🧑 dashboard, external integration)
+## Phase 6 — Auto-deploy on `main` via Workers Builds (🧑 dashboard, external integration) — ✅ done 2026-11-14
 
 - [x] 🧑 Dashboard → Workers & Pages → `runlog` → Settings → Builds → **Connect** the GitHub repo. This installs the Cloudflare GitHub App, which should be scoped to this repo only.
 - [x] 🧑 Build settings:
@@ -128,6 +128,7 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
   - Source 2026-11-14 (Cloudflare build-image docs, updated Oct 29, 2026): the image preinstalls Node 22.23.4 and 24.22.1 (default 24) and reads `.nvmrc`; Node 26 is not mentioned.
   - Supabase values are **not** needed as build variables: `astro:env` secrets are `optional` and read at runtime.
 - Result 2026-11-14: first Workers Build (commit `cebe340`) passed `build:gated` and deployed version `76a27d2b` at 100%; readonly smoke against production 2/2 PASS. No `NODE_VERSION` set.
+- Result 2026-11-14: auto-deploy on push verified. The push of `6a2d2bf` at 20:19 UTC produced version `e0d83f1b` live at 20:21 UTC (~2 min), with no GitHub-side deploy step; readonly smoke 2/2 PASS.
 
 **Edge cases / support**
 
