@@ -37,7 +37,7 @@ Legend:
 - **`wrangler login` fails on a corporate machine.** This includes a proxy or the browser callback being blocked on localhost:8976. Instead, create an API token (template "Edit Cloudflare Workers"), then run `$env:CLOUDFLARE_API_TOKEN="..."` and `$env:CLOUDFLARE_ACCOUNT_ID="..."` in PowerShell.
 - **`whoami` lists several accounts.** Set `account_id` in `wrangler.jsonc` so deploys can't land in the wrong account.
 
-## Phase 1 — Repo configuration changes (🤖)
+## Phase 1 — Repo configuration changes (🤖) — ✅ done 2026-11-14
 
 Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation/tech-stack.md`, `scripts/smoke.mjs`.
 
@@ -50,11 +50,11 @@ Files: `wrangler.jsonc`, `astro.config.mjs`, `package.json`, `context/foundation
 - [x] 🤖 `tech-stack.md` hints: set `deployment_target: cloudflare-workers` and `ci_default_flow: cloudflare-workers-builds`, so later skills don't regenerate a Pages path.
   - Done: both hints set; the `## Why this stack` sentence now says Workers Builds deploys and GitHub Actions is the CI gate.
 - [x] 🤖 `scripts/smoke.mjs`: add a `SMOKE_MODE=readonly` option that runs only the anonymous steps (`home renders`, `dashboard redirects anonymous user`). See Phase 5 for why the full smoke test must not run against production.
-- [!] 🤖 Run `npm run lint`, `npx astro check` and `npm run build`. Then check that `dist/` contains no `SESSION` KV binding:
+- [x] 🤖 Run `npm run lint`, `npx astro check` and `npm run build`. Then check that `dist/` contains no `SESSION` KV binding:
   - first in the build output log;
   - then in the generated `dist/server/wrangler.json`, or wherever the adapter writes its derived config.
   - Result 2026-11-14: `astro check` 0 errors; `build` OK; no SESSION/KV in the build log; `dist/server/wrangler.json` has `"kv_namespaces": []`, `name: runlog`, `preview_urls: false`.
-  - Blocked: `npm run lint` fails locally (1076 errors), but this is not caused by Phase 1. 1075 are `Delete ␍` because `core.autocrlf=true` gives CRLF working copies while the index is LF, so CI is unaffected. 1 is a parsing error in `.agents/skills/verify-10x-cli/scripts/fake-api.ts`, which is outside tsconfig. Fix: add `.gitattributes` with `* text=auto eol=lf`, and ignore `.agents/` in ESLint.
+  - Lint: initially failed locally on CRLF (`core.autocrlf=true`) and on `.agents/` being outside tsconfig. Fixed by adding `.gitattributes` (`* text=auto eol=lf`) and ignoring `.agents/` and `.claude/` in ESLint. `npm run lint` now passes.
 
 ## Phase 2 — Local parity check on workerd (🤖, values from 🧑)
 
