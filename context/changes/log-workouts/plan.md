@@ -349,29 +349,29 @@ Migracja czysto addytywna (nowa tabela) — zgodna z zasadą expand/contract; `w
 
 #### Automated
 
-- [x] 1.1 Migracja aplikuje się na czystej lokalnej bazie: `npx supabase db reset`
-- [x] 1.2 Lint przechodzi: `npm run lint`
-- [x] 1.3 Typy przechodzą: `npx astro check`
+- [x] 1.1 Migracja aplikuje się na czystej lokalnej bazie: `npx supabase db reset` — 6573edb
+- [x] 1.2 Lint przechodzi: `npm run lint` — 6573edb
+- [x] 1.3 Typy przechodzą: `npx astro check` — 6573edb
 
 #### Manual
 
-- [x] 1.4 W lokalnym Supabase Studio / SQL: RLS włączone na `public.workouts`, istnieją dokładnie polityki `select` i `insert` dla `authenticated`
-- [x] 1.5 Zapytanie z JWT innego użytkownika nie zwraca treningów pierwszego, a insert z obcym `user_id` jest odrzucany
+- [x] 1.4 W lokalnym Supabase Studio / SQL: RLS włączone na `public.workouts`, istnieją dokładnie polityki `select` i `insert` dla `authenticated` — 6573edb
+- [x] 1.5 Zapytanie z JWT innego użytkownika nie zwraca treningów pierwszego, a insert z obcym `user_id` jest odrzucany — 6573edb
 
 ### Phase 2: Lista treningów
 
 #### Automated
 
-- [ ] 2.1 Lint przechodzi: `npm run lint`
-- [ ] 2.2 Typy przechodzą: `npx astro check`
-- [ ] 2.3 Build przechodzi: `npm run build`
+- [x] 2.1 Lint przechodzi: `npm run lint`
+- [x] 2.2 Typy przechodzą: `npx astro check`
+- [x] 2.3 Build przechodzi: `npm run build`
 
 #### Manual
 
-- [ ] 2.4 Niezalogowany: `/workouts` przekierowuje na `/auth/signin`
-- [ ] 2.5 Zalogowany bez treningów: widzi pusty stan z linkiem do dodania
-- [ ] 2.6 Z treningami wstawionymi przez SQL (dziś, dziś − 83, dziś − 84): sortowanie od najnowszego; dwa pierwsze z oznaczeniem „Liczy się do oceny”, trzeci bez
-- [ ] 2.7 Lista czytelna na szerokości telefonu (~375 px), bez poziomego przewijania
+- [x] 2.4 Niezalogowany: `/workouts` przekierowuje na `/auth/signin`
+- [x] 2.5 Zalogowany bez treningów: widzi pusty stan z linkiem do dodania
+- [x] 2.6 Z treningami wstawionymi przez SQL (dziś, dziś − 83, dziś − 84): sortowanie od najnowszego; dwa pierwsze z oznaczeniem „Liczy się do oceny”, trzeci bez
+- [x] 2.7 Lista czytelna na szerokości telefonu (~375 px), bez poziomego przewijania
 
 ### Phase 3: Dodawanie treningu
 

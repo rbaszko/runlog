@@ -1,0 +1,102 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import { ServerError } from "@/components/auth/ServerError";
+import { createClient } from "@/lib/supabase";
+import { listWorkouts } from "@/lib/services/workouts";
+import { isCountedTowardScore, todayInAppZone } from "@/lib/dates";
+import { formatDistance, formatDuration, formatElevation, formatWorkoutDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import type { Workout } from "@/types";
+
+const { user } = Astro.locals;
+const today = todayInAppZone();
+
+let workouts: Workout[] = [];
+let loadError: string | null = null;
+
+const supabase = createClient(Astro.request.headers, Astro.cookies);
+if (!supabase || !user) {
+  loadError = "Nie udało się wczytać treningów. Spróbuj ponownie później.";
+} else {
+  try {
+    workouts = await listWorkouts(supabase, user.id);
+  } catch (error) {
+    // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
+    console.error(error);
+    loadError = "Nie udało się wczytać treningów. Spróbuj ponownie później.";
+  }
+}
+---
+
+<Layout title="Treningi — RunLog">
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto max-w-2xl">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 class="bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-3xl font-bold text-transparent">
+          Treningi
+        </h1>
+        <a
+          href="/workouts/new"
+          class="inline-flex items-center justify-center rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-purple-500"
+        >
+          Dodaj trening
+        </a>
+      </div>
+
+      <p class="mb-4 text-sm text-blue-100/60">
+        Do oceny gotowości liczą się treningi z ostatnich 12 tygodni (84 dni).
+      </p>
+
+      {loadError ? (
+        <ServerError message={loadError} />
+      ) : workouts.length === 0 ? (
+        <div class="rounded-2xl border border-white/10 bg-white/10 p-6 text-center text-white backdrop-blur-xl">
+          <p class="mb-4 text-blue-100/80">Nie masz jeszcze żadnych treningów.</p>
+          <a href="/workouts/new" class="text-purple-300 hover:underline">
+            Dodaj pierwszy trening
+          </a>
+        </div>
+      ) : (
+        <ul class="space-y-2">
+          {workouts.map((workout) => {
+            const counted = isCountedTowardScore(workout.workoutDate, today);
+            return (
+              <li
+                class:list={cn(
+                  "rounded-xl border border-white/10 bg-white/10 p-4 text-white backdrop-blur-xl",
+                  !counted && "opacity-60",
+                )}
+              >
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold">{formatWorkoutDate(workout.workoutDate)}</span>
+                  {counted && (
+                    <span class="rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-xs text-emerald-200">
+                      Liczy się do oceny
+                    </span>
+                  )}
+                </div>
+                <dl class="grid grid-cols-3 gap-2 text-sm">
+                  <div>
+                    <dt class="text-xs text-blue-100/50">Dystans</dt>
+                    <dd>{formatDistance(workout.distanceKm)}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-blue-100/50">Przewyższenie</dt>
+                    <dd>{formatElevation(workout.elevationGainM)}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-blue-100/50">Czas</dt>
+                    <dd>{formatDuration(workout.durationSeconds)}</dd>
+                  </div>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </main>
+  </div>
+</Layout>
