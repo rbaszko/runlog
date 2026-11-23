@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import WorkoutForm from "@/components/workouts/WorkoutForm";
+import { todayInAppZone } from "@/lib/dates";
+
+// „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
+const today = todayInAppZone();
+const error = Astro.url.searchParams.get("error");
+---
+
+<Layout title="Dodaj trening — RunLog">
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto max-w-sm">
+      <div class="rounded-2xl border border-white/10 bg-white/10 p-6 text-white backdrop-blur-xl sm:p-8">
+        <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
+          Dodaj trening
+        </h1>
+        <WorkoutForm today={today} serverError={error} client:load />
+        <p class="mt-4 text-center text-sm">
+          <a href="/workouts" class="text-purple-300 hover:underline">
+            Anuluj
+          </a>
+        </p>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -27,6 +27,23 @@ export function formatElevation(meters: number): string {
   return `${integerFormatter.format(meters)} m D+`;
 }
 
+const DURATION_PATTERN = /^(?:(\d+):)?(\d{1,2}):(\d{2})$/;
+
+/**
+ * Odwrotność `formatDuration`: `h:mm:ss` lub `mm:ss` → sekundy.
+ * Zwraca `null` dla niepoprawnego formatu albo minut/sekund ≥ 60 (np. `1:75:00`).
+ */
+export function parseDuration(value: string): number | null {
+  const match = DURATION_PATTERN.exec(value.trim());
+  if (!match) return null;
+  const [, hours = "0", minutes, seconds] = match;
+  const h = Number(hours);
+  const m = Number(minutes);
+  const s = Number(seconds);
+  if (m >= 60 || s >= 60) return null;
+  return h * 3600 + m * 60 + s;
+}
+
 /** Sekundy → `h:mm:ss`; brak czasu → „—”. */
 export function formatDuration(seconds: number | null): string {
   if (seconds === null) return "—";

@@ -362,31 +362,31 @@ Migracja czysto addytywna (nowa tabela) — zgodna z zasadą expand/contract; `w
 
 #### Automated
 
-- [x] 2.1 Lint przechodzi: `npm run lint`
-- [x] 2.2 Typy przechodzą: `npx astro check`
-- [x] 2.3 Build przechodzi: `npm run build`
+- [x] 2.1 Lint przechodzi: `npm run lint` — 9b9bb34
+- [x] 2.2 Typy przechodzą: `npx astro check` — 9b9bb34
+- [x] 2.3 Build przechodzi: `npm run build` — 9b9bb34
 
 #### Manual
 
-- [x] 2.4 Niezalogowany: `/workouts` przekierowuje na `/auth/signin`
-- [x] 2.5 Zalogowany bez treningów: widzi pusty stan z linkiem do dodania
-- [x] 2.6 Z treningami wstawionymi przez SQL (dziś, dziś − 83, dziś − 84): sortowanie od najnowszego; dwa pierwsze z oznaczeniem „Liczy się do oceny”, trzeci bez
-- [x] 2.7 Lista czytelna na szerokości telefonu (~375 px), bez poziomego przewijania
+- [x] 2.4 Niezalogowany: `/workouts` przekierowuje na `/auth/signin` — 9b9bb34
+- [x] 2.5 Zalogowany bez treningów: widzi pusty stan z linkiem do dodania — 9b9bb34
+- [x] 2.6 Z treningami wstawionymi przez SQL (dziś, dziś − 83, dziś − 84): sortowanie od najnowszego; dwa pierwsze z oznaczeniem „Liczy się do oceny”, trzeci bez — 9b9bb34
+- [x] 2.7 Lista czytelna na szerokości telefonu (~375 px), bez poziomego przewijania — 9b9bb34
 
 ### Phase 3: Dodawanie treningu
 
 #### Automated
 
-- [ ] 3.1 Lint przechodzi: `npm run lint`
-- [ ] 3.2 Typy przechodzą: `npx astro check`
-- [ ] 3.3 Build przechodzi: `npm run build`
+- [x] 3.1 Lint przechodzi: `npm run lint`
+- [x] 3.2 Typy przechodzą: `npx astro check`
+- [x] 3.3 Build przechodzi: `npm run build`
 
 #### Manual
 
-- [ ] 3.4 Dodanie treningu z poprawnymi danymi (w tym przecinek `12,5` i pusty czas) → powrót na `/workouts`, trening na górze listy z oznaczeniem
-- [ ] 3.5 Puste wymagane pola, data jutrzejsza, dystans 0, przewyższenie ujemne, czas `1:75:00` → komunikaty pod polami, brak wysyłki
-- [ ] 3.6 Wysłanie daty z przyszłości z pominięciem walidacji klienta (np. curl lub zmiana `max` w devtools) → redirect z komunikatem błędu, nic nie zapisane
-- [ ] 3.7 Formularz wygodny na telefonie (klawiatura numeryczna, natywny wybór daty)
+- [x] 3.4 Dodanie treningu z poprawnymi danymi (w tym przecinek `12,5` i pusty czas) → powrót na `/workouts`, trening na górze listy z oznaczeniem
+- [x] 3.5 Puste wymagane pola, data jutrzejsza, dystans 0, przewyższenie ujemne, czas `1:75:00` → komunikaty pod polami, brak wysyłki
+- [x] 3.6 Wysłanie daty z przyszłości z pominięciem walidacji klienta (np. curl lub zmiana `max` w devtools) → redirect z komunikatem błędu, nic nie zapisane
+- [x] 3.7 Formularz wygodny na telefonie (klawiatura numeryczna, natywny wybór daty)
 
 ### Phase 4: Smoke, dokumentacja i wdrożenie
 
