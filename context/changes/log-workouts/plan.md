@@ -377,23 +377,23 @@ Migracja czysto addytywna (nowa tabela) — zgodna z zasadą expand/contract; `w
 
 #### Automated
 
-- [x] 3.1 Lint przechodzi: `npm run lint`
-- [x] 3.2 Typy przechodzą: `npx astro check`
-- [x] 3.3 Build przechodzi: `npm run build`
+- [x] 3.1 Lint przechodzi: `npm run lint` — 46ae2b7
+- [x] 3.2 Typy przechodzą: `npx astro check` — 46ae2b7
+- [x] 3.3 Build przechodzi: `npm run build` — 46ae2b7
 
 #### Manual
 
-- [x] 3.4 Dodanie treningu z poprawnymi danymi (w tym przecinek `12,5` i pusty czas) → powrót na `/workouts`, trening na górze listy z oznaczeniem
-- [x] 3.5 Puste wymagane pola, data jutrzejsza, dystans 0, przewyższenie ujemne, czas `1:75:00` → komunikaty pod polami, brak wysyłki
-- [x] 3.6 Wysłanie daty z przyszłości z pominięciem walidacji klienta (np. curl lub zmiana `max` w devtools) → redirect z komunikatem błędu, nic nie zapisane
-- [x] 3.7 Formularz wygodny na telefonie (klawiatura numeryczna, natywny wybór daty)
+- [x] 3.4 Dodanie treningu z poprawnymi danymi (w tym przecinek `12,5` i pusty czas) → powrót na `/workouts`, trening na górze listy z oznaczeniem — 46ae2b7
+- [x] 3.5 Puste wymagane pola, data jutrzejsza, dystans 0, przewyższenie ujemne, czas `1:75:00` → komunikaty pod polami, brak wysyłki — 46ae2b7
+- [x] 3.6 Wysłanie daty z przyszłości z pominięciem walidacji klienta (np. curl lub zmiana `max` w devtools) → redirect z komunikatem błędu, nic nie zapisane — 46ae2b7
+- [x] 3.7 Formularz wygodny na telefonie (klawiatura numeryczna, natywny wybór daty) — 46ae2b7
 
 ### Phase 4: Smoke, dokumentacja i wdrożenie
 
 #### Automated
 
-- [ ] 4.1 Lint przechodzi: `npm run lint`
-- [ ] 4.2 Pełny smoke przechodzi lokalnie na preview z lokalnym Supabase: `npm run build && npm run preview` + `npm run smoke`
+- [x] 4.1 Lint przechodzi: `npm run lint`
+- [x] 4.2 Pełny smoke przechodzi lokalnie na preview z lokalnym Supabase: `npm run build && npm run preview` + `npm run smoke`
 - [ ] 4.3 Job `smoke` w CI zielony na PR
 
 #### Manual

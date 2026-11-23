@@ -8,9 +8,21 @@ if (!["full", "readonly"].includes(SMOKE_MODE)) {
   console.error(`Unknown SMOKE_MODE "${SMOKE_MODE}" (expected "full" or "readonly")`);
   process.exit(2);
 }
-const email = `smoke-${Date.now()}@example.com`;
+const runId = Date.now();
+const email = `smoke-${runId}@example.com`;
+const otherEmail = `smoke-${runId}-b@example.com`;
 const password = "Smoke-Test-Passw0rd!";
 const jar = new Map();
+
+// Workout marker: a random 4-digit elevation (pl-PL renders 4 digits without a thousands separator).
+const elevationMarker = String(1000 + Math.floor(Math.random() * 9000));
+const renderedMarker = `${elevationMarker} m D+`;
+
+// "Today" in the app's zone (Europe/Warsaw), same as src/lib/dates.ts. The future date adds 2 days of margin.
+function warsawDate(offsetDays = 0) {
+  const shifted = new Date(Date.now() + offsetDays * 86_400_000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(shifted);
+}
 
 function cookieHeader() {
   return [...jar.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
@@ -38,12 +50,21 @@ async function request(path, { method = "GET", form } = {}) {
     body: form ? new URLSearchParams(form).toString() : undefined,
   });
   storeCookies(response);
-  return { status: response.status, location: response.headers.get("location") ?? "" };
+  return {
+    status: response.status,
+    location: response.headers.get("location") ?? "",
+    body: await response.text(),
+  };
+}
+
+function workoutForm(workoutDate) {
+  return { workoutDate, distanceKm: "5,5", elevationGainM: elevationMarker, duration: "" };
 }
 
 const readonlySteps = [
   ["home renders", () => request("/"), { status: 200 }],
   ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
 ];
 
 const writeSteps = [
@@ -63,8 +84,38 @@ const writeSteps = [
     { status: 302, location: "/" },
   ],
   ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
+  [
+    "add workout saves and redirects to list",
+    () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
+    // Exact match: "/workouts/new?error=..." also starts with "/workouts".
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
+  ["workouts list shows the new workout", () => request("/workouts"), { status: 200, bodyIncludes: renderedMarker }],
+  [
+    "add workout rejects a future date",
+    () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate(2)) }),
+    { status: 302, location: "/workouts/new?error=" },
+  ],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
   ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  [
+    "second runner signs up",
+    () => {
+      jar.clear();
+      return request("/api/auth/signup", { method: "POST", form: { email: otherEmail, password } });
+    },
+    { status: 302, location: "/auth/confirm-email" },
+  ],
+  [
+    "second runner signs in",
+    () => request("/api/auth/signin", { method: "POST", form: { email: otherEmail, password } }),
+    { status: 302, location: "/" },
+  ],
+  [
+    "second runner does not see first runner's workout",
+    () => request("/workouts"),
+    { status: 200, bodyExcludes: renderedMarker },
+  ],
 ];
 
 const steps = SMOKE_MODE === "readonly" ? readonlySteps : [...readonlySteps, ...writeSteps];
@@ -75,11 +126,21 @@ for (const [name, run, expected] of steps) {
   const actual = await run();
   const ok =
     actual.status === expected.status &&
-    (expected.location === undefined || actual.location.startsWith(expected.location));
+    (expected.location === undefined ||
+      (expected.exactLocation
+        ? actual.location === expected.location
+        : actual.location.startsWith(expected.location))) &&
+    (expected.bodyIncludes === undefined || actual.body.includes(expected.bodyIncludes)) &&
+    (expected.bodyExcludes === undefined || !actual.body.includes(expected.bodyExcludes));
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}  -> ${actual.status} ${actual.location}`);
   if (!ok) {
     failed++;
-    console.log(`      expected ${expected.status} ${expected.location ?? ""}`);
+    const bodyCheck = expected.bodyIncludes
+      ? ` body includes "${expected.bodyIncludes}"`
+      : expected.bodyExcludes
+        ? ` body excludes "${expected.bodyExcludes}"`
+        : "";
+    console.log(`      expected ${expected.status} ${expected.location ?? ""}${bodyCheck}`);
   }
 }
 

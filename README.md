@@ -119,7 +119,30 @@ npx supabase stop
 
 The local Studio UI is available at `http://localhost:54323`.
 
-No database tables or migrations are required — this project uses Supabase Auth's built-in `auth.users` table only.
+### Database schema and migrations
+
+Migrations live in `supabase/migrations/` (`YYYYMMDDHHmmss_short_description.sql`). The app's domain data:
+
+| Table             | Contents                                                                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public.workouts` | A runner's workouts (date, distance, elevation gain, optional duration). RLS restricts `select`/`insert` to the owner (`user_id = auth.uid()`). |
+
+Every new table enables RLS with per-operation, per-role policies. `auth.users` deletes cascade to the runner's rows.
+
+Apply the migrations to a clean local database:
+
+```bash
+npx supabase db reset
+```
+
+**Production migrations need human approval.** Apply them **before** merging the code that depends on them, because every push to `main` deploys:
+
+```bash
+npx supabase link        # once per machine
+npx supabase db push
+```
+
+Keep migrations expand/contract (add first, remove in a later release). `wrangler rollback` reverts the code but not the database.
 
 ### Using a cloud Supabase project instead
 
