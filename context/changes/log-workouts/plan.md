@@ -392,12 +392,12 @@ Migracja czysto addytywna (nowa tabela) — zgodna z zasadą expand/contract; `w
 
 #### Automated
 
-- [x] 4.1 Lint przechodzi: `npm run lint`
-- [x] 4.2 Pełny smoke przechodzi lokalnie na preview z lokalnym Supabase: `npm run build && npm run preview` + `npm run smoke`
-- [ ] 4.3 Job `smoke` w CI zielony na PR
+- [x] 4.1 Lint przechodzi: `npm run lint` — 816064e
+- [x] 4.2 Pełny smoke przechodzi lokalnie na preview z lokalnym Supabase: `npm run build && npm run preview` + `npm run smoke` — 816064e
+- [x] 4.3 Job `smoke` w CI zielony na PR — 816064e
 
 #### Manual
 
-- [ ] 4.4 Migracja zastosowana na produkcyjnym Supabase (`npx supabase db push`, za zgodą człowieka) przed merge'em
-- [ ] 4.5 Po deployu readonly smoke na produkcji przechodzi
-- [ ] 4.6 Na produkcji: dodanie treningu na telefonie i jego widoczność na liście z oznaczeniem
+- [x] 4.4 Migracja zastosowana na produkcyjnym Supabase (`npx supabase db push`, za zgodą człowieka) przed merge'em
+- [x] 4.5 Po deployu readonly smoke na produkcji przechodzi
+- [x] 4.6 Na produkcji: dodanie treningu na telefonie i jego widoczność na liście z oznaczeniem
