@@ -39,14 +39,14 @@ Biegacz ultra przed zawodami nie wie, czy dotychczasowe treningi wystarczą do u
 
 ## At a glance
 
-| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status      |
-| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | ----------- |
-| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | in-progress |
-| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | ready       |
-| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | proposed    |
-| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | proposed    |
-| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | ready       |
-| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | proposed    |
+| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status   |
+| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | -------- |
+| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | done     |
+| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | ready    |
+| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | proposed |
+| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | proposed |
+| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | ready    |
+| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | proposed |
 
 ## Streams
 
@@ -95,7 +95,7 @@ Wydzielenie ich wcześniej nie odblokowałoby żadnego wycinka, którego nie da 
   - Czy data treningu jest polem obowiązkowym (PRD wymienia „m.in. dystans, czas, przewyższenie”, a okno 12 tygodni wymaga daty)? — Owner: user. Block: no.
   - Czy można wpisać trening z datą w przyszłości? — Owner: user. Block: no.
 - **Risk:** Pierwsze dane domenowe w aplikacji — tu powstaje wzorzec izolacji danych biegacza, który powielą kolejne wycinki; błąd w nim narusza guardrail prywatności.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-02: Bieg docelowy
 
@@ -193,3 +193,5 @@ PRD nie ma otwartych pytań (`## Open Questions`: „Brak otwartych pytań”). 
 ## Milestone History
 
 ## Done
+
+- **S-01: user can dodać trening (data, dystans, czas, przewyższenie) i zobaczyć listę swoich treningów — najnowsze na górze — z oznaczeniem tych, które liczą się do oceny gotowości (ostatnie 12 tygodni).** — Archived 2026-11-23 → `context/archive/2026-11-23-log-workouts/`. Lesson: —.
