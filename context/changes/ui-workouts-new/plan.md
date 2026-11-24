@@ -474,12 +474,12 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 5.1 `npm run lint:ui` kończy się kodem 0
-- [x] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia`
-- [x] 5.3 `npm run build:gated` przechodzi
-- [x] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli
+- [x] 5.1 `npm run lint:ui` kończy się kodem 0 — c4eef97
+- [x] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia` — c4eef97
+- [x] 5.3 `npm run build:gated` przechodzi — c4eef97
+- [x] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli — c4eef97
 
 #### Manual
 
-- [x] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku
-- [x] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md`
+- [x] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku — c4eef97
+- [x] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md` — c4eef97

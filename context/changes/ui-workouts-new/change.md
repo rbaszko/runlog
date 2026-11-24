@@ -1,7 +1,7 @@
 ---
 change_id: ui-workouts-new
 title: Audyt UI i kontrakt design systemu dla widoku /workouts/new
-status: implementing
+status: implemented
 created: 2026-11-24
 updated: 2026-11-24
 archived_at: null
