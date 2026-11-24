@@ -407,6 +407,21 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 - Poprzednie decyzje: `context/archive/2026-11-23-log-workouts/plan.md:224`
 - Lessons: `context/foundation/lessons.md` (`build:gated`, smoke tylko readonly na produkcji)
 
+## Adaptacje w trakcie implementacji
+
+Odstępstwa od sekcji „Changes Required” powyżej (bloki faz zostają bez zmian jako zapis pierwotnego planu):
+
+1. **Faza 1, komponenty shadcn:** `npx shadcn@latest add` wygenerował import `cn` z paczki npm `cn` (i ją doinstalował) oraz zbiorczą paczkę `radix-ui`. Importy przepięto na `@/lib/utils`, paczkę `cn` odinstalowano, a `radix-ui` zastąpiono `@radix-ui/react-label` (jak `@radix-ui/react-slot` w `button.tsx`). Commit 62e3135.
+2. **Faza 4, kitchen sink:** ikony podane jako JSX w propsach z pliku `.astro` nie są elementami Reacta (`/dev/ui` zwracało 500, czego `astro check` i build nie wykryły). Stany 2–6 przeniesiono do `src/components/dev/KitchenSink.tsx`; `ui.astro` renderuje go obok `WorkoutForm`. Stany disabled i loading są w jednej karcie, bo oba wynikają z `pending`. Commit 87608e7.
+3. **Faza 4, zrzuty:** zamiast jednego `dev-ui-focus.png` są dwa (`dev-ui-focus-field.png`, `dev-ui-focus-link.png`), bo fokus może być naraz tylko na jednym elemencie. Commit 87608e7.
+4. **Faza 5, skrypt:** `scripts/check-ui-literals.mjs` używa `node:path` obok `node:fs` (normalizacja ścieżek z lint-staged); nadal bez zależności zewnętrznych. Lista `GUARDED_FILES` obejmuje też `KitchenSink.tsx`. Commit 9612744.
+5. **Review (F1):** `useSubmitPending` ma awaryjny reset `pending` po 15 s, bo przerwana wysyłka (Esc, Stop) zostawiała przycisk zablokowany. Raport: `reviews/impl-review.md`.
+6. **Review (F2):** regex skryptu łapie też klasy z segmentem strony/modyfikatora (`border-t-white`, `ring-offset-white`), `decoration`/`accent`/`caret`, dowolne wartości arbitralne i funkcje `color-mix`/`lab`; nie zgłasza kotwic `href="#..."`. Raport: `reviews/impl-review.md`.
+7. **Review (F5):** po nieudanej walidacji klienta fokus przechodzi na pierwsze pole z `aria-invalid` (`focusFirstInvalidField` w `src/lib/form.ts`, użyte w 4 formularzach).
+8. **Review (F6):** podpowiedź pola (`hint`) ma `id="<pole>-hint"` i jest wskazywana w `aria-describedby`, gdy nie ma błędu.
+9. **Review (F8):** `Button` i `Input` mają pełny ring `--ring` (`ring-2`, w przycisku z `ring-offset-2`) zamiast `ring-ring/50 ring-[3px]`; zrzut `dev-ui-focus-button.png`.
+10. **Review (F10):** `scripts/check-ui-literals.mjs` liczy ścieżki od katalogu repo i zgłasza brakujący pilnowany plik czytelnym komunikatem.
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -415,71 +430,71 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 1.1 Nowe pliki istnieją: `ls src/components/ui/{input,label,card}.tsx` — d8ccd91
-- [x] 1.2 `git diff --stat` pokazuje zmiany tylko w `Layout.astro`, nowych plikach `ui/` i ewentualnie `package.json`/`package-lock.json` — d8ccd91
-- [x] 1.3 Lint przechodzi: `npm run lint` — d8ccd91
-- [x] 1.4 Typy przechodzą: `npx astro check` — d8ccd91
+- [x] 1.1 Nowe pliki istnieją: `ls src/components/ui/{input,label,card}.tsx` — 62e3135
+- [x] 1.2 `git diff --stat` pokazuje zmiany tylko w `Layout.astro`, nowych plikach `ui/` i ewentualnie `package.json`/`package-lock.json` — 62e3135
+- [x] 1.3 Lint przechodzi: `npm run lint` — 62e3135
+- [x] 1.4 Typy przechodzą: `npx astro check` — 62e3135
 
 #### Manual
 
-- [x] 1.5 `/workouts/new` w `npm run dev` wygląda tak jak przed zmianą, bez białych pasów przy overscrollu — d8ccd91
+- [x] 1.5 `/workouts/new` w `npm run dev` wygląda tak jak przed zmianą, bez białych pasów przy overscrollu — 62e3135
 
 ### Phase 2: Wartości tokenów
 
 #### Automated
 
-- [x] 2.1 Brak hexów poza blokami wartości w `global.css` — f808111
-- [x] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link` — f808111
-- [x] 2.3 `npm run lint` i `npx astro check` przechodzą — f808111
-- [x] 2.4 `npm run build` przechodzi — f808111
+- [x] 2.1 Brak hexów poza blokami wartości w `global.css` — 0cc9eac
+- [x] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link` — 0cc9eac
+- [x] 2.3 `npm run lint` i `npx astro check` przechodzą — 0cc9eac
+- [x] 2.4 `npm run build` przechodzi — 0cc9eac
 
 #### Manual
 
-- [x] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą — f808111
-- [x] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys — f808111
+- [x] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą — 0cc9eac
+- [x] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys — 0cc9eac
 
 ### Phase 3: Jeden widok
 
 #### Automated
 
-- [x] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new` — 874f0af
-- [x] 3.2 `npm run lint` i `npx astro check` przechodzą — 874f0af
-- [x] 3.3 `npm run build` przechodzi — 874f0af
+- [x] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new` — 247c15d
+- [x] 3.2 `npm run lint` i `npx astro check` przechodzą — 247c15d
+- [x] 3.3 `npm run build` przechodzi — 247c15d
 
 #### Manual
 
-- [x] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety — 874f0af
-- [x] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne — 874f0af
-- [x] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych — 874f0af
+- [x] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety — 247c15d
+- [x] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne — 247c15d
+- [x] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych — 247c15d
 
 ### Phase 4: Stany
 
 #### Automated
 
-- [x] 4.1 `useFormStatus` nie występuje w `src/` — cc74836
-- [x] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro` — cc74836
-- [x] 4.3 `npm run lint` i `npx astro check` przechodzą — cc74836
-- [x] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404 — cc74836
-- [x] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke` — cc74836
+- [x] 4.1 `useFormStatus` nie występuje w `src/` — 87608e7
+- [x] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro` — 87608e7
+- [x] 4.3 `npm run lint` i `npx astro check` przechodzą — 87608e7
+- [x] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404 — 87608e7
+- [x] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke` — 87608e7
 
 #### Manual
 
-- [x] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu — cc74836
-- [x] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny — cc74836
-- [x] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit — cc74836
-- [x] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera — cc74836
-- [x] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A — cc74836
+- [x] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu — 87608e7
+- [x] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny — 87608e7
+- [x] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit — 87608e7
+- [x] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera — 87608e7
+- [x] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A — 87608e7
 
 ### Phase 5: Utrwalenie
 
 #### Automated
 
-- [x] 5.1 `npm run lint:ui` kończy się kodem 0 — c4eef97
-- [x] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia` — c4eef97
-- [x] 5.3 `npm run build:gated` przechodzi — c4eef97
-- [x] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli — c4eef97
+- [x] 5.1 `npm run lint:ui` kończy się kodem 0 — 9612744
+- [x] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia` — 9612744
+- [x] 5.3 `npm run build:gated` przechodzi — 9612744
+- [x] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli — 9612744
 
 #### Manual
 
-- [x] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku — c4eef97
-- [x] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md` — c4eef97
+- [x] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku — 9612744
+- [x] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md` — 9612744

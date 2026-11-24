@@ -5,6 +5,7 @@ import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
+import { focusFirstInvalidField } from "@/lib/form";
 
 interface Props {
   serverError?: string | null;
@@ -36,8 +37,13 @@ export default function SignInForm({ serverError }: Props) {
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (pending || !validate()) {
+    if (pending) {
       e.preventDefault();
+      return;
+    }
+    if (!validate()) {
+      e.preventDefault();
+      focusFirstInvalidField(e.currentTarget);
       return;
     }
     markPending();

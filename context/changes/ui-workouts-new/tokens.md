@@ -22,3 +22,7 @@ Bez zmian w `.dark` (wartości startera już odpowiadały wyglądowi): `--border
 W `:root` (jasny motyw, nieużywany) dodano `--background-raised` = `--muted` (`oklch(0.97 0 0)`) i `--link` = `--primary` (`oklch(0.205 0 0)`), żeby oba motywy miały ten sam zestaw nazw.
 
 Nagłówek „Dodaj trening” miał gradient tekstu `from-blue-200 to-purple-200`. Zgodnie z decyzją w planie nie dostaje tokenów i przechodzi na `text-foreground`.
+
+## Role jeszcze niedopasowane (review F9)
+
+W `.dark` role `--popover`, `--popover-foreground`, `--secondary`, `--secondary-foreground`, `--muted`, `--accent`, `--accent-foreground` oraz `--sidebar-*` mają nadal szare wartości startera shadcn. Ta zmiana ich nie używa. Pierwsza zmiana, która doda komponent korzystający z tych ról (np. `dropdown-menu`, `popover`, wariant `secondary` przycisku, `sidebar`), powinna dopasować je do motywu, czyli granatu z `--background`/`--background-raised` i fioletu z `--primary`, i dopisać wartości do tej tabeli.

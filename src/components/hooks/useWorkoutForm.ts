@@ -2,6 +2,7 @@ import type React from "react";
 import { useMemo, useState } from "react";
 import { createWorkoutSchema, type WorkoutFormValues } from "@/lib/validation/workout";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
+import { focusFirstInvalidField } from "@/lib/form";
 
 type WorkoutFormErrors = Partial<Record<keyof WorkoutFormValues, string>>;
 
@@ -38,8 +39,13 @@ export function useWorkoutForm(today: string) {
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (pending || !validate()) {
+    if (pending) {
       e.preventDefault();
+      return;
+    }
+    if (!validate()) {
+      e.preventDefault();
+      focusFirstInvalidField(e.currentTarget);
       return;
     }
     markPending();

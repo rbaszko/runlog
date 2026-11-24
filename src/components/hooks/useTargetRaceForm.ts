@@ -2,6 +2,7 @@ import type React from "react";
 import { useMemo, useState } from "react";
 import { createTargetRaceSchema, type TargetRaceFormValues } from "@/lib/validation/target-race";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
+import { focusFirstInvalidField } from "@/lib/form";
 
 type TargetRaceFormErrors = Partial<Record<keyof TargetRaceFormValues, string>>;
 
@@ -36,8 +37,13 @@ export function useTargetRaceForm(today: string, initialValues: TargetRaceFormVa
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (pending || !validate()) {
+    if (pending) {
       e.preventDefault();
+      return;
+    }
+    if (!validate()) {
+      e.preventDefault();
+      focusFirstInvalidField(e.currentTarget);
       return;
     }
     markPending();

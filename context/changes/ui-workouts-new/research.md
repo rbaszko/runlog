@@ -55,6 +55,7 @@ Sugerowane mapowanie na fazy `/10x-plan` (decyzja należy do planu): C1 → fazy
 - **C3:** naprawione (`useSubmitPending` w 4 formularzach, faza 4).
 - **C4:** naprawione (`aria-invalid`, `aria-describedby`, `role="alert"`, fokus `a`/`button` z `--ring`).
 - **C5:** naprawione `lang="pl"` i polskie etykiety Topbara. **Deferred:** whitelista albo kody błędów zamiast tekstu w `?error=` , nieaktualny komunikat z `?error=` widoczny nad poprawionym formularzem aż do kolejnego wysłania oraz powrót na stronę docelową po logowaniu. Powód: zmiany w API (`api/workouts.ts`, `api/target-race.ts`, `api/auth/*`) i middleware, czyli poza zmianą UI. Kandydat na osobną zmianę.
+- **Nowe po review (F7), deferred:** tłumaczenie stron i formularzy auth (`auth/*.astro`, `SignInForm.tsx`, `SignUpForm.tsx`, m.in. „Sign in”, „Signing in...”, „Create account”). Po zmianie na `<html lang="pl">` czytnik ekranu czyta te angielskie teksty z polską wymową. Powód odłożenia: tłumaczenie auth jest w „What We're NOT Doing” planu. Kandydat na osobną zmianę razem z C1 dla stron auth.
 
 ## Detailed Findings
 

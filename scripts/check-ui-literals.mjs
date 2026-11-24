@@ -1,9 +1,12 @@
 // UI literal check: views that were moved onto design tokens must not get hardcoded colours back.
-// Zero dependencies on purpose. Scans GUARDED_FILES for palette classes, colour functions, hex and arbitrary px/rem values.
+// Zero dependencies on purpose. Scans GUARDED_FILES for palette classes, colour functions, hex and arbitrary values.
 // Without arguments it scans every guarded file; with paths (lint-staged) it scans only the guarded ones among them.
 // Tokens live in src/styles/global.css, components in src/components/ui/ — see the "## UI" section in CLAUDE.md.
-import { readFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+
+// Paths are relative to the repo root, wherever the script is run from.
+const REPO_ROOT = resolve(import.meta.dirname, "..");
 
 // Files already cleaned onto tokens. Extend this list with every UI change that cleans another view.
 const GUARDED_FILES = [
@@ -20,19 +23,35 @@ const GUARDED_FILES = [
 
 const PALETTE =
   "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black";
-const UTILITIES = "bg|text|border|ring|outline|from|via|to|fill|stroke|shadow|divide|placeholder";
+const UTILITIES =
+  "bg|text|border|ring|outline|from|via|to|fill|stroke|shadow|divide|placeholder|decoration|accent|caret";
+// Optional side/modifier segment between utility and colour: border-t-white, ring-offset-white, divide-x-gray-200.
+const SIDE = "t|r|b|l|x|y|s|e|offset";
 const LITERAL = new RegExp(
-  String.raw`#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(|-\[[0-9.]+(px|rem)\]|\b(${UTILITIES})-(${PALETTE})\b`,
+  [
+    String.raw`(?<!href=["'])#[0-9a-fA-F]{3,8}\b`, // hex colour, but not an in-page anchor like href="#add"
+    String.raw`\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix|color)\(`, // colour functions
+    String.raw`-\[[^\]\s]+\]`, // any arbitrary value: p-[13px], w-[50%], bg-[#fff], text-[color:red]
+    String.raw`\b(?:${UTILITIES})(?:-(?:${SIDE}))?-(?:${PALETTE})\b`, // palette classes
+  ].join("|"),
   "g",
 );
 
-const toRepoPath = (path) => relative(process.cwd(), resolve(path)).replaceAll("\\", "/");
+const toRepoPath = (path) => relative(REPO_ROOT, resolve(path)).replaceAll("\\", "/");
 const args = process.argv.slice(2).map(toRepoPath);
 const targets = args.length === 0 ? GUARDED_FILES : GUARDED_FILES.filter((file) => args.includes(file));
 
+const missing = targets.filter((file) => !existsSync(join(REPO_ROOT, file)));
+if (missing.length > 0) {
+  console.error(
+    `Guarded file(s) not found, update GUARDED_FILES in scripts/check-ui-literals.mjs:\n  ${missing.join("\n  ")}`,
+  );
+  process.exit(1);
+}
+
 let hits = 0;
 for (const file of targets) {
-  const lines = readFileSync(file, "utf8").split("\n");
+  const lines = readFileSync(join(REPO_ROOT, file), "utf8").split("\n");
   lines.forEach((line, index) => {
     for (const match of line.matchAll(LITERAL)) {
       hits++;

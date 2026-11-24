@@ -59,7 +59,7 @@ export function FormField({
           min={min}
           max={max}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
           className="pl-10"
         />
         {endContent}
@@ -69,9 +69,9 @@ export function FormField({
           <CircleAlert className="size-3" />
           {error}
         </p>
-      ) : (
-        hint
-      )}
+      ) : hint ? (
+        <div id={`${id}-hint`}>{hint}</div>
+      ) : null}
     </div>
   );
 }
