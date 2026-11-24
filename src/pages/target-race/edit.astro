@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import TargetRaceForm from "@/components/target-race/TargetRaceForm";
+import { ServerError } from "@/components/auth/ServerError";
 import { createClient } from "@/lib/supabase";
 import { getTargetRace } from "@/lib/services/target-race";
 import { todayInAppZone } from "@/lib/dates";
@@ -11,17 +12,23 @@ import type { TargetRace } from "@/types";
 // „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
 const today = todayInAppZone();
 const { user } = Astro.locals;
-let error = Astro.url.searchParams.get("error");
+const error = Astro.url.searchParams.get("error");
 
+// Bez udanego odczytu nie pokazujemy formularza: zapis (upsert) zastąpiłby bieg, którego biegacz nie widział.
+const LOAD_FAILED = "Nie udało się wczytać aktualnego biegu docelowego. Spróbuj ponownie później.";
 let race: TargetRace | null = null;
+let loadError: string | null = null;
+
 const supabase = createClient(Astro.request.headers, Astro.cookies);
-if (supabase && user) {
+if (!supabase || !user) {
+  loadError = LOAD_FAILED;
+} else {
   try {
     race = await getTargetRace(supabase, user.id);
-  } catch (loadError) {
+  } catch (err) {
     // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
-    console.error(loadError);
-    error ??= "Nie udało się wczytać aktualnego biegu docelowego.";
+    console.error(err);
+    loadError = LOAD_FAILED;
   }
 }
 
@@ -39,21 +46,34 @@ const initialValues: TargetRaceFormValues = race
 const heading = race ? "Zmień bieg docelowy" : "Wpisz bieg docelowy";
 ---
 
-<Layout title={`${heading} — RunLog`}>
+<Layout title={`${loadError ? "Bieg docelowy" : heading} — RunLog`}>
   <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
     <Topbar />
 
     <main class="mx-auto max-w-sm">
       <div class="rounded-2xl border border-white/10 bg-white/10 p-6 text-white backdrop-blur-xl sm:p-8">
-        <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
-          {heading}
-        </h1>
-        <TargetRaceForm today={today} initialValues={initialValues} serverError={error} client:load />
-        <p class="mt-4 text-center text-sm">
-          <a href="/target-race" class="text-purple-300 hover:underline">
-            Anuluj
-          </a>
-        </p>
+        {loadError ? (
+          <>
+            <ServerError message={loadError} />
+            <p class="mt-4 text-center text-sm">
+              <a href="/target-race" class="text-purple-300 hover:underline">
+                Wróć
+              </a>
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
+              {heading}
+            </h1>
+            <TargetRaceForm today={today} initialValues={initialValues} serverError={error} client:load />
+            <p class="mt-4 text-center text-sm">
+              <a href="/target-race" class="text-purple-300 hover:underline">
+                Anuluj
+              </a>
+            </p>
+          </>
+        )}
       </div>
     </main>
   </div>

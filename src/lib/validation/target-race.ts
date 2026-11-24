@@ -24,6 +24,7 @@ export const TARGET_RACE_FORM_FIELDS = ["name", "raceDate", "distanceKm", "eleva
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const DECIMAL_PATTERN = /^\d+(?:\.(\d+))?$/;
 const INTEGER_PATTERN = /^\d+$/;
+const CONTROL_CHAR_PATTERN = /\p{Cc}/u;
 
 function fail(ctx: z.RefinementCtx, message: string): never {
   ctx.addIssue({ code: "custom", message });
@@ -37,6 +38,8 @@ const nameField = z.string().transform((raw, ctx) => {
   if (value.length > MAX_RACE_NAME_LENGTH) {
     return fail(ctx, `Nazwa biegu może mieć najwyżej ${MAX_RACE_NAME_LENGTH} znaków`);
   }
+  // Znaki sterujące (np. NUL, którego Postgres `text` nie przyjmuje) — błąd pola zamiast ogólnego błędu zapisu.
+  if (CONTROL_CHAR_PATTERN.test(value)) return fail(ctx, "Nazwa biegu zawiera niedozwolone znaki");
   return value;
 });
 

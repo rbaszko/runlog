@@ -22,7 +22,12 @@ create table public.target_races (
 comment on table public.target_races is 'Bieg docelowy biegacza (co najwyżej jeden); widoczny wyłącznie dla właściciela (RLS).';
 
 revoke all on table public.target_races from anon, authenticated;
-grant select, insert, update on table public.target_races to authenticated;
+grant select, insert on table public.target_races to authenticated;
+-- Update tylko na kolumny edytowalne (id i created_at są niezmienne). user_id musi tu być, bo upsert przez
+-- PostgREST robi `on conflict do update set` na wszystkich wysłanych kolumnach; polityka update i tak
+-- wymusza user_id = auth.uid().
+grant update (user_id, name, race_date, distance_km, elevation_gain_m, updated_at)
+  on table public.target_races to authenticated;
 
 alter table public.target_races enable row level security;
 

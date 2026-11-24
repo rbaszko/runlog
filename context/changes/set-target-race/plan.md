@@ -344,8 +344,8 @@ Nowa tabela, migracja addytywna (expand). Rollback kodu (`wrangler rollback`) ni
 
 #### Automated
 
-- [x] 3.1 Pełny smoke przechodzi lokalnie na czystej bazie: `npx supabase db reset && npm run smoke`
-- [x] 3.2 Lint, typy i build przechodzą: `npm run build:gated`
+- [x] 3.1 Pełny smoke przechodzi lokalnie na czystej bazie: `npx supabase db reset && npm run smoke` — 3a4c47f
+- [x] 3.2 Lint, typy i build przechodzą: `npm run build:gated` — 3a4c47f
 - [ ] 3.3 CI na PR zielone (`ci`, `smoke`)
 
 #### Manual
