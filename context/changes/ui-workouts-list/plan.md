@@ -332,10 +332,10 @@ Nie dotyczy (brak zmian danych i API).
 
 #### Automated
 
-- [x] 4.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 12 pilnowanych plików
-- [x] 4.2 `npm run build:gated` przechodzi
-- [x] 4.3 `CLAUDE.md` wspomina `--success` i `buttonVariants` w sekcji `## UI`
+- [x] 4.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 12 pilnowanych plików — c434f12
+- [x] 4.2 `npm run build:gated` przechodzi — c434f12
+- [x] 4.3 `CLAUDE.md` wspomina `--success` i `buttonVariants` w sekcji `## UI` — c434f12
 
 #### Manual
 
-- [x] 4.4 Podsekcja statusu zarzutów w `research.md` przejrzana
+- [x] 4.4 Podsekcja statusu zarzutów w `research.md` przejrzana — c434f12
