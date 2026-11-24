@@ -317,28 +317,28 @@ Nowa tabela, migracja addytywna (expand). Rollback kodu (`wrangler rollback`) ni
 
 #### Automated
 
-- [x] 1.1 Migracja aplikuje się na czystej bazie: `npx supabase db reset`
-- [x] 1.2 Lint, typy i build przechodzą: `npm run build:gated`
+- [x] 1.1 Migracja aplikuje się na czystej bazie: `npx supabase db reset` — 1d38995
+- [x] 1.2 Lint, typy i build przechodzą: `npm run build:gated` — 1d38995
 
 #### Manual
 
-- [x] 1.3 W Supabase Studio lokalnie: tabela `target_races` ma włączony RLS i dokładnie trzy polityki (select/insert/update) dla `authenticated`, bez polityki delete
+- [x] 1.3 W Supabase Studio lokalnie: tabela `target_races` ma włączony RLS i dokładnie trzy polityki (select/insert/update) dla `authenticated`, bez polityki delete — 1d38995
 
 ### Phase 2: Podgląd i edycja
 
 #### Automated
 
-- [ ] 2.1 Lint, typy i build przechodzą: `npm run build:gated`
-- [ ] 2.2 Istniejący smoke przechodzi lokalnie: `npm run smoke`
+- [x] 2.1 Lint, typy i build przechodzą: `npm run build:gated`
+- [x] 2.2 Istniejący smoke przechodzi lokalnie: `npm run smoke`
 
 #### Manual
 
-- [ ] 2.3 Bez biegu `/target-race` pokazuje pusty stan; po wpisaniu biegu karta pokazuje nazwę, dystans, przewyższenie, datę i „za N dni”
-- [ ] 2.4 Zmiana biegu nadpisuje poprzedni (w bazie nadal jeden wiersz biegacza), a formularz edycji otwiera się z aktualnymi wartościami
-- [ ] 2.5 Data z przeszłości, data dalej niż 3 lata, pusty dystans i ujemne przewyższenie są odrzucane z polskim komunikatem (klient i serwer)
-- [ ] 2.6 Bieg płaski (przewyższenie 0) i bieg bez nazwy zapisują się poprawnie
-- [ ] 2.7 Na telefonie (wąski widok przeglądarki) obie strony są czytelne i formularz da się wypełnić
-- [ ] 2.8 Niezalogowany użytkownik na `/target-race/edit` trafia na logowanie
+- [x] 2.3 Bez biegu `/target-race` pokazuje pusty stan; po wpisaniu biegu karta pokazuje nazwę, dystans, przewyższenie, datę i „za N dni”
+- [x] 2.4 Zmiana biegu nadpisuje poprzedni (w bazie nadal jeden wiersz biegacza), a formularz edycji otwiera się z aktualnymi wartościami
+- [x] 2.5 Data z przeszłości, data dalej niż 3 lata, pusty dystans i ujemne przewyższenie są odrzucane z polskim komunikatem (klient i serwer)
+- [x] 2.6 Bieg płaski (przewyższenie 0) i bieg bez nazwy zapisują się poprawnie
+- [x] 2.7 Na telefonie (wąski widok przeglądarki) obie strony są czytelne i formularz da się wypełnić
+- [x] 2.8 Niezalogowany użytkownik na `/target-race/edit` trafia na logowanie
 
 ### Phase 3: Smoke, dokumentacja i wdrożenie
 

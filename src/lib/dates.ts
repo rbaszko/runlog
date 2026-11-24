@@ -27,6 +27,15 @@ export function addDays(date: string, days: number): string {
   return shifted.toISOString().slice(0, 10);
 }
 
+/** Liczba dni kalendarzowych od `from` do `to` (ujemna, gdy `to` jest wcześniej). Np. dni do startu biegu. */
+export function daysBetween(from: string, to: string): number {
+  const toUtc = (date: string) => {
+    const [year, month, day] = date.split("-").map(Number);
+    return Date.UTC(year, month - 1, day);
+  };
+  return Math.round((toUtc(to) - toUtc(from)) / MS_PER_DAY);
+}
+
 /** Pierwszy dzień okna oceny: `today − 83` (okno obejmuje 84 dni włącznie z dziś). */
 export function scoringWindowStart(today: string): string {
   return addDays(today, -(SCORING_WINDOW_DAYS - 1));

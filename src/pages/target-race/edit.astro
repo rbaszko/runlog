@@ -1,0 +1,60 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import TargetRaceForm from "@/components/target-race/TargetRaceForm";
+import { createClient } from "@/lib/supabase";
+import { getTargetRace } from "@/lib/services/target-race";
+import { todayInAppZone } from "@/lib/dates";
+import type { TargetRaceFormValues } from "@/lib/validation/target-race";
+import type { TargetRace } from "@/types";
+
+// „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
+const today = todayInAppZone();
+const { user } = Astro.locals;
+let error = Astro.url.searchParams.get("error");
+
+let race: TargetRace | null = null;
+const supabase = createClient(Astro.request.headers, Astro.cookies);
+if (supabase && user) {
+  try {
+    race = await getTargetRace(supabase, user.id);
+  } catch (loadError) {
+    // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
+    console.error(loadError);
+    error ??= "Nie udało się wczytać aktualnego biegu docelowego.";
+  }
+}
+
+// Wartości formularza to stringi; dystans z przecinkiem dziesiętnym, bez jednostki
+// (`formatDistance` dokleja „ km”, co nie przeszłoby walidacji przy ponownym zapisie).
+const initialValues: TargetRaceFormValues = race
+  ? {
+      name: race.name ?? "",
+      raceDate: race.raceDate,
+      distanceKm: String(race.distanceKm).replace(".", ","),
+      elevationGainM: String(race.elevationGainM),
+    }
+  : { name: "", raceDate: "", distanceKm: "", elevationGainM: "" };
+
+const heading = race ? "Zmień bieg docelowy" : "Wpisz bieg docelowy";
+---
+
+<Layout title={`${heading} — RunLog`}>
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto max-w-sm">
+      <div class="rounded-2xl border border-white/10 bg-white/10 p-6 text-white backdrop-blur-xl sm:p-8">
+        <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
+          {heading}
+        </h1>
+        <TargetRaceForm today={today} initialValues={initialValues} serverError={error} client:load />
+        <p class="mt-4 text-center text-sm">
+          <a href="/target-race" class="text-purple-300 hover:underline">
+            Anuluj
+          </a>
+        </p>
+      </div>
+    </main>
+  </div>
+</Layout>

@@ -19,6 +19,7 @@ interface FormFieldProps {
   icon: ReactNode;
   endContent?: ReactNode;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  min?: string;
   max?: string;
 }
 
@@ -35,6 +36,7 @@ export function FormField({
   icon,
   endContent,
   inputMode,
+  min,
   max,
 }: FormFieldProps) {
   return (
@@ -54,6 +56,7 @@ export function FormField({
           }}
           placeholder={placeholder}
           inputMode={inputMode}
+          min={min}
           max={max}
           className={cn(
             inputBase,
