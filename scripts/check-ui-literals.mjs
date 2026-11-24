@@ -22,6 +22,9 @@ const GUARDED_FILES = [
   "src/pages/workouts/index.astro",
   "src/components/workouts/WorkoutListItem.astro",
   "src/components/workouts/WorkoutsEmptyState.astro",
+  "src/components/Welcome.astro",
+  "src/components/Logo.astro",
+  "src/components/HomeIllustration.astro",
 ];
 
 const PALETTE =

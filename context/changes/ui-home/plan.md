@@ -260,25 +260,25 @@ Nie dotyczy. Przeglądarki mogą trzymać stary favicon w cache; po odświeżeni
 
 #### Automated
 
-- [x] 2.1 Regex `lint:ui` daje 0 trafień w `Welcome.astro`
-- [x] 2.2 `Welcome.astro` nie zawiera tekstów startera ani `style=`
-- [x] 2.3 `npm run build:gated` przechodzi
-- [x] 2.4 Zrzuty `/` desktop i 375 px zapisane
+- [x] 2.1 Regex `lint:ui` daje 0 trafień w `Welcome.astro` — 7741f9e
+- [x] 2.2 `Welcome.astro` nie zawiera tekstów startera ani `style=` — 7741f9e
+- [x] 2.3 `npm run build:gated` przechodzi — 7741f9e
+- [x] 2.4 Zrzuty `/` desktop i 375 px zapisane — 7741f9e
 
 #### Manual
 
-- [x] 2.5 `/` niezalogowany: logo, nazwa i zdanie na środku; logowanie w prawym górnym rogu
-- [x] 2.6 Tab przez Topbar: widoczny fokus
-- [x] 2.7 Po zalogowaniu Topbar wygląda jak wcześniej
+- [x] 2.5 `/` niezalogowany: logo, nazwa i zdanie na środku; logowanie w prawym górnym rogu — 7741f9e
+- [x] 2.6 Tab przez Topbar: widoczny fokus — 7741f9e
+- [x] 2.7 Po zalogowaniu Topbar wygląda jak wcześniej — 7741f9e
 
 ### Phase 3: Utrwalenie
 
 #### Automated
 
-- [ ] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 14 pilnowanych plików
-- [ ] 3.2 `npm run build:gated` przechodzi
-- [ ] 3.3 Lokalny pełny smoke przechodzi
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 14 pilnowanych plików
+- [x] 3.2 `npm run build:gated` przechodzi
+- [x] 3.3 Lokalny pełny smoke przechodzi
 
 #### Manual
 
-- [ ] 3.4 Wpis w `CLAUDE.md` przejrzany
+- [x] 3.4 Wpis w `CLAUDE.md` przejrzany
