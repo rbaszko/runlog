@@ -1,0 +1,48 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { formatDistance, formatDuration, formatElevation, formatWorkoutDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import type { Workout } from "@/types";
+
+interface Props {
+  workout: Workout;
+  /** Czy trening liczy się do oceny gotowości (okno 84 dni, `isCountedTowardScore`). */
+  counted: boolean;
+}
+
+const { workout, counted } = Astro.props;
+---
+
+<!-- Pozycja listy treningów. Slot `actions` czeka na akcje edycji i usuwania (roadmapa S-04). -->
+<li>
+  <Card className={cn("gap-0 py-4 backdrop-blur-xl", !counted && "border-border/50 bg-card/50")}>
+    <CardContent className="px-4">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-semibold">{formatWorkoutDate(workout.workoutDate)}</span>
+        <div class="flex flex-wrap items-center gap-2">
+          {counted ? (
+            <Badge variant="success">Liczy się do oceny</Badge>
+          ) : (
+            <span class="sr-only">Nie liczy się do oceny</span>
+          )}
+          <slot name="actions" />
+        </div>
+      </div>
+      <dl class="grid grid-cols-3 gap-2 text-sm">
+        <div>
+          <dt class="text-xs text-muted-foreground">Dystans</dt>
+          <dd>{formatDistance(workout.distanceKm)}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted-foreground">Przewyższenie</dt>
+          <dd>{formatElevation(workout.elevationGainM)}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted-foreground">Czas</dt>
+          <dd>{formatDuration(workout.durationSeconds)}</dd>
+        </div>
+      </dl>
+    </CardContent>
+  </Card>
+</li>
