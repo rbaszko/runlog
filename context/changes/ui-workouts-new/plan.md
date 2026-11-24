@@ -428,29 +428,29 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 2.1 Brak hexów poza blokami wartości w `global.css`
-- [x] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link`
-- [x] 2.3 `npm run lint` i `npx astro check` przechodzą
-- [x] 2.4 `npm run build` przechodzi
+- [x] 2.1 Brak hexów poza blokami wartości w `global.css` — f808111
+- [x] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link` — f808111
+- [x] 2.3 `npm run lint` i `npx astro check` przechodzą — f808111
+- [x] 2.4 `npm run build` przechodzi — f808111
 
 #### Manual
 
-- [x] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą
-- [x] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys
+- [x] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą — f808111
+- [x] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys — f808111
 
 ### Phase 3: Jeden widok
 
 #### Automated
 
-- [ ] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new`
-- [ ] 3.2 `npm run lint` i `npx astro check` przechodzą
-- [ ] 3.3 `npm run build` przechodzi
+- [x] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new`
+- [x] 3.2 `npm run lint` i `npx astro check` przechodzą
+- [x] 3.3 `npm run build` przechodzi
 
 #### Manual
 
-- [ ] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety
-- [ ] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne
-- [ ] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych
+- [x] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety
+- [x] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne
+- [x] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych
 
 ### Phase 4: Stany
 
