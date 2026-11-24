@@ -275,10 +275,10 @@ Nie dotyczy. Przeglądarki mogą trzymać stary favicon w cache; po odświeżeni
 
 #### Automated
 
-- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 14 pilnowanych plików
-- [x] 3.2 `npm run build:gated` przechodzi
-- [x] 3.3 Lokalny pełny smoke przechodzi
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 14 pilnowanych plików — de18b2c
+- [x] 3.2 `npm run build:gated` przechodzi — de18b2c
+- [x] 3.3 Lokalny pełny smoke przechodzi — de18b2c
 
 #### Manual
 
-- [x] 3.4 Wpis w `CLAUDE.md` przejrzany
+- [x] 3.4 Wpis w `CLAUDE.md` przejrzany — de18b2c
