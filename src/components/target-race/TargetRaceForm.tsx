@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function TargetRaceForm({ today, initialValues, serverError }: Props) {
-  const { values, errors, setField, handleSubmit } = useTargetRaceForm(today, initialValues);
+  const { values, errors, pending, setField, handleSubmit } = useTargetRaceForm(today, initialValues);
 
   return (
     <form method="POST" action="/api/target-race" className="space-y-4" onSubmit={handleSubmit} noValidate>
@@ -71,7 +71,7 @@ export default function TargetRaceForm({ today, initialValues, serverError }: Pr
 
       <ServerError message={serverError} />
 
-      <SubmitButton pendingText="Zapisywanie..." icon={<Save className="size-4" />}>
+      <SubmitButton pending={pending} pendingText="Zapisywanie..." icon={<Save className="size-4" />}>
         Zapisz bieg docelowy
       </SubmitButton>
     </form>

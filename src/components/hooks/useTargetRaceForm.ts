@@ -1,6 +1,7 @@
 import type React from "react";
 import { useMemo, useState } from "react";
 import { createTargetRaceSchema, type TargetRaceFormValues } from "@/lib/validation/target-race";
+import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 
 type TargetRaceFormErrors = Partial<Record<keyof TargetRaceFormValues, string>>;
 
@@ -11,6 +12,7 @@ type TargetRaceFormErrors = Partial<Record<keyof TargetRaceFormValues, string>>;
 export function useTargetRaceForm(today: string, initialValues: TargetRaceFormValues) {
   const schema = useMemo(() => createTargetRaceSchema(today), [today]);
   const [values, setValues] = useState<TargetRaceFormValues>(initialValues);
+  const { pending, markPending } = useSubmitPending();
   const [errors, setErrors] = useState<TargetRaceFormErrors>({});
 
   function setField(field: keyof TargetRaceFormValues, value: string) {
@@ -34,10 +36,12 @@ export function useTargetRaceForm(today: string, initialValues: TargetRaceFormVa
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (!validate()) {
+    if (pending || !validate()) {
       e.preventDefault();
+      return;
     }
+    markPending();
   }
 
-  return { values, errors, setField, handleSubmit };
+  return { values, errors, pending, setField, handleSubmit };
 }

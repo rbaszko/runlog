@@ -442,33 +442,33 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new`
-- [x] 3.2 `npm run lint` i `npx astro check` przechodzą
-- [x] 3.3 `npm run build` przechodzi
+- [x] 3.1 Skan z `/10x-ui` daje 0 trafień w plikach ścieżki `/workouts/new` — 874f0af
+- [x] 3.2 `npm run lint` i `npx astro check` przechodzą — 874f0af
+- [x] 3.3 `npm run build` przechodzi — 874f0af
 
 #### Manual
 
-- [x] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety
-- [x] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne
-- [x] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych
+- [x] 3.4 Zrzuty `/workouts/new` desktop i 375 px: wygląd zbliżony do obecnego, czytelne etykiety — 874f0af
+- [x] 3.5 Widoki dotknięte pośrednio wyglądają spójnie i są czytelne — 874f0af
+- [x] 3.6 Topbar po polsku na stronach zalogowanych i niezalogowanych — 874f0af
 
 ### Phase 4: Stany
 
 #### Automated
 
-- [ ] 4.1 `useFormStatus` nie występuje w `src/`
-- [ ] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro`
-- [ ] 4.3 `npm run lint` i `npx astro check` przechodzą
-- [ ] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404
-- [ ] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke`
+- [x] 4.1 `useFormStatus` nie występuje w `src/`
+- [x] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro`
+- [x] 4.3 `npm run lint` i `npx astro check` przechodzą
+- [x] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404
+- [x] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke`
 
 #### Manual
 
-- [ ] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu
-- [ ] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny
-- [ ] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit
-- [ ] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera
-- [ ] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A
+- [x] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu
+- [x] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny
+- [x] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit
+- [x] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera
+- [x] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A
 
 ### Phase 5: Utrwalenie
 

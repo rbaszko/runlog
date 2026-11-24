@@ -1,6 +1,7 @@
 import type React from "react";
 import { useMemo, useState } from "react";
 import { createWorkoutSchema, type WorkoutFormValues } from "@/lib/validation/workout";
+import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 
 type WorkoutFormErrors = Partial<Record<keyof WorkoutFormValues, string>>;
 
@@ -13,6 +14,7 @@ export function useWorkoutForm(today: string) {
     elevationGainM: "",
     duration: "",
   });
+  const { pending, markPending } = useSubmitPending();
   const [errors, setErrors] = useState<WorkoutFormErrors>({});
 
   function setField(field: keyof WorkoutFormValues, value: string) {
@@ -36,10 +38,12 @@ export function useWorkoutForm(today: string) {
   }
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (!validate()) {
+    if (pending || !validate()) {
       e.preventDefault();
+      return;
     }
+    markPending();
   }
 
-  return { values, errors, setField, handleSubmit };
+  return { values, errors, pending, setField, handleSubmit };
 }

@@ -1,0 +1,32 @@
+---
+// Kitchen sink UI: formularz treningu w 7 stanach obok siebie, do zrzutów i review zmian UI.
+// Dostępna tylko w `npm run dev`; w buildzie produkcyjnym zwraca 404.
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import WorkoutForm from "@/components/workouts/WorkoutForm";
+import { KitchenSink } from "@/components/dev/KitchenSink";
+import { Card, CardContent } from "@/components/ui/card";
+import { todayInAppZone } from "@/lib/dates";
+
+if (!import.meta.env.DEV) {
+  return new Response(null, { status: 404 });
+}
+
+const today = todayInAppZone();
+---
+
+<Layout title="Kitchen sink UI — RunLog">
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <Card className="gap-3 backdrop-blur-xl">
+        <CardContent className="space-y-3">
+          <h2 class="text-sm font-semibold text-foreground">1. default</h2>
+          <WorkoutForm today={today} client:load />
+        </CardContent>
+      </Card>
+      <KitchenSink />
+    </main>
+  </div>
+</Layout>
