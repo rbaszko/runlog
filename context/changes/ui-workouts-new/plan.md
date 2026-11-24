@@ -415,28 +415,28 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 1.1 Nowe pliki istnieją: `ls src/components/ui/{input,label,card}.tsx`
-- [x] 1.2 `git diff --stat` pokazuje zmiany tylko w `Layout.astro`, nowych plikach `ui/` i ewentualnie `package.json`/`package-lock.json`
-- [x] 1.3 Lint przechodzi: `npm run lint`
-- [x] 1.4 Typy przechodzą: `npx astro check`
+- [x] 1.1 Nowe pliki istnieją: `ls src/components/ui/{input,label,card}.tsx` — d8ccd91
+- [x] 1.2 `git diff --stat` pokazuje zmiany tylko w `Layout.astro`, nowych plikach `ui/` i ewentualnie `package.json`/`package-lock.json` — d8ccd91
+- [x] 1.3 Lint przechodzi: `npm run lint` — d8ccd91
+- [x] 1.4 Typy przechodzą: `npx astro check` — d8ccd91
 
 #### Manual
 
-- [x] 1.5 `/workouts/new` w `npm run dev` wygląda tak jak przed zmianą, bez białych pasów przy overscrollu
+- [x] 1.5 `/workouts/new` w `npm run dev` wygląda tak jak przed zmianą, bez białych pasów przy overscrollu — d8ccd91
 
 ### Phase 2: Wartości tokenów
 
 #### Automated
 
-- [ ] 2.1 Brak hexów poza blokami wartości w `global.css`
-- [ ] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link`
-- [ ] 2.3 `npm run lint` i `npx astro check` przechodzą
-- [ ] 2.4 `npm run build` przechodzi
+- [x] 2.1 Brak hexów poza blokami wartości w `global.css`
+- [x] 2.2 `@theme inline` zawiera `--color-background-raised` i `--color-link`
+- [x] 2.3 `npm run lint` i `npx astro check` przechodzą
+- [x] 2.4 `npm run build` przechodzi
 
 #### Manual
 
-- [ ] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą
-- [ ] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys
+- [x] 2.5 Gradient tła na `/workouts/new`, `/workouts`, `/auth/signin` i `/` wygląda tak jak przed zmianą
+- [x] 2.6 Tab przez linki Topbara i „Anuluj” pokazuje wyraźny fioletowy obrys
 
 ### Phase 3: Jeden widok
 
