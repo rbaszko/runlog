@@ -1,7 +1,7 @@
 ---
 change_id: remove-dashboard
 title: Usunięcie /dashboard i przekierowanie po zalogowaniu na /workouts
-status: implementing
+status: implemented
 created: 2026-11-24
 updated: 2026-11-24
 archived_at: null

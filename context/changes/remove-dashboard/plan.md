@@ -215,11 +215,11 @@ Nie dotyczy (brak zmian danych). Zakładki na `/dashboard` przestają działać 
 
 #### Automated
 
-- [x] 2.1 `DEFAULT_SIGNED_IN_PATH` w `src/lib/routes.ts`, używany w `signin.ts` i `index.astro`
-- [x] 2.2 `npm run build:gated` przechodzi
-- [x] 2.3 Lokalny pełny smoke przechodzi, w tym „home redirects signed-in user”
+- [x] 2.1 `DEFAULT_SIGNED_IN_PATH` w `src/lib/routes.ts`, używany w `signin.ts` i `index.astro` — 00d1495
+- [x] 2.2 `npm run build:gated` przechodzi — 00d1495
+- [x] 2.3 Lokalny pełny smoke przechodzi, w tym „home redirects signed-in user” — 00d1495
 
 #### Manual
 
-- [x] 2.4 Logowanie kończy się na `/workouts`
-- [x] 2.5 Zalogowany na `/` ląduje na `/workouts`; po wylogowaniu `/` pokazuje stronę startową
+- [x] 2.4 Logowanie kończy się na `/workouts` — 00d1495
+- [x] 2.5 Zalogowany na `/` ląduje na `/workouts`; po wylogowaniu `/` pokazuje stronę startową — 00d1495
