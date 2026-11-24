@@ -1,7 +1,7 @@
 ---
 change_id: ui-workouts-list
 title: Kontrakt design systemu dla listy treningów /workouts
-status: implemented
+status: impl_reviewed
 created: 2026-11-24
 updated: 2026-11-24
 archived_at: null

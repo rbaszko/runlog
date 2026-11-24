@@ -15,8 +15,8 @@ const { workout, counted } = Astro.props;
 ---
 
 <!-- Pozycja listy treningów. Slot `actions` czeka na akcje edycji i usuwania (roadmapa S-04). -->
-<li class:list={cn(!counted && "opacity-60")}>
-  <Card className="gap-0 py-4 backdrop-blur-xl">
+<li>
+  <Card className={cn("gap-0 py-4 backdrop-blur-xl", !counted && "border-border/50 bg-card/50")}>
     <CardContent className="px-4">
       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span class="font-semibold">{formatWorkoutDate(workout.workoutDate)}</span>

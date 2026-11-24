@@ -45,43 +45,45 @@ const loadErrorMessage = "Nie udało się wczytać treningów. Spróbuj ponownie
   <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
     <Topbar />
 
-    <main class="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <Card className="gap-3 backdrop-blur-xl">
-        <CardContent className="space-y-3">
-          <h2 class="text-sm font-semibold text-foreground">1. default</h2>
-          <WorkoutForm today={today} client:load />
-        </CardContent>
-      </Card>
-      <KitchenSink />
-    </main>
-
-    <section class="mx-auto mt-8 max-w-5xl space-y-4" aria-labelledby="ks-list">
-      <h2 id="ks-list" class="text-lg font-semibold text-foreground">
-        Lista treningów (/workouts)
-      </h2>
-      <p class="text-xs text-muted-foreground">
-        Stany disabled i loading: N/A (do S-04 lista nie ma kontrolek, a renderuje się po stronie serwera).
-      </p>
-      <div class="grid gap-4 lg:grid-cols-2">
-        <div class="space-y-2">
-          <h3 class="text-sm font-semibold text-foreground">default: liczony, bez czasu, nieliczony (przygaszony)</h3>
-          <ul class="space-y-2">
-            {sampleWorkouts.map((workout) => (
-              <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)} />
-            ))}
-          </ul>
-        </div>
-        <div class="space-y-4">
-          <div class="space-y-2">
-            <h3 class="text-sm font-semibold text-foreground">empty</h3>
-            <WorkoutsEmptyState />
-          </div>
-          <div class="space-y-2">
-            <h3 class="text-sm font-semibold text-foreground">error (loadError)</h3>
-            <ServerError message={loadErrorMessage} />
-          </div>
-        </div>
+    <main class="mx-auto max-w-5xl">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Card className="gap-3 backdrop-blur-xl">
+          <CardContent className="space-y-3">
+            <h2 class="text-sm font-semibold text-foreground">1. default</h2>
+            <WorkoutForm today={today} client:load />
+          </CardContent>
+        </Card>
+        <KitchenSink />
       </div>
-    </section>
+
+      <section class="mt-8 space-y-4" aria-labelledby="ks-list">
+        <h2 id="ks-list" class="text-lg font-semibold text-foreground">
+          Lista treningów (/workouts)
+        </h2>
+        <p class="text-xs text-muted-foreground">
+          Stany disabled i loading: N/A (do S-04 lista nie ma kontrolek, a renderuje się po stronie serwera).
+        </p>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-foreground">default: liczony, bez czasu, nieliczony (przygaszony)</h3>
+            <ul class="space-y-2">
+              {sampleWorkouts.map((workout) => (
+                <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)} />
+              ))}
+            </ul>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-sm font-semibold text-foreground">empty</h3>
+              <WorkoutsEmptyState />
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-semibold text-foreground">error (loadError)</h3>
+              <ServerError message={loadErrorMessage} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 </Layout>

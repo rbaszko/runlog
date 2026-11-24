@@ -281,6 +281,8 @@ Nie dotyczy (brak zmian danych i API).
 
 1. **Faza 1, badge:** CLI shadcn dodało paczki `cn` i `radix-ui`; odinstalowane, importy na `@/lib/utils` i `@radix-ui/react-slot`.
 2. **Faza 3, trening nieliczony:** zamiast odznaki „Poza oknem 84 dni” `opacity-60` + `sr-only` „Nie liczy się do oceny” (decyzja użytkownika po zrzutach, zob. notatka w Fazie 3).
+3. **Review (F1):** przygaszenie `opacity-60` na całym `<li>` zastąpione przygaszeniem tła i ramki `Card` (`border-border/50 bg-card/50`), bo obniżało kontrast tekstu poniżej WCAG AA (szacunek recenzenta). Zrzuty podmienione.
+4. **Review (F3, F4, F5):** reguła w `CLAUDE.md` mówi `class:list={buttonVariants()}` (ESLint wymusza `class:list`); `/dev/ui` ma jeden `<main>`; `Badge` ma ring fokusu jak `Button`.
 
 ## Progress
 
