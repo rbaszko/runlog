@@ -71,7 +71,8 @@ function targetRaceForm(name, raceDate) {
 
 const readonlySteps = [
   ["home renders", () => request("/"), { status: 200 }],
-  ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  // /dashboard (strona ze startera) został usunięty; ten krok pilnuje, żeby nie wrócił.
+  ["dashboard is gone", () => request("/dashboard"), { status: 404 }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
 ];
@@ -90,9 +91,9 @@ const writeSteps = [
   [
     "signin accepts correct password",
     () => request("/api/auth/signin", { method: "POST", form: { email, password } }),
-    { status: 302, location: "/" },
+    { status: 302, location: "/workouts", exactLocation: true },
   ],
-  ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
+  ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts", exactLocation: true }],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
@@ -132,8 +133,12 @@ const writeSteps = [
     () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(-2)) }),
     { status: 302, location: "/target-race/edit?error=" },
   ],
-  ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
-  ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  [
+    "signout clears session",
+    () => request("/api/auth/signout", { method: "POST" }),
+    { status: 302, location: "/", exactLocation: true },
+  ],
+  ["workouts redirects after signout", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   [
     "second runner signs up",
     () => {
@@ -145,7 +150,7 @@ const writeSteps = [
   [
     "second runner signs in",
     () => request("/api/auth/signin", { method: "POST", form: { email: otherEmail, password } }),
-    { status: 302, location: "/" },
+    { status: 302, location: "/workouts", exactLocation: true },
   ],
   [
     "second runner does not see first runner's workout",

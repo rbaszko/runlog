@@ -1,6 +1,12 @@
 ---
 import Welcome from "@/components/Welcome.astro";
 import Layout from "@/layouts/Layout.astro";
+import { DEFAULT_SIGNED_IN_PATH } from "@/lib/routes";
+
+// Zalogowany biegacz nie ma tu nic do zrobienia (strona startowa zachęca do logowania).
+if (Astro.locals.user) {
+  return Astro.redirect(DEFAULT_SIGNED_IN_PATH);
+}
 ---
 
 <Layout>

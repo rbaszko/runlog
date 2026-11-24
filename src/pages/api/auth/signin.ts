@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { DEFAULT_SIGNED_IN_PATH } from "@/lib/routes";
 import { createClient } from "@/lib/supabase";
 
 export const POST: APIRoute = async (context) => {
@@ -16,5 +17,5 @@ export const POST: APIRoute = async (context) => {
     return context.redirect(`/auth/signin?error=${encodeURIComponent(error.message)}`);
   }
 
-  return context.redirect("/");
+  return context.redirect(DEFAULT_SIGNED_IN_PATH);
 };
