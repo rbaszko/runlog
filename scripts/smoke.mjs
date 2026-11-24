@@ -61,10 +61,19 @@ function workoutForm(workoutDate) {
   return { workoutDate, distanceKm: "5,5", elevationGainM: elevationMarker, duration: "" };
 }
 
+// Target race markers: unique race names per run; the second save must replace the first (one race per runner).
+const firstRaceName = `Smoke race ${runId} first`;
+const secondRaceName = `Smoke race ${runId} second`;
+
+function targetRaceForm(name, raceDate) {
+  return { name, raceDate, distanceKm: "100", elevationGainM: "4000" };
+}
+
 const readonlySteps = [
   ["home renders", () => request("/"), { status: 200 }],
   ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
+  ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
 ];
 
 const writeSteps = [
@@ -96,6 +105,33 @@ const writeSteps = [
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate(2)) }),
     { status: 302, location: "/workouts/new?error=" },
   ],
+  [
+    "target race shows empty state before first save",
+    () => request("/target-race"),
+    { status: 200, bodyIncludes: "Nie masz jeszcze biegu docelowego" },
+  ],
+  [
+    "set target race saves and redirects to it",
+    () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(30)) }),
+    // Exact match: "/target-race/edit?error=..." also starts with "/target-race".
+    { status: 302, location: "/target-race", exactLocation: true },
+  ],
+  ["target race page shows the race", () => request("/target-race"), { status: 200, bodyIncludes: firstRaceName }],
+  [
+    "change target race saves and redirects to it",
+    () => request("/api/target-race", { method: "POST", form: targetRaceForm(secondRaceName, warsawDate(60)) }),
+    { status: 302, location: "/target-race", exactLocation: true },
+  ],
+  [
+    "changed target race replaces the previous one",
+    () => request("/target-race"),
+    { status: 200, bodyIncludes: secondRaceName, bodyExcludes: firstRaceName },
+  ],
+  [
+    "set target race rejects a past date",
+    () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(-2)) }),
+    { status: 302, location: "/target-race/edit?error=" },
+  ],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
   ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
   [
@@ -116,6 +152,11 @@ const writeSteps = [
     () => request("/workouts"),
     { status: 200, bodyExcludes: renderedMarker },
   ],
+  [
+    "second runner does not see first runner's target race",
+    () => request("/target-race"),
+    { status: 200, bodyExcludes: secondRaceName },
+  ],
 ];
 
 const steps = SMOKE_MODE === "readonly" ? readonlySteps : [...readonlySteps, ...writeSteps];
@@ -135,11 +176,12 @@ for (const [name, run, expected] of steps) {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}  -> ${actual.status} ${actual.location}`);
   if (!ok) {
     failed++;
-    const bodyCheck = expected.bodyIncludes
-      ? ` body includes "${expected.bodyIncludes}"`
-      : expected.bodyExcludes
-        ? ` body excludes "${expected.bodyExcludes}"`
-        : "";
+    const bodyCheck = [
+      expected.bodyIncludes && ` body includes "${expected.bodyIncludes}"`,
+      expected.bodyExcludes && ` body excludes "${expected.bodyExcludes}"`,
+    ]
+      .filter(Boolean)
+      .join(",");
     console.log(`      expected ${expected.status} ${expected.location ?? ""}${bodyCheck}`);
   }
 }
