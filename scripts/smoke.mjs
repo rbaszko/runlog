@@ -91,9 +91,9 @@ const writeSteps = [
   [
     "signin accepts correct password",
     () => request("/api/auth/signin", { method: "POST", form: { email, password } }),
-    { status: 302, location: "/workouts" },
+    { status: 302, location: "/workouts", exactLocation: true },
   ],
-  ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts" }],
+  ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts", exactLocation: true }],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
@@ -133,7 +133,11 @@ const writeSteps = [
     () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(-2)) }),
     { status: 302, location: "/target-race/edit?error=" },
   ],
-  ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
+  [
+    "signout clears session",
+    () => request("/api/auth/signout", { method: "POST" }),
+    { status: 302, location: "/", exactLocation: true },
+  ],
   ["workouts redirects after signout", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   [
     "second runner signs up",
@@ -146,7 +150,7 @@ const writeSteps = [
   [
     "second runner signs in",
     () => request("/api/auth/signin", { method: "POST", form: { email: otherEmail, password } }),
-    { status: 302, location: "/" },
+    { status: 302, location: "/workouts", exactLocation: true },
   ],
   [
     "second runner does not see first runner's workout",
