@@ -1,0 +1,39 @@
+---
+/**
+ * Ilustracja strony startowej: dwa pasma gór, trasa wijąca się na najwyższy szczyt i flaga mety.
+ * Dekoracyjna (`aria-hidden`); kolory z tokenów, ten sam motyw co `Logo.astro`.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 480 160"
+  class:list={[className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    class="fill-primary/35"
+    d="M0 160 L60 92 L100 116 L160 54 L212 102 L262 72 L322 112 L382 48 L432 96 L480 76 L480 160 Z"
+  ></path>
+  <path
+    class="fill-primary"
+    d="M0 160 L50 122 L110 142 L172 86 L232 132 L292 60 L342 116 L402 96 L480 140 L480 160 Z"
+  ></path>
+  <path
+    class="stroke-link"
+    d="M24 158 C84 152 122 150 152 141 C188 131 212 132 236 118 C260 104 272 84 290 64"
+    fill="none"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+  <path class="stroke-foreground" d="M292 60 L292 36" fill="none" stroke-width="2.5" stroke-linecap="round"></path>
+  <path class="fill-link" d="M293 36 L312 42 L293 48 Z"></path>
+  <circle class="fill-foreground" cx="292" cy="60" r="5"></circle>
+</svg>

@@ -246,30 +246,30 @@ Nie dotyczy. Przeglądarki mogą trzymać stary favicon w cache; po odświeżeni
 
 #### Automated
 
-- [x] 1.1 `Logo.astro` i `public/favicon.svg` istnieją, `public/favicon.png` nie istnieje
-- [x] 1.2 `Layout.astro` linkuje `/favicon.svg`
-- [x] 1.3 Regex `lint:ui` daje 0 trafień w `Logo.astro` i `src/pages/dev/ui.astro`
-- [x] 1.4 `npm run build:gated` przechodzi
+- [x] 1.1 `Logo.astro` i `public/favicon.svg` istnieją, `public/favicon.png` nie istnieje — cb9e5a6
+- [x] 1.2 `Layout.astro` linkuje `/favicon.svg` — cb9e5a6
+- [x] 1.3 Regex `lint:ui` daje 0 trafień w `Logo.astro` i `src/pages/dev/ui.astro` — cb9e5a6
+- [x] 1.4 `npm run build:gated` przechodzi — cb9e5a6
 
 #### Manual
 
-- [x] 1.5 Logo na `/dev/ui` czytelne i kojarzy się z bieganiem w górach
-- [x] 1.6 Favicon w karcie przeglądarki pokazuje nowe logo
+- [x] 1.5 Logo na `/dev/ui` czytelne i kojarzy się z bieganiem w górach — cb9e5a6
+- [x] 1.6 Favicon w karcie przeglądarki pokazuje nowe logo — cb9e5a6
 
 ### Phase 2: Strona startowa
 
 #### Automated
 
-- [ ] 2.1 Regex `lint:ui` daje 0 trafień w `Welcome.astro`
-- [ ] 2.2 `Welcome.astro` nie zawiera tekstów startera ani `style=`
-- [ ] 2.3 `npm run build:gated` przechodzi
-- [ ] 2.4 Zrzuty `/` desktop i 375 px zapisane
+- [x] 2.1 Regex `lint:ui` daje 0 trafień w `Welcome.astro`
+- [x] 2.2 `Welcome.astro` nie zawiera tekstów startera ani `style=`
+- [x] 2.3 `npm run build:gated` przechodzi
+- [x] 2.4 Zrzuty `/` desktop i 375 px zapisane
 
 #### Manual
 
-- [ ] 2.5 `/` niezalogowany: logo, nazwa i zdanie na środku; logowanie w prawym górnym rogu
-- [ ] 2.6 Tab przez Topbar: widoczny fokus
-- [ ] 2.7 Po zalogowaniu Topbar wygląda jak wcześniej
+- [x] 2.5 `/` niezalogowany: logo, nazwa i zdanie na środku; logowanie w prawym górnym rogu
+- [x] 2.6 Tab przez Topbar: widoczny fokus
+- [x] 2.7 Po zalogowaniu Topbar wygląda jak wcześniej
 
 ### Phase 3: Utrwalenie
 
