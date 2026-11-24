@@ -9,6 +9,7 @@ tags: [research, ui, design-tokens, shadcn, tailwind, workouts, form]
 status: complete
 last_updated: 2026-11-24
 last_updated_by: Claude (Opus 5.5)
+last_updated_note: "Po implementacji: status zarzutów pod ## Charges, rozstrzygnięcia w Open Questions"
 ---
 
 # Research: Audyt UI widoku /workouts/new
@@ -46,6 +47,14 @@ Wynik: 3–5 zarzutów.
 | C5  | Przypadkowa architektura (wejścia do widoku)                | `src/pages/workouts/new.astro:9,21` → `ServerError` (treść `?error=` z URL wyświetlana bez whitelisty); `src/layouts/Layout.astro:14` (`lang="en"`); `src/components/Topbar.astro:21,28,31,34` (angielskie „Sign out”, „Not signed in”, „Sign in”, „Sign up” w polskim UI); `src/middleware.ts:18-20` + `src/pages/api/auth/signin.ts:19` (po zalogowaniu powrót na `/`, nie na `/workouts/new`)                                                               | Ktoś może wysłać link `/workouts/new?error=…` z dowolnym komunikatem wyglądającym jak błąd aplikacji, a stary błąd z URL wisi nad poprawionym formularzem aż do kolejnego wysłania. Czytnik ekranu czyta polski tekst angielskim głosem, a biegacz, który wszedł z linku bez sesji, po zalogowaniu ląduje na stronie startowej zamiast w formularzu. |
 
 Sugerowane mapowanie na fazy `/10x-plan` (decyzja należy do planu): C1 → fazy „token values” i „one view”, C2 → „one view” (dodanie `input`, `label`, `card` przez `npx shadcn@latest add`), C3 i C4 → faza „states” (macierz 7 stanów). Z C5 w zakresie mieszczą się `lang` i polskie etykiety Topbara. Whitelista `?error=` i powrót po logowaniu to kandydaci na **deferred** lub osobną zmianę, bo dotykają auth.
+
+### Status zarzutów po implementacji (2026-11-24)
+
+- **C1:** naprawione dla ścieżki `/workouts/new` (fazy 2–3). **Deferred:** kolory wpisane na sztywno w pozostałych stronach i komponentach (`dashboard.astro`, `workouts/index.astro`, `target-race/*.astro`, `auth/*.astro`, `Welcome.astro`, `Banner.astro`, `SignUpForm.tsx`). Powód: zasada „jeden widok na zmianę”; każdy widok to osobna zmiana `/10x-ui`, która dopisuje swoje pliki do `GUARDED_FILES` w `scripts/check-ui-literals.mjs`.
+- **C2:** naprawione (`Input`, `Label`, `Card`, domyślny `Button`). **Deferred:** przeniesienie `FormField`/`SubmitButton`/`ServerError` z `src/components/auth/`. Powód: tylko porządek katalogów, poza zakresem tej zmiany.
+- **C3:** naprawione (`useSubmitPending` w 4 formularzach, faza 4).
+- **C4:** naprawione (`aria-invalid`, `aria-describedby`, `role="alert"`, fokus `a`/`button` z `--ring`).
+- **C5:** naprawione `lang="pl"` i polskie etykiety Topbara. **Deferred:** whitelista albo kody błędów zamiast tekstu w `?error=` , nieaktualny komunikat z `?error=` widoczny nad poprawionym formularzem aż do kolejnego wysłania oraz powrót na stronę docelową po logowaniu. Powód: zmiany w API (`api/workouts.ts`, `api/target-race.ts`, `api/auth/*`) i middleware, czyli poza zmianą UI. Kandydat na osobną zmianę.
 
 ## Detailed Findings
 
@@ -157,7 +166,10 @@ Nie dotyczy: brak wcześniejszych `research.md` o UI w `context/changes/**` ani 
 
 ## Open Questions
 
-- **C3 do potwierdzenia w przeglądarce:** w React 19 `useFormStatus` raportuje `pending` dla formularzy, których `action` jest funkcją (transition Reacta). Przy `action` jako URL-stringu przeglądarka wysyła formularz natywnie i, zgodnie z tym rozumieniem, `pending` zostaje `false`. Nie uruchamiałem aplikacji. Weryfikacja: throttling sieci w DevTools i kliknięcie „Zapisz trening”. Jeśli spinner się nie pojawia, C3 jest potwierdzone.
-- **`placeholder-white/40`** (`FormField.tsx:7`): nie zweryfikowałem, czy ta składnia generuje CSS w Tailwind 4. Przy przejściu na shadcn `Input` problem znika.
-- **Decyzja produktowa dla planu:** czy zmiana tokenów (globalna) i komponentów `auth/` ma objąć też auth i target-race (zmienią się wizualnie), czy plan ogranicza się do `/workouts/new` z wyraźną listą widoków dotkniętych pośrednio.
-- **Biel `body` przy overscrollu:** wniosek z kodu, niezweryfikowany wizualnie.
+> Aktualizacja 2026-11-24 po implementacji (`plan.md`, Progress fazy 1–5): pierwsze cztery punkty są rozstrzygnięte, ostatni pozostaje otwarty.
+
+- **C3 do potwierdzenia w przeglądarce:** w React 19 `useFormStatus` raportuje `pending` dla formularzy, których `action` jest funkcją (transition Reacta). Przy `action` jako URL-stringu przeglądarka wysyła formularz natywnie i, zgodnie z tym rozumieniem, `pending` zostaje `false`. Nie uruchamiałem aplikacji. Weryfikacja: throttling sieci w DevTools i kliknięcie „Zapisz trening”. Jeśli spinner się nie pojawia, C3 jest potwierdzone. **Rozstrzygnięte częściowo:** zachowania sprzed zmiany nie sprawdzono w przeglądarce. Po zastąpieniu `useFormStatus` hookiem `useSubmitPending` blokada i spinner działają (ręczne sprawdzenie 4.6 przy „Slow 3G”, także 4.8 w pozostałych formularzach).
+- **`placeholder-white/40`** (`FormField.tsx:7`): nie zweryfikowałem, czy ta składnia generuje CSS w Tailwind 4. Przy przejściu na shadcn `Input` problem znika. **Rozstrzygnięte:** `FormField` używa `Input` z `placeholder:text-muted-foreground` (faza 3), więc klasy już nie ma.
+- **Decyzja produktowa dla planu:** czy zmiana tokenów (globalna) i komponentów `auth/` ma objąć też auth i target-race (zmienią się wizualnie), czy plan ogranicza się do `/workouts/new` z wyraźną listą widoków dotkniętych pośrednio. **Rozstrzygnięte w planie:** wspólne komponenty i tokeny zmieniają się wszędzie, strony nie; widoki dotknięte pośrednio sprawdzone ręcznie (3.5).
+- **Biel `body` przy overscrollu:** wniosek z kodu, niezweryfikowany wizualnie. **Rozstrzygnięte:** `<html class="dark">` daje `body` ciemne `--background`; sprawdzone ręcznie (1.5).
+- **Kontrast tokenów (otwarte):** `--link` (purple-300) i `--muted-foreground` (blue-100 z 75% krycia) na `--background`/`--card` przejęto z wyglądu sprzed zmiany bez pomiaru WCAG. Do zmierzenia przy kolejnej zmianie UI albo w review.

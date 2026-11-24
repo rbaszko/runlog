@@ -456,30 +456,30 @@ Nie dotyczy (brak zmian danych i API). Rollback to revert commitów fazy. Tokeny
 
 #### Automated
 
-- [x] 4.1 `useFormStatus` nie występuje w `src/`
-- [x] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro`
-- [x] 4.3 `npm run lint` i `npx astro check` przechodzą
-- [x] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404
-- [x] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke`
+- [x] 4.1 `useFormStatus` nie występuje w `src/` — cc74836
+- [x] 4.2 Skan daje 0 trafień w plikach z fazy 3 oraz w `src/pages/dev/ui.astro` — cc74836
+- [x] 4.3 `npm run lint` i `npx astro check` przechodzą — cc74836
+- [x] 4.4 `npm run build` przechodzi, a `/dev/ui` w preview zwraca 404 — cc74836
+- [x] 4.5 Lokalny pełny smoke przechodzi: `npm run smoke` — cc74836
 
 #### Manual
 
-- [x] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu
-- [x] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny
-- [x] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit
-- [x] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera
-- [x] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A
+- [x] 4.6 Throttling: przycisk „Zapisywanie...” zablokowany, brak duplikatu treningu — cc74836
+- [x] 4.7 Po zapisie → Wstecz: przycisk znowu aktywny — cc74836
+- [x] 4.8 Logowanie, rejestracja i bieg docelowy blokują przycisk po poprawnym submit — cc74836
+- [x] 4.9 Czytnik ekranu czyta błąd pola i ogłasza błąd serwera — cc74836
+- [x] 4.10 Zrzuty z `/dev/ui` zapisane: 7 stanów widocznych albo N/A — cc74836
 
 ### Phase 5: Utrwalenie
 
 #### Automated
 
-- [ ] 5.1 `npm run lint:ui` kończy się kodem 0
-- [ ] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia`
-- [ ] 5.3 `npm run build:gated` przechodzi
-- [ ] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli
+- [x] 5.1 `npm run lint:ui` kończy się kodem 0
+- [x] 5.2 Kontrola wykrywa tymczasowy literał i wypisuje `plik:linia`
+- [x] 5.3 `npm run build:gated` przechodzi
+- [x] 5.4 `CLAUDE.md` ma sekcję `## UI` przed blokiem 10x-cli
 
 #### Manual
 
-- [ ] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku
-- [ ] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md`
+- [x] 5.5 Pre-commit blokuje commit z kolorem wpisanym na sztywno w pilnowanym pliku
+- [x] 5.6 Pozycje odłożone oznaczone jako deferred w `research.md`
