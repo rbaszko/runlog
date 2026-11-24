@@ -351,5 +351,5 @@ Nowa tabela, migracja addytywna (expand). Rollback kodu (`wrangler rollback`) ni
 #### Manual
 
 - [x] 3.4 `npx supabase db push` wykonany na produkcji za zgodą człowieka przed merge
-- [ ] 3.5 Po deployu readonly smoke na produkcji przechodzi: `SMOKE_MODE=readonly npm run smoke`
-- [ ] 3.6 Na produkcji biegacz wpisuje i zmienia bieg docelowy na telefonie
+- [x] 3.5 Po deployu readonly smoke na produkcji przechodzi: `SMOKE_MODE=readonly npm run smoke`
+- [x] 3.6 Na produkcji biegacz wpisuje i zmienia bieg docelowy na telefonie
