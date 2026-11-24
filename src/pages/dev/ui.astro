@@ -1,18 +1,44 @@
 ---
-// Kitchen sink UI: formularz treningu w 7 stanach obok siebie, do zrzutów i review zmian UI.
+// Kitchen sink UI: formularz treningu w 7 stanach i lista treningów (/workouts), do zrzutów i review zmian UI.
 // Dostępna tylko w `npm run dev`; w buildzie produkcyjnym zwraca 404.
 import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import WorkoutForm from "@/components/workouts/WorkoutForm";
 import { KitchenSink } from "@/components/dev/KitchenSink";
+import { ServerError } from "@/components/auth/ServerError";
+import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
+import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import { Card, CardContent } from "@/components/ui/card";
-import { todayInAppZone } from "@/lib/dates";
+import { addDays, isCountedTowardScore, todayInAppZone } from "@/lib/dates";
+import type { Workout } from "@/types";
 
 if (!import.meta.env.DEV) {
   return new Response(null, { status: 404 });
 }
 
 const today = todayInAppZone();
+
+// Przykładowe treningi dla stanów listy: liczony z czasem, liczony bez czasu, spoza okna 84 dni.
+const sampleWorkouts: Workout[] = [
+  { id: "ks-1", workoutDate: today, distanceKm: 12.5, elevationGainM: 650, durationSeconds: 4500, createdAt: today },
+  {
+    id: "ks-2",
+    workoutDate: addDays(today, -3),
+    distanceKm: 21.1,
+    elevationGainM: 1877,
+    durationSeconds: null,
+    createdAt: today,
+  },
+  {
+    id: "ks-3",
+    workoutDate: addDays(today, -120),
+    distanceKm: 8,
+    elevationGainM: 120,
+    durationSeconds: 2700,
+    createdAt: today,
+  },
+];
+const loadErrorMessage = "Nie udało się wczytać treningów. Spróbuj ponownie później.";
 ---
 
 <Layout title="Kitchen sink UI — RunLog">
@@ -28,5 +54,34 @@ const today = todayInAppZone();
       </Card>
       <KitchenSink />
     </main>
+
+    <section class="mx-auto mt-8 max-w-5xl space-y-4" aria-labelledby="ks-list">
+      <h2 id="ks-list" class="text-lg font-semibold text-foreground">
+        Lista treningów (/workouts)
+      </h2>
+      <p class="text-xs text-muted-foreground">
+        Stany disabled i loading: N/A (do S-04 lista nie ma kontrolek, a renderuje się po stronie serwera).
+      </p>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="space-y-2">
+          <h3 class="text-sm font-semibold text-foreground">default: liczony, bez czasu, nieliczony (przygaszony)</h3>
+          <ul class="space-y-2">
+            {sampleWorkouts.map((workout) => (
+              <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)} />
+            ))}
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-foreground">empty</h3>
+            <WorkoutsEmptyState />
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-foreground">error (loadError)</h3>
+            <ServerError message={loadErrorMessage} />
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </Layout>

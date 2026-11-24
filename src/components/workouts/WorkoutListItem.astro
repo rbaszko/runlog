@@ -21,7 +21,11 @@ const { workout, counted } = Astro.props;
       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span class="font-semibold">{formatWorkoutDate(workout.workoutDate)}</span>
         <div class="flex flex-wrap items-center gap-2">
-          {counted && <Badge variant="success">Liczy się do oceny</Badge>}
+          {counted ? (
+            <Badge variant="success">Liczy się do oceny</Badge>
+          ) : (
+            <span class="sr-only">Nie liczy się do oceny</span>
+          )}
           <slot name="actions" />
         </div>
       </div>

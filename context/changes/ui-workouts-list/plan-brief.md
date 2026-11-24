@@ -13,18 +13,18 @@ Design system z `ui-workouts-new` działa: tokeny `.dark`, `Button`/`Card`, `lin
 
 ## Desired End State
 
-`/workouts` składa się z tokenów i komponentów repo, a nagłówek i przycisk są spójne z formularzem. Każdy trening ma tekstowy status: zielony „Liczy się do oceny” albo szary „Poza oknem 84 dni”. Pozycja listy to komponent ze slotem na akcje S-04. Stany listy da się obejrzeć na `/dev/ui` bez logowania, a `lint:ui` pilnuje trzech nowych plików.
+`/workouts` składa się z tokenów i komponentów repo, a nagłówek i przycisk są spójne z formularzem. Każdy trening ma tekstowy status: zielona odznaka „Liczy się do oceny” albo przygaszenie z tekstem dla czytnika „Nie liczy się do oceny”. Pozycja listy to komponent ze slotem na akcje S-04. Stany listy da się obejrzeć na `/dev/ui` bez logowania, a `lint:ui` pilnuje trzech nowych plików.
 
 ## Key Decisions Made
 
-| Decision           | Choice                                                                               | Why (1 sentence)                                                   | Source   |
-| ------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- |
-| Wariant kontraktu  | Istniejący design system, rozszerzamy                                                | Tokeny, komponenty i kontrola już działają                         | Research |
-| Rola statusu       | `--success` / `--success-foreground` z obecnych emerald, wariant `success` w `Badge` | Zachowuje wygląd, a kolejne widoki statusu użyją tej samej zieleni | Plan     |
-| Trening nieliczony | Odznaka „Poza oknem 84 dni” zamiast `opacity-60`                                     | Tekstowy status, czytelny dla czytnika i w słońcu                  | Plan     |
-| Komponent pozycji  | `WorkoutListItem.astro` ze slotem `actions`                                          | Zero JS po stronie klienta; S-04 wstawi akcje w slot               | Plan     |
-| Link-przycisk      | `class={buttonVariants()}` zamiast `Button asChild`                                  | `asChild` nie działa z dziećmi z `.astro`                          | Plan     |
-| Weryfikacja        | Sekcja listy na `/dev/ui` + zrzuty desktop i 375 px                                  | Zrzuty bez logowania, powtarzalne                                  | Plan     |
+| Decision           | Choice                                                                                                                  | Why (1 sentence)                                                   | Source        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------- |
+| Wariant kontraktu  | Istniejący design system, rozszerzamy                                                                                   | Tokeny, komponenty i kontrola już działają                         | Research      |
+| Rola statusu       | `--success` / `--success-foreground` z obecnych emerald, wariant `success` w `Badge`                                    | Zachowuje wygląd, a kolejne widoki statusu użyją tej samej zieleni | Plan          |
+| Trening nieliczony | `opacity-60` + tekst `sr-only` „Nie liczy się do oceny” (zmienione po zrzutach; pierwotnie odznaka „Poza oknem 84 dni”) | Wygląd jak wcześniej, a czytnik ekranu nadal podaje status         | Implementacja |
+| Komponent pozycji  | `WorkoutListItem.astro` ze slotem `actions`                                                                             | Zero JS po stronie klienta; S-04 wstawi akcje w slot               | Plan          |
+| Link-przycisk      | `class={buttonVariants()}` zamiast `Button asChild`                                                                     | `asChild` nie działa z dziećmi z `.astro`                          | Plan          |
+| Weryfikacja        | Sekcja listy na `/dev/ui` + zrzuty desktop i 375 px                                                                     | Zrzuty bez logowania, powtarzalne                                  | Plan          |
 
 ## Scope
 
@@ -32,7 +32,7 @@ Design system z `ui-workouts-new` działa: tokeny `.dark`, `Button`/`Card`, `lin
 
 - `badge.tsx` (shadcn) z wariantem `success`, rola `--success` w `global.css`, `tokens.md`
 - `WorkoutListItem.astro`, `WorkoutsEmptyState.astro`, `index.astro` na tokenach
-- Odznaka „Poza oknem 84 dni”, sekcja listy na `/dev/ui`, zrzuty
+- Tekst `sr-only` dla treningu nieliczonego, sekcja listy na `/dev/ui`, zrzuty
 - `GUARDED_FILES` +3, sekcja `## UI` w `CLAUDE.md`, status zarzutów w `research.md`
 
 **Out of scope:**
@@ -46,12 +46,12 @@ Wartości `--success` są w `:root`/`.dark` i publikowane przez `@theme inline`,
 
 ## Phases at a Glance
 
-| Phase                  | What it delivers                                              | Key risk                                                                |
-| ---------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1. Biblioteka i tokeny | `Badge` z wariantem `success`, rola `--success`               | CLI shadcn znowu doda paczki `cn`/`radix-ui`                            |
-| 2. Jeden widok         | `index.astro` + 2 komponenty, 0 literałów                     | Link-przycisk z `asChild` w `.astro` (uniknięte przez `buttonVariants`) |
-| 3. Stany               | Status „Poza oknem 84 dni”, sekcja listy na `/dev/ui`, zrzuty | Układ `grid-cols-3` przy 375 px                                         |
-| 4. Utrwalenie          | `lint:ui` na 12 plikach, reguły w `CLAUDE.md`                 | Brak                                                                    |
+| Phase                  | What it delivers                                                     | Key risk                                                                |
+| ---------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1. Biblioteka i tokeny | `Badge` z wariantem `success`, rola `--success`                      | CLI shadcn znowu doda paczki `cn`/`radix-ui`                            |
+| 2. Jeden widok         | `index.astro` + 2 komponenty, 0 literałów                            | Link-przycisk z `asChild` w `.astro` (uniknięte przez `buttonVariants`) |
+| 3. Stany               | Status `sr-only` dla nieliczonych, sekcja listy na `/dev/ui`, zrzuty | Układ `grid-cols-3` przy 375 px                                         |
+| 4. Utrwalenie          | `lint:ui` na 12 plikach, reguły w `CLAUDE.md`                        | Brak                                                                    |
 
 **Prerequisites:** `npm run dev` do zrzutów; konto z treningami i bez nich do ręcznych sprawdzeń.
 **Estimated effort:** ok. 1–2 sesje, 4 małe fazy.

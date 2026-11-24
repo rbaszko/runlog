@@ -147,6 +147,8 @@ Przepinamy `index.astro` na tokeny i komponenty, a pozycję listy i stan pusty w
 
 ## Faza 3: Stany
 
+> **Zmiana decyzji podczas implementacji (2026-11-24, użytkownik):** po obejrzeniu zrzutów widoczna odznaka „Poza oknem 84 dni” odrzucona. Trening nieliczony zostaje przygaszony (`opacity-60`) i dostaje tekst tylko dla czytnika ekranu (`sr-only`) „Nie liczy się do oceny”. Kryterium 3.1 („`opacity-60` nie występuje”) jest przez to nieaktualne; sprawdzamy zamiast niego obecność tekstu `sr-only`. Niski kontrast przygaszonej karty wraca do odłożonych pozycji C4.
+
 ### Overview
 
 Tekstowy status dla treningu nieliczonego i sekcja listy na `/dev/ui` jako bramka wizualna.
@@ -275,6 +277,11 @@ Nie dotyczy (brak zmian danych i API).
 - Skill: `.claude/skills/10x-ui/SKILL.md`
 - Roadmapa: `context/foundation/roadmap.md` (S-04)
 
+## Adaptacje w trakcie implementacji
+
+1. **Faza 1, badge:** CLI shadcn dodało paczki `cn` i `radix-ui`; odinstalowane, importy na `@/lib/utils` i `@radix-ui/react-slot`.
+2. **Faza 3, trening nieliczony:** zamiast odznaki „Poza oknem 84 dni” `opacity-60` + `sr-only` „Nie liczy się do oceny” (decyzja użytkownika po zrzutach, zob. notatka w Fazie 3).
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -297,29 +304,29 @@ Nie dotyczy (brak zmian danych i API).
 
 #### Automated
 
-- [x] 2.1 Skan daje 0 trafień w `index.astro`, `WorkoutListItem.astro` i `WorkoutsEmptyState.astro`
-- [x] 2.2 `npm run lint` i `npx astro check` przechodzą
-- [x] 2.3 `npm run build` przechodzi
+- [x] 2.1 Skan daje 0 trafień w `index.astro`, `WorkoutListItem.astro` i `WorkoutsEmptyState.astro` — a92daa8
+- [x] 2.2 `npm run lint` i `npx astro check` przechodzą — a92daa8
+- [x] 2.3 `npm run build` przechodzi — a92daa8
 
 #### Manual
 
-- [x] 2.4 `/workouts`: nagłówek, przycisk i karty spójne z `/workouts/new`
-- [x] 2.5 Pusta lista pokazuje stan pusty z linkiem
-- [x] 2.6 Tab do „Dodaj trening” pokazuje ring przycisku
+- [x] 2.4 `/workouts`: nagłówek, przycisk i karty spójne z `/workouts/new` — a92daa8
+- [x] 2.5 Pusta lista pokazuje stan pusty z linkiem — a92daa8
+- [x] 2.6 Tab do „Dodaj trening” pokazuje ring przycisku — a92daa8
 
 ### Phase 3: Stany
 
 #### Automated
 
-- [ ] 3.1 `opacity-60` nie występuje w `WorkoutListItem.astro` ani w `index.astro`
-- [ ] 3.2 Skan daje 0 trafień w trzech plikach widoku i w `src/pages/dev/ui.astro`
-- [ ] 3.3 `npm run lint` i `npx astro check` przechodzą
-- [ ] 3.4 `npm run build` przechodzi
+- [x] 3.1 `opacity-60` nie występuje w `WorkoutListItem.astro` ani w `index.astro`
+- [x] 3.2 Skan daje 0 trafień w trzech plikach widoku i w `src/pages/dev/ui.astro`
+- [x] 3.3 `npm run lint` i `npx astro check` przechodzą
+- [x] 3.4 `npm run build` przechodzi
 
 #### Manual
 
-- [ ] 3.5 Zrzuty z `/dev/ui` zapisane i obejrzane, 375 px bez nachodzenia tekstu
-- [ ] 3.6 Czytnik ekranu odczytuje status każdej pozycji
+- [x] 3.5 Zrzuty z `/dev/ui` zapisane i obejrzane, 375 px bez nachodzenia tekstu
+- [x] 3.6 Czytnik ekranu odczytuje status każdej pozycji
 
 ### Phase 4: Utrwalenie
 
