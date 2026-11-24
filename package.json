@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:gated": "npm run lint && astro check && astro build",
+    "build:gated": "npm run lint && npm run lint:ui && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "lint:ui": "node scripts/check-ui-literals.mjs",
     "format": "prettier --write .",
     "smoke": "node scripts/smoke.mjs",
     "prepare": "husky"
@@ -20,6 +21,7 @@
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
     "@eslint/config-helpers": "^0.7.0",
+    "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-slot": "^1.5.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
@@ -59,7 +61,8 @@
   },
   "lint-staged": {
     "*.{ts,tsx,astro}": [
-      "eslint --fix"
+      "eslint --fix",
+      "node scripts/check-ui-literals.mjs"
     ],
     "*.{json,css,md}": [
       "prettier --write"

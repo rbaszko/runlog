@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function WorkoutForm({ today, serverError }: Props) {
-  const { values, errors, setField, handleSubmit } = useWorkoutForm(today);
+  const { values, errors, pending, setField, handleSubmit } = useWorkoutForm(today);
 
   return (
     <form method="POST" action="/api/workouts" className="space-y-4" onSubmit={handleSubmit} noValidate>
@@ -68,7 +68,7 @@ export default function WorkoutForm({ today, serverError }: Props) {
 
       <ServerError message={serverError} />
 
-      <SubmitButton pendingText="Zapisywanie..." icon={<Plus className="size-4" />}>
+      <SubmitButton pending={pending} pendingText="Zapisywanie..." icon={<Plus className="size-4" />}>
         Zapisz trening
       </SubmitButton>
     </form>

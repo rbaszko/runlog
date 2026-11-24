@@ -59,6 +59,14 @@ Full server-side rendering (`output: "server"` in astro.config.mjs). All pages a
 
 GitHub Actions workflow (`.github/workflows/ci.yml`) runs lint + build on every push and PR to main. Requires `SUPABASE_URL` and `SUPABASE_KEY` repository secrets for the build step.
 
+## UI
+
+- **Tokens**: `src/styles/global.css`. The app runs in `.dark` (`<html class="dark">` in `src/layouts/Layout.astro`). A new colour is a role added to both `:root` and `.dark`, then published through `@theme inline` as `--color-*` via `var()` — never a raw colour in `@theme inline`. Raw values and their sources: `context/archive/*-ui-workouts-new/tokens.md` (or `context/changes/ui-workouts-new/tokens.md` before archiving).
+- **Components**: check `src/components/ui/` before creating a component; add missing ones with `npx shadcn@latest add <name>` (then fix imports to `cn` from `@/lib/utils` and prefer single `@radix-ui/react-*` packages). Shared form parts: `FormField`, `SubmitButton`, `ServerError` in `src/components/auth/`.
+- **No literals in views**: no palette classes (`bg-purple-600`, `text-white/80`), no hex/rgb/hsl/oklch, no arbitrary values (`p-[13px]`). Use role classes (`bg-primary`, `text-muted-foreground`, `text-link`, `border-input`, `text-destructive`). `npm run lint:ui` (`scripts/check-ui-literals.mjs`, also in `build:gated` and pre-commit) enforces this on the files in its `GUARDED_FILES` list — add each view you clean.
+- **Forms with native POST**: loading state comes from `useSubmitPending` (`src/components/hooks/`), passed to `SubmitButton` as `pending`. Do not use `useFormStatus` — it only tracks function actions.
+- **Kitchen sink**: `/dev/ui` (dev only, 404 in production) shows the workout form in all 7 states (default, hover, focus-visible, disabled, error, empty, loading). Screenshot it at desktop and 375px after visual changes.
+
 <!-- BEGIN @przeprogramowani/10x-cli -->
 
 ## 10xDevs AI Toolkit — Module 1, Lesson 3
