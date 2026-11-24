@@ -9,6 +9,7 @@ tags: [research, ui, design-tokens, shadcn, tailwind, workouts, list]
 status: complete
 last_updated: 2026-11-24
 last_updated_by: Claude (Opus 5.5)
+last_updated_note: "Po implementacji: status zarzutów pod ## Charges"
 ---
 
 # Research: Audyt UI widoku /workouts
@@ -45,6 +46,15 @@ Stany do sprawdzenia: lista, pusta lista, błąd wczytania, trening nieliczony d
 | C5  | Przypadkowa architektura (pozycja inline, S-04)              | `src/pages/workouts/index.astro:64-96` (cały markup pozycji w mapie strony); `context/foundation/roadmap.md` S-04 (akcje edycji i usuwania)                                                                                                                                                                                                                         | Pozycja listy nie jest komponentem. S-04 dopisze do niej przyciski edycji i usuwania wprost w stronie, więc ich fokus i stany powstaną od zera obok reszty literałów, a biegacz dostanie akcje niespójne z resztą UI.                                                                                   |
 
 Sugerowane mapowanie na fazy `/10x-plan` (decyzja należy do planu): C2 → faza tokenów (nowa rola) i biblioteki (`npx shadcn@latest add badge`); C1, C3, C5 → faza „jeden widok” (komponent pozycji listy); C4 → faza stanów. Akcje S-04 nie należą do tej zmiany, tylko miejsce na nie.
+
+### Status zarzutów po implementacji (2026-11-24)
+
+- **C1:** naprawione. `index.astro` bez literałów: nagłówek `text-foreground`, tekst drugorzędny `text-muted-foreground`, link `text-link` (faza 2).
+- **C2:** naprawione. Rola `--success`/`--success-foreground` w `:root`, `.dark` i `@theme inline`; `Badge` z wariantem `success` (faza 1). Wartości: `tokens.md` w tym folderze.
+- **C3:** naprawione. „Dodaj trening” to `<a class={buttonVariants()}>`; pozycja i stan pusty na `Card` (faza 2).
+- **C4:** naprawione częściowo. Trening nieliczony ma tekst `sr-only` „Nie liczy się do oceny”, więc czytnik ekranu podaje status. **Świadomie bez widocznego statusu, deferred:** niski kontrast przygaszonej karty (`opacity-60`). Do ponownej oceny, jeśli użytkownicy będą pytać, dlaczego część treningów jest przygaszona. Powód: widoczna odznaka „Poza oknem 84 dni” została odrzucona przez użytkownika po obejrzeniu zrzutów (lepszy wygląd listy bez niej, zob. `plan.md`, notatka w Fazie 3).
+- **C5:** naprawione. Pozycja listy to `WorkoutListItem.astro` z pustym slotem `actions` pod S-04 (faza 2).
+- **Deferred poza zarzutami:** paginacja albo limit w `listWorkouts`; akcja „Spróbuj ponownie” przy błędzie wczytania; dopasowanie szarych ról `.dark` (`--secondary`, `--muted`, `--accent`, `--popover`); pomiar kontrastu WCAG tokenów, w tym `--success-foreground` na `--card`.
 
 ## Detailed Findings
 
@@ -128,6 +138,6 @@ Wiersz nagłówka ma `flex-wrap` (l. 37), a metryki to `grid-cols-3` (l. 81) z e
 
 ## Open Questions
 
-- **375 px:** układ `grid-cols-3` na telefonie wywnioskowany z kodu, niezweryfikowany wizualnie (wymaga zalogowania). Do sprawdzenia w fazie stanów albo na kitchen sink z danymi przykładowymi.
-- **Nazwa i wartość roli statusu (C2):** decyzja dla planu. Obecny literał to emerald-400/500/200 z przezroczystością. Kontrast na `--card` niezmierzony, tak jak dla pozostałych tokenów.
-- **Treść etykiety dla treningu nieliczonego (C4):** decyzja produktowa dla planu, np. odznaka „Poza oknem 84 dni” albo tekst tylko dla czytnika ekranu.
+- **375 px:** układ `grid-cols-3` na telefonie wywnioskowany z kodu, niezweryfikowany wizualnie (wymaga zalogowania). Do sprawdzenia w fazie stanów albo na kitchen sink z danymi przykładowymi. **Rozstrzygnięte:** zrzut `screenshots/dev-ui-mobile.png` (375 px, faza 3) pokazuje trzy kolumny bez nachodzenia, także dla „Przewyższenie” i „1877 m D+”.
+- **Nazwa i wartość roli statusu (C2):** decyzja dla planu. Obecny literał to emerald-400/500/200 z przezroczystością. Kontrast na `--card` niezmierzony, tak jak dla pozostałych tokenów. **Rozstrzygnięte częściowo:** rola `--success`/`--success-foreground` z emerald-500/200 w `.dark` (faza 1, `tokens.md`). Pomiar kontrastu pozostaje otwarty.
+- **Treść etykiety dla treningu nieliczonego (C4):** decyzja produktowa dla planu, np. odznaka „Poza oknem 84 dni” albo tekst tylko dla czytnika ekranu. **Rozstrzygnięte:** tekst `sr-only` „Nie liczy się do oceny” przy zachowanym `opacity-60`; widoczną odznakę użytkownik odrzucił po zrzutach (faza 3).

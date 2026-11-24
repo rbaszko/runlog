@@ -19,6 +19,9 @@ const GUARDED_FILES = [
   "src/components/Topbar.astro",
   "src/pages/dev/ui.astro",
   "src/components/dev/KitchenSink.tsx",
+  "src/pages/workouts/index.astro",
+  "src/components/workouts/WorkoutListItem.astro",
+  "src/components/workouts/WorkoutsEmptyState.astro",
 ];
 
 const PALETTE =

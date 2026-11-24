@@ -318,24 +318,24 @@ Nie dotyczy (brak zmian danych i API).
 
 #### Automated
 
-- [x] 3.1 `opacity-60` nie występuje w `WorkoutListItem.astro` ani w `index.astro`
-- [x] 3.2 Skan daje 0 trafień w trzech plikach widoku i w `src/pages/dev/ui.astro`
-- [x] 3.3 `npm run lint` i `npx astro check` przechodzą
-- [x] 3.4 `npm run build` przechodzi
+- [x] 3.1 `opacity-60` nie występuje w `WorkoutListItem.astro` ani w `index.astro` — 99216dc
+- [x] 3.2 Skan daje 0 trafień w trzech plikach widoku i w `src/pages/dev/ui.astro` — 99216dc
+- [x] 3.3 `npm run lint` i `npx astro check` przechodzą — 99216dc
+- [x] 3.4 `npm run build` przechodzi — 99216dc
 
 #### Manual
 
-- [x] 3.5 Zrzuty z `/dev/ui` zapisane i obejrzane, 375 px bez nachodzenia tekstu
-- [x] 3.6 Czytnik ekranu odczytuje status każdej pozycji
+- [x] 3.5 Zrzuty z `/dev/ui` zapisane i obejrzane, 375 px bez nachodzenia tekstu — 99216dc
+- [x] 3.6 Czytnik ekranu odczytuje status każdej pozycji — 99216dc
 
 ### Phase 4: Utrwalenie
 
 #### Automated
 
-- [ ] 4.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 12 pilnowanych plików
-- [ ] 4.2 `npm run build:gated` przechodzi
-- [ ] 4.3 `CLAUDE.md` wspomina `--success` i `buttonVariants` w sekcji `## UI`
+- [x] 4.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 12 pilnowanych plików
+- [x] 4.2 `npm run build:gated` przechodzi
+- [x] 4.3 `CLAUDE.md` wspomina `--success` i `buttonVariants` w sekcji `## UI`
 
 #### Manual
 
-- [ ] 4.4 Podsekcja statusu zarzutów w `research.md` przejrzana
+- [x] 4.4 Podsekcja statusu zarzutów w `research.md` przejrzana
