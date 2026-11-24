@@ -71,7 +71,8 @@ function targetRaceForm(name, raceDate) {
 
 const readonlySteps = [
   ["home renders", () => request("/"), { status: 200 }],
-  ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  // /dashboard (strona ze startera) został usunięty; ten krok pilnuje, żeby nie wrócił.
+  ["dashboard is gone", () => request("/dashboard"), { status: 404 }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
 ];
@@ -92,7 +93,6 @@ const writeSteps = [
     () => request("/api/auth/signin", { method: "POST", form: { email, password } }),
     { status: 302, location: "/" },
   ],
-  ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
@@ -133,7 +133,7 @@ const writeSteps = [
     { status: 302, location: "/target-race/edit?error=" },
   ],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
-  ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
+  ["workouts redirects after signout", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   [
     "second runner signs up",
     () => {

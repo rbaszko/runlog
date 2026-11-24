@@ -173,12 +173,14 @@ Users can then sign in right after sign-up, without clicking a confirmation link
 
 ### Auth routes
 
-| Route                 | Description                                                             |
-| --------------------- | ----------------------------------------------------------------------- |
-| `/auth/signin`        | Email/password sign-in form                                             |
-| `/auth/signup`        | Email/password sign-up form                                             |
-| `/auth/confirm-email` | Post-signup "check your inbox" page                                     |
-| `/dashboard`          | Example protected page (redirects to `/auth/signin` if unauthenticated) |
+| Route                 | Description                                                              |
+| --------------------- | ------------------------------------------------------------------------ |
+| `/auth/signin`        | Email/password sign-in form                                              |
+| `/auth/signup`        | Email/password sign-up form                                              |
+| `/auth/confirm-email` | Post-signup "check your inbox" page                                      |
+| `/workouts`           | Workout list (protected: redirects to `/auth/signin` if unauthenticated) |
+| `/workouts/new`       | Add a workout (protected)                                                |
+| `/target-race`        | Target race (protected)                                                  |
 
 Route protection is handled in `src/middleware.ts`. Add paths to the `PROTECTED_ROUTES` array there to require authentication.
 
@@ -244,7 +246,7 @@ BASE_URL=http://localhost:4321 npm run smoke
 
 The full mode needs a reachable **non-production** Supabase instance (local or cloud) with email confirmation disabled.
 
-`SMOKE_MODE=readonly` runs only the anonymous steps: the home page renders, and `/dashboard` redirects to sign-in. It creates no users and sends no e-mail, so it is the only mode safe against production.
+`SMOKE_MODE=readonly` runs only the anonymous steps: the home page renders, `/dashboard` returns 404 (the starter page was removed), and `/workouts` and `/target-race` redirect to sign-in. It creates no users and sends no e-mail, so it is the only mode safe against production.
 
 > **Note:** this script is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Add unit tests for the readiness-score rules as they land, and wire them into `build:gated` so they gate deploys.
 
