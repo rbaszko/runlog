@@ -283,29 +283,29 @@ Nie dotyczy (brak zmian danych i API).
 
 #### Automated
 
-- [x] 1.1 `badge.tsx` istnieje i importuje `cn` z `@/lib/utils`
-- [x] 1.2 `package.json` nie zawiera zależności `"cn"` ani `"radix-ui"`
-- [x] 1.3 `@theme inline` zawiera `--color-success` i `--color-success-foreground`
-- [x] 1.4 Brak hexów w `global.css`
-- [x] 1.5 `npm run lint` i `npx astro check` przechodzą
+- [x] 1.1 `badge.tsx` istnieje i importuje `cn` z `@/lib/utils` — 4fbb277
+- [x] 1.2 `package.json` nie zawiera zależności `"cn"` ani `"radix-ui"` — 4fbb277
+- [x] 1.3 `@theme inline` zawiera `--color-success` i `--color-success-foreground` — 4fbb277
+- [x] 1.4 Brak hexów w `global.css` — 4fbb277
+- [x] 1.5 `npm run lint` i `npx astro check` przechodzą — 4fbb277
 
 #### Manual
 
-- [x] 1.6 `/workouts` po zalogowaniu wygląda jak przed zmianą
+- [x] 1.6 `/workouts` po zalogowaniu wygląda jak przed zmianą — 4fbb277
 
 ### Phase 2: Jeden widok
 
 #### Automated
 
-- [ ] 2.1 Skan daje 0 trafień w `index.astro`, `WorkoutListItem.astro` i `WorkoutsEmptyState.astro`
-- [ ] 2.2 `npm run lint` i `npx astro check` przechodzą
-- [ ] 2.3 `npm run build` przechodzi
+- [x] 2.1 Skan daje 0 trafień w `index.astro`, `WorkoutListItem.astro` i `WorkoutsEmptyState.astro`
+- [x] 2.2 `npm run lint` i `npx astro check` przechodzą
+- [x] 2.3 `npm run build` przechodzi
 
 #### Manual
 
-- [ ] 2.4 `/workouts`: nagłówek, przycisk i karty spójne z `/workouts/new`
-- [ ] 2.5 Pusta lista pokazuje stan pusty z linkiem
-- [ ] 2.6 Tab do „Dodaj trening” pokazuje ring przycisku
+- [x] 2.4 `/workouts`: nagłówek, przycisk i karty spójne z `/workouts/new`
+- [x] 2.5 Pusta lista pokazuje stan pusty z linkiem
+- [x] 2.6 Tab do „Dodaj trening” pokazuje ring przycisku
 
 ### Phase 3: Stany
 
