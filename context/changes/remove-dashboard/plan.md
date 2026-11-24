@@ -201,25 +201,25 @@ Nie dotyczy (brak zmian danych). Zakładki na `/dashboard` przestają działać 
 
 #### Automated
 
-- [x] 1.1 `src/pages/dashboard.astro` nie istnieje
-- [x] 1.2 W `src/` nie ma odwołań do `/dashboard`
-- [x] 1.3 `npm run build:gated` przechodzi
-- [x] 1.4 Lokalny pełny smoke przechodzi
+- [x] 1.1 `src/pages/dashboard.astro` nie istnieje — 5b6507c
+- [x] 1.2 W `src/` nie ma odwołań do `/dashboard` — 5b6507c
+- [x] 1.3 `npm run build:gated` przechodzi — 5b6507c
+- [x] 1.4 Lokalny pełny smoke przechodzi — 5b6507c
 
 #### Manual
 
-- [x] 1.5 Topbar po zalogowaniu bez „Dashboard”
-- [x] 1.6 `/dashboard` w przeglądarce pokazuje 404
+- [x] 1.5 Topbar po zalogowaniu bez „Dashboard” — 5b6507c
+- [x] 1.6 `/dashboard` w przeglądarce pokazuje 404 — 5b6507c
 
 ### Phase 2: Start po zalogowaniu
 
 #### Automated
 
-- [ ] 2.1 `DEFAULT_SIGNED_IN_PATH` w `src/lib/routes.ts`, używany w `signin.ts` i `index.astro`
-- [ ] 2.2 `npm run build:gated` przechodzi
-- [ ] 2.3 Lokalny pełny smoke przechodzi, w tym „home redirects signed-in user”
+- [x] 2.1 `DEFAULT_SIGNED_IN_PATH` w `src/lib/routes.ts`, używany w `signin.ts` i `index.astro`
+- [x] 2.2 `npm run build:gated` przechodzi
+- [x] 2.3 Lokalny pełny smoke przechodzi, w tym „home redirects signed-in user”
 
 #### Manual
 
-- [ ] 2.4 Logowanie kończy się na `/workouts`
-- [ ] 2.5 Zalogowany na `/` ląduje na `/workouts`; po wylogowaniu `/` pokazuje stronę startową
+- [x] 2.4 Logowanie kończy się na `/workouts`
+- [x] 2.5 Zalogowany na `/` ląduje na `/workouts`; po wylogowaniu `/` pokazuje stronę startową

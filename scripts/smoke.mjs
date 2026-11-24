@@ -91,8 +91,9 @@ const writeSteps = [
   [
     "signin accepts correct password",
     () => request("/api/auth/signin", { method: "POST", form: { email, password } }),
-    { status: 302, location: "/" },
+    { status: 302, location: "/workouts" },
   ],
+  ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts" }],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
