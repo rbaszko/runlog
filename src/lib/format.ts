@@ -27,6 +27,14 @@ export function formatElevation(meters: number): string {
   return `${integerFormatter.format(meters)} m D+`;
 }
 
+/** Dni do startu → „dziś” / „za 1 dzień” / „za N dni”; `null` dla daty, która już minęła. */
+export function formatDaysUntil(days: number): string | null {
+  if (days < 0) return null;
+  if (days === 0) return "dziś";
+  if (days === 1) return "za 1 dzień";
+  return `za ${integerFormatter.format(days)} dni`;
+}
+
 const DURATION_PATTERN = /^(?:(\d+):)?(\d{1,2}):(\d{2})$/;
 
 /**

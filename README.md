@@ -62,7 +62,7 @@ npm run dev
 - `npm run lint` - Run ESLint with type-checked rules
 - `npm run lint:fix` - Auto-fix ESLint issues
 - `npm run format` - Run Prettier
-- `npm run smoke` - Smoke test the auth flow against a running server (`BASE_URL`, defaults to `http://localhost:4321`)
+- `npm run smoke` - Smoke test the auth, workouts and target-race flows against a running server (`BASE_URL`, defaults to `http://localhost:4321`)
 
 ## Project Structure
 
@@ -123,9 +123,10 @@ The local Studio UI is available at `http://localhost:54323`.
 
 Migrations live in `supabase/migrations/` (`YYYYMMDDHHmmss_short_description.sql`). The app's domain data:
 
-| Table             | Contents                                                                                                                                        |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public.workouts` | A runner's workouts (date, distance, elevation gain, optional duration). RLS restricts `select`/`insert` to the owner (`user_id = auth.uid()`). |
+| Table                 | Contents                                                                                                                                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public.workouts`     | A runner's workouts (date, distance, elevation gain, optional duration). RLS restricts `select`/`insert` to the owner (`user_id = auth.uid()`).                                                                                                          |
+| `public.target_races` | A runner's target race (optional name, race date, distance, elevation gain). At most one per runner (`unique (user_id)`): saving upserts, so a new race replaces the old one. RLS restricts `select`/`insert`/`update` to the owner; there is no delete. |
 
 Every new table enables RLS with per-operation, per-role policies. `auth.users` deletes cascade to the runner's rows.
 
@@ -234,7 +235,7 @@ Run `npx wrangler rollback` to the last good version. As a last resort, disable 
 
 ## Smoke test
 
-`scripts/smoke.mjs` is a dependency-free Node script that walks the whole auth flow (sign-up, sign-in, protected page, sign-out) over HTTP. Run it against the dev server or the production preview after dependency upgrades:
+`scripts/smoke.mjs` is a dependency-free Node script that walks the whole auth flow (sign-up, sign-in, protected page, sign-out) over HTTP. In full mode it also adds a workout, sets and then replaces the target race, checks that a future workout date and a past race date are rejected, and verifies that a second runner sees neither the first runner's workout nor their target race. Run it against the dev server or the production preview after dependency upgrades:
 
 ```bash
 npm run dev            # or: npm run build && npm run preview
