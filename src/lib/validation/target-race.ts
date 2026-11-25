@@ -70,11 +70,11 @@ export function targetRaceErrorCode(issues: readonly object[]): TargetRaceErrorC
 
 /**
  * Tekst dla klucza z `?error=`: `null` (brak parametru) → brak komunikatu; nieznany klucz albo dowolny tekst
- * z adresu → komunikat ogólny. Tekst z adresu nigdy nie trafia na stronę.
+ * z adresu → „Niepoprawne dane formularza.” (nie fałszywe „nie udało się zapisać”). Tekst z adresu nigdy nie trafia na stronę.
  */
 export function targetRaceErrorMessage(code: string | null): string | null {
   if (code === null || code === "") return null;
-  return isErrorCode(code) ? TARGET_RACE_ERRORS[code] : TARGET_RACE_ERRORS.saveFailed;
+  return isErrorCode(code) ? TARGET_RACE_ERRORS[code] : TARGET_RACE_ERRORS.invalidForm;
 }
 
 const nameField = z.string().transform((raw, ctx) => {

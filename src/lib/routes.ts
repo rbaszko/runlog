@@ -40,7 +40,9 @@ export function safeNextPath(raw: unknown): string | null {
   }
   // Po normalizacji (np. `/workouts/../auth`) adres musi nadal być naszą chronioną ścieżką.
   if (url.origin !== PARSE_BASE || !isProtectedPath(url.pathname)) return null;
-  return url.pathname + url.search;
+  const path = url.pathname + url.search;
+  // Normalizacja koduje znaki spoza ASCII (do ~9× dłużej) — limit obowiązuje też wynik.
+  return path.length <= MAX_NEXT_LENGTH ? path : null;
 }
 
 /** Ścieżka strony z doklejonym `?next=` (gdy jest cel), np. `/auth/signin?next=%2Ftarget-race`. */

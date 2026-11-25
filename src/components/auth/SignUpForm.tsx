@@ -6,8 +6,7 @@ import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 import { focusFirstInvalidField } from "@/lib/form";
-
-import { MIN_PASSWORD_LENGTH } from "@/lib/validation/auth";
+import { EMAIL_PATTERN, isPasswordTooLong, MIN_PASSWORD_LENGTH } from "@/lib/validation/auth";
 
 /** Polska odmiana: 1 znak, 2–4 znaki (poza 12–14), reszta znaków. */
 function pluralZnak(n: number): string {
@@ -37,7 +36,7 @@ export default function SignUpForm({ serverError, next }: Props) {
 
     if (!email.trim()) {
       next.email = "Podaj adres e-mail";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!EMAIL_PATTERN.test(email.trim())) {
       next.email = "Podaj poprawny adres e-mail";
     }
 
@@ -45,6 +44,8 @@ export default function SignUpForm({ serverError, next }: Props) {
       next.password = "Podaj hasło";
     } else if (password.length < MIN_PASSWORD_LENGTH) {
       next.password = `Hasło musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków`;
+    } else if (isPasswordTooLong(password)) {
+      next.password = "Hasło jest za długie";
     }
 
     if (!confirmPassword) {

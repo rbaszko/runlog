@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 import { focusFirstInvalidField } from "@/lib/form";
+import { EMAIL_PATTERN, isPasswordTooLong } from "@/lib/validation/auth";
 
 interface Props {
   serverError?: string | null;
@@ -24,11 +25,13 @@ export default function SignInForm({ serverError, next }: Props) {
     const next: typeof errors = {};
     if (!email.trim()) {
       next.email = "Podaj adres e-mail";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!EMAIL_PATTERN.test(email.trim())) {
       next.email = "Podaj poprawny adres e-mail";
     }
     if (!password) {
       next.password = "Podaj hasło";
+    } else if (isPasswordTooLong(password)) {
+      next.password = "Hasło jest za długie";
     }
     setErrors(next);
     return Object.keys(next).length === 0;

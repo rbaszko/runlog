@@ -32,8 +32,8 @@ describe("walidacja treningu — klucz do ?error=, tekst w formularzu bez zmian"
   });
 
   it("wstrzyknięty tekst i nazwy z prototypu → komunikat ogólny", () => {
-    expect(workoutErrorMessage(INJECTED)).toBe(WORKOUT_ERRORS.saveFailed);
-    expect(workoutErrorMessage("constructor")).toBe(WORKOUT_ERRORS.saveFailed);
+    expect(workoutErrorMessage(INJECTED)).toBe(WORKOUT_ERRORS.invalidForm);
+    expect(workoutErrorMessage("constructor")).toBe(WORKOUT_ERRORS.invalidForm);
   });
 
   it("brak parametru → brak komunikatu", () => {
@@ -61,6 +61,6 @@ describe("walidacja biegu docelowego — klucz do ?error=", () => {
   });
 
   it("wstrzyknięty tekst → komunikat ogólny", () => {
-    expect(targetRaceErrorMessage(INJECTED)).toBe(TARGET_RACE_ERRORS.saveFailed);
+    expect(targetRaceErrorMessage(INJECTED)).toBe(TARGET_RACE_ERRORS.invalidForm);
   });
 });
