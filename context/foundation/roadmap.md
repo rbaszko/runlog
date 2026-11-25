@@ -9,7 +9,7 @@ main_goal: speed
 top_blocker: time
 milestone_id: first-readiness-score
 milestone_seq: 1
-milestone_status: open
+milestone_status: done
 ---
 
 # Roadmap: RunLog
@@ -20,7 +20,7 @@ milestone_status: open
 
 ## Milestone
 
-**M-1: Pierwsza ocena gotowości** — Status: open
+**M-1: Pierwsza ocena gotowości** — Status: done
 
 - **Intent:** Biegacz przechodzi cały przepływ pierwszej sesji z PRD (konto → bieg docelowy → treningi → punktowa ocena gotowości z uzasadnieniem), a jego dane pozostają wyłącznie jego — łącznie z możliwością ich usunięcia.
 - **Source materials:** `context/foundation/prd.md` (v1)
@@ -163,14 +163,14 @@ Wydzielenie ich wcześniej nie odblokowałoby żadnego wycinka, którego nie da 
 
 ## Backlog Handoff
 
-| Roadmap ID | Change ID              | Suggested issue title                                | Ready for `/10x-plan` | Notes                                  |
-| ---------- | ---------------------- | ---------------------------------------------------- | --------------------- | -------------------------------------- |
-| S-01       | log-workouts           | Dodawanie treningów i lista z oznaczeniem okna oceny | yes                   | Run `/10x-plan log-workouts`           |
-| S-02       | set-target-race        | Wpisanie biegu docelowego                            | yes                   | Run `/10x-plan set-target-race`        |
-| S-03       | readiness-score        | Ocena gotowości 0–100 z uzasadnieniem                | no                    | Czeka na S-01, S-02                    |
-| S-04       | edit-delete-workouts   | Edycja i usuwanie treningów                          | no                    | Czeka na S-01                          |
-| S-05       | protected-pages-return | Ochrona stron i powrót po logowaniu                  | yes                   | Run `/10x-plan protected-pages-return` |
-| S-06       | delete-account         | Usunięcie konta wraz z danymi                        | no                    | Czeka na S-01, S-02                    |
+| Roadmap ID | Change ID              | Suggested issue title                                | Ready for `/10x-plan` | Notes           |
+| ---------- | ---------------------- | ---------------------------------------------------- | --------------------- | --------------- |
+| S-01       | log-workouts           | Dodawanie treningów i lista z oznaczeniem okna oceny | —                     | Zrobione (done) |
+| S-02       | set-target-race        | Wpisanie biegu docelowego                            | —                     | Zrobione (done) |
+| S-03       | readiness-score        | Ocena gotowości 0–100 z uzasadnieniem                | —                     | Zrobione (done) |
+| S-04       | edit-delete-workouts   | Edycja i usuwanie treningów                          | —                     | Zrobione (done) |
+| S-05       | protected-pages-return | Ochrona stron i powrót po logowaniu                  | —                     | Zrobione (done) |
+| S-06       | delete-account         | Usunięcie konta wraz z danymi                        | —                     | Zrobione (done) |
 
 ## Open Roadmap Questions
 
@@ -191,6 +191,8 @@ PRD nie ma otwartych pytań (`## Open Questions`: „Brak otwartych pytań”). 
 - **Śledzenie błędów (error tracking)** — Why parked: Baseline ma logi Workers; PRD nie wymaga więcej, a cel „szybkość” odkłada to poza MVP.
 
 ## Milestone History
+
+- **M-1: Pierwsza ocena gotowości** (`first-readiness-score`) — closed 2026-11-25. Biegacz przechodzi cały przepływ pierwszej sesji (konto → bieg docelowy → treningi → ocena gotowości z uzasadnieniem), może poprawiać i usuwać treningi oraz usunąć konto wraz z danymi; wszystkie wymagania konieczne z PRD v1 dowiezione (S-01–S-06).
 
 ## Done
 
