@@ -246,14 +246,14 @@ Brak — bez zmian w bazie.
 
 #### Automated
 
-- [x] 2.1 `npm test` przechodzi
-- [x] 2.2 `npm run lint:ui` przechodzi
-- [x] 2.3 `npm run build:gated` przechodzi
-- [x] 2.4 Lokalny pełny smoke przechodzi, w tym powrót na `?page=2` po edycji i strona 1 po usunięciu z `?page=abc`
-- [x] 2.5 Zrzuty `/dev/ui` i `/workouts` (desktop, 375 px) zapisane w `context/changes/workouts-pagination/screenshots/`
+- [x] 2.1 `npm test` przechodzi — 4eb823f
+- [x] 2.2 `npm run lint:ui` przechodzi — 4eb823f
+- [x] 2.3 `npm run build:gated` przechodzi — 4eb823f
+- [x] 2.4 Lokalny pełny smoke przechodzi, w tym powrót na `?page=2` po edycji i strona 1 po usunięciu z `?page=abc` — 4eb823f
+- [x] 2.5 Zrzuty `/dev/ui` i `/workouts` (desktop, 375 px) zapisane w `context/changes/workouts-pagination/screenshots/` — 4eb823f
 
 #### Manual
 
-- [x] 2.6 Edycja ze strony 2 (zapis, Anuluj, błąd walidacji) wraca na stronę 2
-- [x] 2.7 Usunięcie jedynego treningu z ostatniej strony pokazuje nową ostatnią stronę z komunikatem
-- [x] 2.8 Nawigacja z klawiatury i czytelność na 375 px
+- [x] 2.6 Edycja ze strony 2 (zapis, Anuluj, błąd walidacji) wraca na stronę 2 — 4eb823f
+- [x] 2.7 Usunięcie jedynego treningu z ostatniej strony pokazuje nową ostatnią stronę z komunikatem — 4eb823f
+- [x] 2.8 Nawigacja z klawiatury i czytelność na 375 px — 4eb823f
