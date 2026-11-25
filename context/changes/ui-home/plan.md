@@ -237,6 +237,8 @@ Nie dotyczy. Przeglądarki mogą trzymać stary favicon w cache; po odświeżeni
 
 1. **Faza 1, `Logo.astro`:** atrybuty dostępności jako jawne `role`, `aria-label`, `aria-hidden` zamiast rozwinięcia obiektu (`astro check` odrzucał typ `role: string`).
 2. **Faza 2, ilustracja:** szeroka ilustracja pod nazwą zamiast logo nad nazwą (zob. notatka w Fazie 2); w Fazie 3 `GUARDED_FILES` = 15 plików.
+3. **Review (F2):** ilustracja używa klas `fill-primary/35`, `fill-primary`, `stroke-link`, `stroke-foreground`, `fill-link`, `fill-foreground`; `fill-background-raised` z notatki w Fazie 2 nie jest używane.
+4. **Review (F1, F4):** `Logo.astro` z `title` ma nazwę tylko z `<title>` (bez `aria-label`); Topbar to `header` z `nav` („Główna” dla zalogowanych, „Konto” dla niezalogowanych).
 
 ## Progress
 

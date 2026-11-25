@@ -18,7 +18,7 @@ Niezalogowany widzi na `/` gradient `bg-cosmic`, Topbar z logo i „RunLog” po
 
 | Decision               | Choice                                                                                             | Why (1 sentence)                                               | Source     |
 | ---------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------- |
-| Układ                  | Logowanie w prawym górnym rogu, na środku logo i nazwa                                             | Kierunek wskazany przez użytkownika                            | Użytkownik |
+| Układ                  | Logowanie w prawym górnym rogu, na środku nazwa, ilustracja i hasło                                | Kierunek wskazany przez użytkownika                            | Użytkownik |
 | Grafika pod nazwą      | Szeroka ilustracja `HomeIllustration.astro` (zmienione w fazie 2; pierwotnie logo 96 px nad nazwą) | Wybór użytkownika po akceptacji faviconu                       | Użytkownik |
 | Motyw logo             | Profil góry ze ścieżką i punktem mety                                                              | Pasuje do biegów ultra z przewyższeniem, czytelny jako favicon | Plan       |
 | Hasło                  | Jedno zdanie z wizji PRD                                                                           | Nowa osoba wie, po co się rejestrować                          | Plan       |
@@ -41,7 +41,7 @@ Niezalogowany widzi na `/` gradient `bg-cosmic`, Topbar z logo i „RunLog” po
 
 ## Architecture / Approach
 
-`Logo.astro` to inline SVG z klasami `fill-primary` i `stroke-link`, więc kolory biorą się z tokenów `.dark`. Używają go `Welcome.astro` i `Topbar.astro`. `favicon.svg` powtarza geometrię ze stałymi kolorami hex, bo przeglądarka nie stosuje do niego CSS strony; ich źródło zapisuje `tokens.md`.
+`Logo.astro` to inline SVG z klasami `fill-primary` i `stroke-link`, więc kolory biorą się z tokenów `.dark`. Używa go `Topbar.astro` (marka dla niezalogowanych); `Welcome.astro` używa szerokiej ilustracji `HomeIllustration.astro` na tych samych tokenach. `favicon.svg` powtarza geometrię ze stałymi kolorami hex, bo przeglądarka nie stosuje do niego CSS strony; ich źródło zapisuje `tokens.md`.
 
 ## Phases at a Glance
 
