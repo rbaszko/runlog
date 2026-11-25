@@ -45,3 +45,15 @@ export function scoringWindowStart(today: string): string {
 export function isCountedTowardScore(workoutDate: string, today: string): boolean {
   return workoutDate >= scoringWindowStart(today) && workoutDate <= today;
 }
+
+/** Liczba tygodni (7-dniowych bloków) w oknie oceny. */
+export const SCORING_WEEKS = SCORING_WINDOW_DAYS / 7;
+
+/**
+ * Numer 7-dniowego bloku okna oceny, liczonego wstecz od dziś: 0 = [dziś − 6, dziś], 1 = [dziś − 13, dziś − 7], …, 11.
+ * `null` dla dat spoza okna.
+ */
+export function scoringWeekIndex(workoutDate: string, today: string): number | null {
+  if (!isCountedTowardScore(workoutDate, today)) return null;
+  return Math.floor(daysBetween(workoutDate, today) / 7);
+}

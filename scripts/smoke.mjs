@@ -120,6 +120,17 @@ const writeSteps = [
     { status: 302, location: "/target-race", exactLocation: true },
   ],
   ["target race page shows the race", () => request("/target-race"), { status: 200, bodyIncludes: firstRaceName }],
+  // Ocena gotowości (S-03): smoke ma jeden trening, więc ocena pokazuje komunikat o zbyt małej ilości danych.
+  [
+    "target race shows readiness section",
+    () => request("/target-race"),
+    { status: 200, bodyIncludes: `Gotowość do: ${firstRaceName}` },
+  ],
+  [
+    "readiness asks for more data with one workout",
+    () => request("/target-race"),
+    { status: 200, bodyIncludes: "Za mało danych" },
+  ],
   [
     "change target race saves and redirects to it",
     () => request("/api/target-race", { method: "POST", form: targetRaceForm(secondRaceName, warsawDate(60)) }),

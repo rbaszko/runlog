@@ -1,0 +1,109 @@
+---
+// Ocena gotowości do biegu docelowego (S-03): wynik z uzasadnieniem albo komunikat, gdy wyniku nie ma.
+// Stany „no-race” i „race-passed” obsługuje karta biegu na /target-race (pusty stan, ostrzeżenie o dacie),
+// więc tu nie trafiają.
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Readiness, ReadinessCategory, ReadinessComponent } from "@/types";
+
+interface Props {
+  readiness: Exclude<Readiness, { kind: "no-race" } | { kind: "race-passed" }>;
+  raceName: string | null;
+}
+
+const { readiness, raceName } = Astro.props;
+
+const heading = raceName ? `Gotowość do: ${raceName}` : "Gotowość do biegu";
+
+const CATEGORY_BADGE: Record<ReadinessCategory, "success" | "warning" | "destructive"> = {
+  Gotowy: "success",
+  "W trakcie przygotowań": "warning",
+  Niegotowy: "destructive",
+};
+
+// 2 miejsca po przecinku, jak zaokrąglenie w regule: „37,46 km z wymaganych 37,5 km”, nie mylące „37,5 z 37,5”.
+const numberFormatter = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 });
+const percentFormatter = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 0 });
+
+/** „30 km z wymaganych 37,5 km”; bieg płaski: „bieg płaski — pełne punkty”. */
+function describe(component: ReadinessComponent): string {
+  if (component.flatRace) {
+    return `${numberFormatter.format(component.actual)} m/km — bieg płaski, pełne punkty`;
+  }
+  const format = component.unit === "%" ? percentFormatter : numberFormatter;
+  const unit = component.unit === "%" ? "% tygodni" : ` ${component.unit}`;
+  return `${format.format(component.actual)}${unit} z wymaganych ${format.format(component.threshold)}${unit}`;
+}
+
+const components = readiness.kind === "score" ? readiness.components : [];
+const strengths = components.filter((c) => readiness.kind === "score" && readiness.strengths.includes(c.key));
+const gaps = components.filter((c) => readiness.kind === "score" && readiness.gaps.includes(c.key));
+---
+
+<Card className="mt-4 backdrop-blur-xl">
+  <CardContent>
+    <h2 class="mb-4 text-xl font-semibold break-words text-foreground">{heading}</h2>
+
+    {readiness.kind === "score" && (
+      <>
+        <div class="mb-2 flex flex-wrap items-center gap-3">
+          <p class="text-4xl font-bold text-foreground">
+            {readiness.score}
+            <span class="text-lg font-normal text-muted-foreground">/100</span>
+          </p>
+          <Badge variant={CATEGORY_BADGE[readiness.category]}>{readiness.category}</Badge>
+        </div>
+        <p class="mb-6 text-sm text-muted-foreground">
+          Progi uwzględniają czas do startu: dziś oczekujemy {percentFormatter.format(readiness.expectedLevel * 100)}%
+          docelowego poziomu (100% na 2 tygodnie przed biegiem).
+        </p>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <section>
+            <h3 class="mb-2 text-sm font-semibold text-foreground">Mocne strony</h3>
+            {strengths.length === 0 ? (
+              <p class="text-sm text-muted-foreground">Żadna składowa nie osiąga jeszcze progu.</p>
+            ) : (
+              <ul class="space-y-2 text-sm">
+                {strengths.map((c) => (
+                  <li>
+                    <span class="font-medium text-foreground">{c.label}</span>
+                    <span class="block text-muted-foreground">{describe(c)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section>
+            <h3 class="mb-2 text-sm font-semibold text-foreground">Braki</h3>
+            {gaps.length === 0 ? (
+              <p class="text-sm text-muted-foreground">Wszystkie składowe osiągają próg.</p>
+            ) : (
+              <ul class="space-y-2 text-sm">
+                {gaps.map((c) => (
+                  <li>
+                    <span class="font-medium text-foreground">{c.label}</span>
+                    <span class="block text-muted-foreground">{describe(c)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </>
+    )}
+
+    {readiness.kind === "insufficient-data" && (
+      <>
+        <p class="mb-4 text-muted-foreground">
+          Za mało danych: masz treningi w {readiness.weeksWithWorkouts} z {readiness.requiredWeeks} wymaganych tygodni
+          (z ostatnich 12). Dodaj treningi, aby zobaczyć ocenę.
+        </p>
+        <a href="/workouts/new" class:list={buttonVariants({ variant: "outline" })}>
+          Dodaj trening
+        </a>
+      </>
+    )}
+  </CardContent>
+</Card>

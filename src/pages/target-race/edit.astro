@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import TargetRaceForm from "@/components/target-race/TargetRaceForm";
 import { ServerError } from "@/components/auth/ServerError";
+import { Card, CardContent } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase";
 import { getTargetRace } from "@/lib/services/target-race";
 import { todayInAppZone } from "@/lib/dates";
@@ -51,30 +52,30 @@ const heading = race ? "Zmień bieg docelowy" : "Wpisz bieg docelowy";
     <Topbar />
 
     <main class="mx-auto max-w-sm">
-      <div class="rounded-2xl border border-white/10 bg-white/10 p-6 text-white backdrop-blur-xl sm:p-8">
-        {loadError ? (
-          <>
-            <ServerError message={loadError} />
-            <p class="mt-4 text-center text-sm">
-              <a href="/target-race" class="text-purple-300 hover:underline">
-                Wróć
-              </a>
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
-              {heading}
-            </h1>
-            <TargetRaceForm today={today} initialValues={initialValues} serverError={error} client:load />
-            <p class="mt-4 text-center text-sm">
-              <a href="/target-race" class="text-purple-300 hover:underline">
-                Anuluj
-              </a>
-            </p>
-          </>
-        )}
-      </div>
+      <Card className="gap-0 backdrop-blur-xl sm:py-8">
+        <CardContent className="sm:px-8">
+          {loadError ? (
+            <>
+              <ServerError message={loadError} />
+              <p class="mt-4 text-center text-sm">
+                <a href="/target-race" class="text-link hover:text-foreground hover:underline">
+                  Wróć
+                </a>
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 class="mb-6 text-center text-2xl font-bold text-foreground">{heading}</h1>
+              <TargetRaceForm today={today} initialValues={initialValues} serverError={error} client:load />
+              <p class="mt-4 text-center text-sm">
+                <a href="/target-race" class="text-link hover:text-foreground hover:underline">
+                  Anuluj
+                </a>
+              </p>
+            </>
+          )}
+        </CardContent>
+      </Card>
     </main>
   </div>
 </Layout>

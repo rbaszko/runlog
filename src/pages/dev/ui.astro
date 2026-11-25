@@ -1,5 +1,6 @@
 ---
-// Kitchen sink UI: formularz treningu w 7 stanach i lista treningów (/workouts), do zrzutów i review zmian UI.
+// Kitchen sink UI: formularz treningu w 7 stanach, lista treningów (/workouts) i ocena gotowości (/target-race),
+// do zrzutów i review zmian UI.
 // Dostępna tylko w `npm run dev`; w buildzie produkcyjnym zwraca 404.
 import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
@@ -10,8 +11,10 @@ import { ServerError } from "@/components/auth/ServerError";
 import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
 import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import { Card, CardContent } from "@/components/ui/card";
+import ReadinessCard from "@/components/target-race/ReadinessCard.astro";
+import { computeReadiness } from "@/lib/readiness";
 import { addDays, isCountedTowardScore, todayInAppZone } from "@/lib/dates";
-import type { Workout } from "@/types";
+import type { TargetRace, Workout } from "@/types";
 
 if (!import.meta.env.DEV) {
   return new Response(null, { status: 404 });
@@ -40,6 +43,52 @@ const sampleWorkouts: Workout[] = [
   },
 ];
 const loadErrorMessage = "Nie udało się wczytać treningów. Spróbuj ponownie później.";
+
+// Ocena gotowości: przykład referencyjny z PRD (85, „Gotowy”) i pozostałe stany, liczone tą samą regułą co strona.
+function sampleRun(daysAgo: number, distanceKm: number, elevationPerKm = 0): Workout {
+  return {
+    id: `ks-r-${daysAgo}-${distanceKm}`,
+    workoutDate: addDays(today, -daysAgo),
+    distanceKm,
+    elevationGainM: distanceKm * elevationPerKm,
+    durationSeconds: null,
+    createdAt: today,
+  };
+}
+function sampleRace(raceDate: string, distanceKm: number, elevationGainM: number): TargetRace {
+  return {
+    id: "ks-race",
+    name: "Ultra Beskidy 100",
+    raceDate,
+    distanceKm,
+    elevationGainM,
+    createdAt: today,
+    updatedAt: today,
+  };
+}
+const referenceWorkouts: Workout[] = [sampleRun(0, 30, 20), sampleRun(1, 10, 20), sampleRun(2, 5, 20)];
+for (const week of [1, 2, 3]) for (const day of [0, 1, 2]) referenceWorkouts.push(sampleRun(week * 7 + day, 15, 20));
+for (const week of [4, 5, 6, 7]) for (const day of [0, 1, 2]) referenceWorkouts.push(sampleRun(week * 7 + day, 10, 20));
+for (const week of [8, 9, 10, 11]) referenceWorkouts.push(sampleRun(week * 7, 10, 20));
+const fourEasyWeeks = (km: number) => [0, 1, 2, 3].map((week) => sampleRun(week * 7, km));
+const readinessSamples = [
+  {
+    title: "default: Gotowy (przykład referencyjny z PRD = 85)",
+    readiness: computeReadiness(referenceWorkouts, sampleRace(addDays(today, 49), 100, 4000), today),
+  },
+  {
+    title: "W trakcie przygotowań (mocna strona: bieg płaski)",
+    readiness: computeReadiness(fourEasyWeeks(10), sampleRace(addDays(today, 49), 42, 200), today),
+  },
+  {
+    title: "Niegotowy",
+    readiness: computeReadiness(fourEasyWeeks(5), sampleRace(addDays(today, 49), 100, 4000), today),
+  },
+  {
+    title: "empty: za mało danych",
+    readiness: computeReadiness(fourEasyWeeks(10).slice(0, 2), sampleRace(addDays(today, 49), 100, 4000), today),
+  },
+];
 ---
 
 <Layout title="Kitchen sink UI — RunLog">
@@ -97,6 +146,31 @@ const loadErrorMessage = "Nie udało się wczytać treningów. Spróbuj ponownie
               <h3 class="text-sm font-semibold text-foreground">error (loadError)</h3>
               <ServerError message={loadErrorMessage} />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-8 space-y-4" aria-labelledby="ks-readiness">
+        <h2 id="ks-readiness" class="text-lg font-semibold text-foreground">
+          Ocena gotowości (/target-race)
+        </h2>
+        <p class="text-xs text-muted-foreground">
+          Stany disabled i loading: N/A (ocena nie ma kontrolek formularza i renderuje się po stronie serwera). Hover i
+          focus-visible: link „Dodaj trening” w stanie „za mało danych”. Bez karty oceny: brak biegu (pusty stan
+          /target-race) i bieg po dacie (ostrzeżenie „Data biegu minęła” w karcie biegu).
+        </p>
+        <div class="grid gap-4 lg:grid-cols-2">
+          {readinessSamples.map(({ title, readiness }) => (
+            <div class="space-y-2">
+              <p class="text-sm font-semibold text-foreground">{title}</p>
+              {readiness.kind === "score" || readiness.kind === "insufficient-data" ? (
+                <ReadinessCard readiness={readiness} raceName="Ultra Beskidy 100" />
+              ) : null}
+            </div>
+          ))}
+          <div class="space-y-2">
+            <p class="text-sm font-semibold text-foreground">error: treningi się nie wczytały</p>
+            <ServerError message="Nie udało się wczytać treningów, więc nie możemy pokazać oceny gotowości. Spróbuj ponownie później." />
           </div>
         </div>
       </section>

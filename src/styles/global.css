@@ -40,9 +40,11 @@
   --link: oklch(0.205 0 0);
   --success: oklch(0.596 0.145 163.225);
   --success-foreground: oklch(0.378 0.077 168.94);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.414 0.112 45.904);
 }
 
-/* Wartości motywu RunLog (ciemny, fioletowy); źródło: context/archive/2026-11-24-ui-workouts-new/tokens.md, --success: context/changes/ui-workouts-list/tokens.md */
+/* Wartości motywu RunLog (ciemny, fioletowy); źródło: context/archive/2026-11-24-ui-workouts-new/tokens.md, --success: context/archive/2026-11-24-ui-workouts-list/tokens.md, --warning: context/changes/readiness-score/tokens.md */
 .dark {
   --background: oklch(0.166 0.026 269.371);
   --background-raised: oklch(0.201 0.041 269.806);
@@ -66,6 +68,8 @@
   --link: oklch(0.827 0.119 306.383);
   --success: oklch(0.696 0.17 162.48);
   --success-foreground: oklch(0.905 0.093 164.15);
+  --warning: oklch(0.828 0.189 84.429);
+  --warning-foreground: oklch(0.962 0.059 95.617);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -108,6 +112,8 @@
   --color-link: var(--link);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
