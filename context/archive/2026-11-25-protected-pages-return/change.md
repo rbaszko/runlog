@@ -1,10 +1,10 @@
 ---
 change_id: protected-pages-return
 title: Powrót na chronioną stronę po logowaniu i spłata długów tras auth (S-05)
-status: impl_reviewed
+status: archived
 created: 2026-11-25
 updated: 2026-11-25
-archived_at: null
+archived_at: 2026-11-25T10:39:15Z
 ---
 
 ## Notes
