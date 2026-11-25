@@ -260,11 +260,11 @@ Nie dotyczy. Linki `?error=` z angielskimi komunikatami (np. z zakładek) nadal 
 
 #### Automated
 
-- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 21 pilnowanych plików
-- [x] 3.2 `npm run build:gated` przechodzi
-- [x] 3.3 Lokalny pełny smoke przechodzi, w tym „signin page renders in Polish”
-- [x] 3.4 `CLAUDE.md` ma regułę o polskich tekstach i `authErrorMessage`
-- [x] 3.5 Zrzuty zapisane w `context/changes/ui-auth/screenshots/`
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 21 pilnowanych plików — f9e8a69
+- [x] 3.2 `npm run build:gated` przechodzi — f9e8a69
+- [x] 3.3 Lokalny pełny smoke przechodzi, w tym „signin page renders in Polish” — f9e8a69
+- [x] 3.4 `CLAUDE.md` ma regułę o polskich tekstach i `authErrorMessage` — f9e8a69
+- [x] 3.5 Zrzuty zapisane w `context/changes/ui-auth/screenshots/` — f9e8a69
 
 #### Manual
 
