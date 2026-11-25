@@ -322,6 +322,24 @@ const writeSteps = [
     () => request("/workouts?notice=deleted"),
     () => ({ status: 200, bodyIncludes: "Trening usunięty.", bodyExcludes: editHref(workoutId) }),
   ],
+  // S-06: usunięcie konta pierwszego biegacza (ma bieg docelowy — znika kaskadą razem z kontem).
+  [
+    "delete account rejects a wrong email",
+    () => request("/api/account/delete", { method: "POST", form: { confirmEmail: otherEmail } }),
+    { status: 302, location: "/account?error=emailMismatch", exactLocation: true },
+  ],
+  [
+    "delete account removes it",
+    // Inna wielkość liter i spacje: potwierdzenie porównuje adresy po normalizacji.
+    () => request("/api/account/delete", { method: "POST", form: { confirmEmail: ` ${email.toUpperCase()} ` } }),
+    { status: 302, location: "/?notice=accountDeleted", exactLocation: true },
+  ],
+  ["workouts redirects after account deletion", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
+  [
+    "deleted account cannot sign in",
+    () => signInFresh(email),
+    { status: 302, location: "/auth/signin?error=invalid_credentials" },
+  ],
 ];
 
 const steps = SMOKE_MODE === "readonly" ? readonlySteps : [...readonlySteps, ...writeSteps];
