@@ -13,6 +13,7 @@ import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import WorkoutActions from "@/components/workouts/WorkoutActions.astro";
 import WorkoutsPagination from "@/components/workouts/WorkoutsPagination.astro";
 import Notice from "@/components/Notice.astro";
+import Banner from "@/components/Banner.astro";
 import { accountNoticeMessage, workoutNoticeMessage } from "@/lib/notices";
 import { workoutErrorMessage } from "@/lib/validation/workout";
 import { Card, CardContent } from "@/components/ui/card";
@@ -171,6 +172,23 @@ const readinessSamples = [
               <ServerError message={loadErrorMessage} />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="mt-8 space-y-4" aria-labelledby="ks-banner">
+        <h2 id="ks-banner" class="text-lg font-semibold text-foreground">
+          Baner konfiguracji (Layout)
+        </h2>
+        <p class="text-xs text-muted-foreground">
+          Na górze każdej strony, gdy brakuje SUPABASE_URL lub SUPABASE_KEY (`src/lib/config-status.ts`); layout używa
+          wariantu error.
+        </p>
+        <div class="space-y-2">
+          <Banner variant="error">
+            <strong>Uwaga:</strong> error — brak konfiguracji.
+          </Banner>
+          <Banner variant="warning">warning</Banner>
+          <Banner variant="info">info</Banner>
         </div>
       </section>
 
