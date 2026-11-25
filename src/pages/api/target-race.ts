@@ -2,14 +2,17 @@ import type { APIRoute, APIContext } from "astro";
 import { createClient } from "@/lib/supabase";
 import { upsertTargetRace } from "@/lib/services/target-race";
 import { todayInAppZone } from "@/lib/dates";
-import { createTargetRaceSchema, targetRaceFormValuesFromFormData } from "@/lib/validation/target-race";
+import {
+  createTargetRaceSchema,
+  targetRaceFormValuesFromFormData,
+  targetRaceErrorCode,
+} from "@/lib/validation/target-race";
 
 export const prerender = false;
 
-const SAVE_FAILED = "Nie udało się zapisać biegu docelowego. Spróbuj ponownie.";
-
-function redirectWithError(context: APIContext, message: string) {
-  return context.redirect(`/target-race/edit?error=${encodeURIComponent(message)}`);
+// ?error= niesie klucz komunikatu (biała lista), nigdy tekst — strona tłumaczy go przez targetRaceErrorMessage.
+function redirectWithError(context: APIContext, code: string) {
+  return context.redirect(`/target-race/edit?error=${code}`);
 }
 
 export const POST: APIRoute = async (context) => {
@@ -20,19 +23,19 @@ export const POST: APIRoute = async (context) => {
 
   const supabase = createClient(context.request.headers, context.cookies);
   if (!supabase) {
-    return redirectWithError(context, SAVE_FAILED);
+    return redirectWithError(context, "saveFailed");
   }
 
   let form: FormData;
   try {
     form = await context.request.formData();
   } catch {
-    return redirectWithError(context, "Niepoprawne dane formularza.");
+    return redirectWithError(context, "invalidForm");
   }
 
   const result = createTargetRaceSchema(todayInAppZone()).safeParse(targetRaceFormValuesFromFormData(form));
   if (!result.success) {
-    return redirectWithError(context, result.error.issues[0]?.message ?? "Niepoprawne dane biegu.");
+    return redirectWithError(context, targetRaceErrorCode(result.error.issues));
   }
 
   try {
@@ -40,7 +43,7 @@ export const POST: APIRoute = async (context) => {
   } catch (error) {
     // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
     console.error(error);
-    return redirectWithError(context, SAVE_FAILED);
+    return redirectWithError(context, "saveFailed");
   }
 
   return context.redirect("/target-race");

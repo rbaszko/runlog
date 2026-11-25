@@ -6,12 +6,15 @@ import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 import { focusFirstInvalidField } from "@/lib/form";
+import { EMAIL_PATTERN, isPasswordTooLong } from "@/lib/validation/auth";
 
 interface Props {
   serverError?: string | null;
+  /** Zwalidowany cel powrotu po zalogowaniu (S-05); wysyłany ukrytym polem. */
+  next?: string | null;
 }
 
-export default function SignInForm({ serverError }: Props) {
+export default function SignInForm({ serverError, next }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -22,11 +25,13 @@ export default function SignInForm({ serverError }: Props) {
     const next: typeof errors = {};
     if (!email.trim()) {
       next.email = "Podaj adres e-mail";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!EMAIL_PATTERN.test(email.trim())) {
       next.email = "Podaj poprawny adres e-mail";
     }
     if (!password) {
       next.password = "Podaj hasło";
+    } else if (isPasswordTooLong(password)) {
+      next.password = "Hasło jest za długie";
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -51,6 +56,7 @@ export default function SignInForm({ serverError }: Props) {
 
   return (
     <form method="POST" action="/api/auth/signin" className="space-y-4" onSubmit={handleSubmit} noValidate>
+      {next && <input type="hidden" name="next" value={next} />}
       <FormField
         id="email"
         type="email"

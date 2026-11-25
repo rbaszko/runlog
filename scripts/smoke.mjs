@@ -77,6 +77,18 @@ const readonlySteps = [
   ["signin page renders in Polish", () => request("/auth/signin"), { status: 200, bodyIncludes: "Nie masz konta?" }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
+  // S-05 (F1 z ui-auth): tekst z ?error= nie trafia na stronę — link nie podmieni treści komunikatu.
+  [
+    "signin page ignores injected error text",
+    () => request("/auth/signin?error=Twoje%20konto%20zablokowane"),
+    { status: 200, bodyExcludes: "Twoje konto zablokowane" },
+  ],
+  // S-05: przekierowanie na logowanie pamięta, dokąd biegacz chciał wejść.
+  [
+    "protected subpage keeps return path",
+    () => request("/target-race/edit"),
+    { status: 302, location: "/auth/signin?next=%2Ftarget-race%2Fedit", exactLocation: true },
+  ],
 ];
 
 const writeSteps = [
@@ -85,10 +97,16 @@ const writeSteps = [
     () => request("/api/auth/signup", { method: "POST", form: { email, password } }),
     { status: 302, location: "/auth/confirm-email" },
   ],
+  // S-05: wejście tras auth walidowane zodem; ?error= niesie kod, nie tekst.
+  [
+    "signin rejects malformed input",
+    () => request("/api/auth/signin", { method: "POST", form: { email: "", password: "x" } }),
+    { status: 302, location: "/auth/signin?error=invalid_input", exactLocation: true },
+  ],
   [
     "signin rejects wrong password",
     () => request("/api/auth/signin", { method: "POST", form: { email, password: "wrong" } }),
-    { status: 302, location: "/auth/signin?error=" },
+    { status: 302, location: "/auth/signin?error=invalid_credentials", exactLocation: true },
   ],
   [
     "signin accepts correct password",
@@ -96,6 +114,21 @@ const writeSteps = [
     { status: 302, location: "/workouts", exactLocation: true },
   ],
   ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts", exactLocation: true }],
+  [
+    "signed-in user skips signin page",
+    () => request("/auth/signin"),
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
+  [
+    "signin returns to requested page",
+    () => request("/api/auth/signin", { method: "POST", form: { email, password, next: "/target-race" } }),
+    { status: 302, location: "/target-race", exactLocation: true },
+  ],
+  [
+    "signin ignores external next",
+    () => request("/api/auth/signin", { method: "POST", form: { email, password, next: "//evil.example" } }),
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
@@ -106,7 +139,7 @@ const writeSteps = [
   [
     "add workout rejects a future date",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate(2)) }),
-    { status: 302, location: "/workouts/new?error=" },
+    { status: 302, location: "/workouts/new?error=dateInFuture", exactLocation: true },
   ],
   [
     "target race shows empty state before first save",
@@ -144,7 +177,7 @@ const writeSteps = [
   [
     "set target race rejects a past date",
     () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(-2)) }),
-    { status: 302, location: "/target-race/edit?error=" },
+    { status: 302, location: "/target-race/edit?error=raceDateInPast", exactLocation: true },
   ],
   [
     "signout clears session",

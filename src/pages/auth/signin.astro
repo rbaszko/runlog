@@ -1,15 +1,20 @@
 ---
 import AuthLayout from "@/layouts/AuthLayout.astro";
 import SignInForm from "@/components/auth/SignInForm";
+import { authErrorMessageForCode } from "@/lib/auth-errors";
+import { safeNextPath, withNext } from "@/lib/routes";
 
-const error = Astro.url.searchParams.get("error");
+// ?error= to kod; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
+const error = authErrorMessageForCode(Astro.url.searchParams.get("error"), "signin");
+// Cel powrotu po zalogowaniu (S-05); tylko zwalidowana ścieżka trafia do formularza i linków.
+const next = safeNextPath(Astro.url.searchParams.get("next"));
 ---
 
 <AuthLayout title="Zaloguj się">
-  <SignInForm serverError={error} client:load />
+  <SignInForm serverError={error} next={next} client:load />
   <Fragment slot="footer">
     Nie masz konta?{" "}
-    <a href="/auth/signup" class="text-link transition-colors hover:text-foreground hover:underline">
+    <a href={withNext("/auth/signup", next)} class="text-link transition-colors hover:text-foreground hover:underline">
       Załóż konto
     </a>
   </Fragment>
