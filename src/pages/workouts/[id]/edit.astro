@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase";
 import { getWorkout } from "@/lib/services/workouts";
 import { todayInAppZone } from "@/lib/dates";
 import { formatDuration } from "@/lib/format";
+import { parsePageParam, withPage, workoutsListPath } from "@/lib/pagination";
 import type { Workout } from "@/types";
 
 // „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
@@ -17,6 +18,9 @@ const today = todayInAppZone();
 const { user } = Astro.locals;
 // ?error= to klucz komunikatu; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
 const error = workoutErrorMessage(Astro.url.searchParams.get("error"));
+// Strona listy, z której biegacz przyszedł — zapis, „Anuluj” i „Wróć” wracają na nią.
+const page = parsePageParam(Astro.url.searchParams.get("page"));
+const backHref = workoutsListPath(page);
 
 // Niepoprawne id, nieistniejący albo cudzy trening (RLS: 0 wierszy) → 404, bez zdradzania, który to przypadek.
 const idResult = z.uuid().safeParse(Astro.params.id);
@@ -69,7 +73,7 @@ const initialValues: WorkoutFormValues | undefined = workout
             <>
               <ServerError message={loadError ?? LOAD_FAILED} />
               <p class="mt-4 text-center text-sm">
-                <a href="/workouts" class="text-link hover:text-foreground hover:underline">
+                <a href={backHref} class="text-link hover:text-foreground hover:underline">
                   Wróć
                 </a>
               </p>
@@ -80,12 +84,12 @@ const initialValues: WorkoutFormValues | undefined = workout
               <WorkoutForm
                 today={today}
                 initialValues={initialValues}
-                action={`/api/workouts/${id}`}
+                action={withPage(`/api/workouts/${id}`, page)}
                 serverError={error}
                 client:load
               />
               <p class="mt-4 text-center text-sm">
-                <a href="/workouts" class="text-link hover:text-foreground hover:underline">
+                <a href={backHref} class="text-link hover:text-foreground hover:underline">
                   Anuluj
                 </a>
               </p>

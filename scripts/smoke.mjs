@@ -166,6 +166,17 @@ const writeSteps = [
     { status: 302, location: "/workouts", exactLocation: true },
   ],
   ["workouts list shows the new workout", () => request("/workouts"), { status: 200, bodyIncludes: renderedMarker }],
+  // Paginacja: zły ?page= → strona 1, ponad zakres → ostatnia; przy jednym treningu bez nawigacji stron.
+  [
+    "workouts list treats an invalid page as page 1",
+    () => request("/workouts?page=abc"),
+    { status: 200, bodyIncludes: renderedMarker, bodyExcludes: "Stronicowanie treningów" },
+  ],
+  [
+    "workouts list clamps a page beyond the range",
+    () => request("/workouts?page=99"),
+    { status: 200, bodyIncludes: renderedMarker, bodyExcludes: "Stronicowanie treningów" },
+  ],
   // S-04: edycja i usuwanie po id treningu.
   ["workouts list links to the edit page", readWorkoutId, { status: 200, bodyIncludes: "Edytuj trening z " }],
   [
@@ -182,6 +193,16 @@ const writeSteps = [
         form: workoutForm(warsawDate(), editedElevationMarker),
       }),
     { status: 302, location: "/workouts?notice=updated", exactLocation: true },
+  ],
+  [
+    // Paginacja: edycja ze strony 2 wraca na stronę 2 (lista przytnie numer przy jednym treningu).
+    "edit workout returns to the list page it came from",
+    () =>
+      request(`/api/workouts/${workoutId}?page=2`, {
+        method: "POST",
+        form: workoutForm(warsawDate(), editedElevationMarker),
+      }),
+    { status: 302, location: "/workouts?page=2&notice=updated", exactLocation: true },
   ],
   [
     "workouts list shows the edited workout",
@@ -319,7 +340,8 @@ const writeSteps = [
   ],
   [
     "delete workout removes it",
-    () => request(`/api/workouts/${workoutId}/delete`, { method: "POST" }),
+    // Zły ?page= → strona 1: przekierowanie bez parametru page, nigdy z surowym tekstem z adresu.
+    () => request(`/api/workouts/${workoutId}/delete?page=abc`, { method: "POST" }),
     { status: 302, location: "/workouts?notice=deleted", exactLocation: true },
   ],
   [

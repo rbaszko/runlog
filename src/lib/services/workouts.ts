@@ -1,8 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { clampPage, pageCount } from "@/lib/pagination";
 import type { CreateWorkoutCommand, UpdateWorkoutCommand, Workout } from "@/types";
 
 // Dostęp do tabeli `public.workouts`. Izolację danych gwarantuje RLS (tylko wiersze z user_id = auth.uid());
-// jawny filtr po userId w listWorkouts to obrona w głąb, nie jedyna bariera.
+// jawny filtr po userId w listWorkouts i listWorkoutsPage to obrona w głąb, nie jedyna bariera.
 // Operacje na jednym treningu nie dostają błędu dla cudzego wiersza — RLS zwraca 0 wierszy, a serwis
 // zwraca wtedy `null`/`false` („brak treningu”), żeby nie ujawniać, czy cudzy trening istnieje.
 
@@ -29,7 +30,7 @@ function toWorkout(row: WorkoutRow): Workout {
   };
 }
 
-/** Treningi biegacza, najnowsze na górze (data treningu, potem kolejność dodania). */
+/** Treningi biegacza, najnowsze na górze (data treningu, potem kolejność dodania, `id` dla stałej kolejności). */
 export async function listWorkouts(supabase: SupabaseClient, userId: string): Promise<Workout[]> {
   const { data, error } = await supabase
     .from("workouts")
@@ -37,12 +38,74 @@ export async function listWorkouts(supabase: SupabaseClient, userId: string): Pr
     .eq("user_id", userId)
     .order("workout_date", { ascending: false })
     .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
     .overrideTypes<WorkoutRow[], { merge: false }>();
 
   if (error) {
     throw new Error(`listWorkouts failed: ${error.message}`);
   }
   return data.map(toWorkout);
+}
+
+// Kod PostgREST dla `range` poza liczbą wierszy (HTTP 416).
+const RANGE_NOT_SATISFIABLE = "PGRST103";
+
+export interface WorkoutsPage {
+  workouts: Workout[];
+  /** Strona po przycięciu do zakresu (`clampPage`) — ta, którą faktycznie pokazujemy. */
+  page: number;
+  pageCount: number;
+  total: number;
+}
+
+/**
+ * Jedna strona treningów biegacza (kolejność jak w `listWorkouts`, z `id` jako ostatnim kluczem dla stabilnych stron).
+ * Najpierw liczba treningów, potem przycięcie strony, dopiero potem `range`: PostgREST odpowiada błędem 416
+ * na zakres poza danymi zamiast pustej listy. Gdy treningów ubędzie między zapytaniami (druga karta), `range`
+ * dostaje 416 (`PGRST103`) — wtedy raz liczymy od nowa i pobieramy przeliczoną stronę zamiast pokazywać błąd.
+ */
+export async function listWorkoutsPage(
+  supabase: SupabaseClient,
+  userId: string,
+  requestedPage: number,
+  pageSize: number,
+): Promise<WorkoutsPage> {
+  for (let attempt = 1; ; attempt++) {
+    const { count, error: countError } = await supabase
+      .from("workouts")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId);
+
+    if (countError) {
+      throw new Error(`listWorkoutsPage count failed: ${countError.message}`);
+    }
+
+    const total = count ?? 0;
+    const pages = pageCount(total, pageSize);
+    const page = clampPage(requestedPage, pages);
+    if (total === 0) {
+      return { workouts: [], page, pageCount: pages, total };
+    }
+
+    const from = (page - 1) * pageSize;
+    const { data, error } = await supabase
+      .from("workouts")
+      .select(WORKOUT_COLUMNS)
+      .eq("user_id", userId)
+      .order("workout_date", { ascending: false })
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, from + pageSize - 1)
+      .overrideTypes<WorkoutRow[], { merge: false }>();
+
+    if (error?.code === RANGE_NOT_SATISFIABLE && attempt < 2) {
+      continue;
+    }
+    if (error) {
+      throw new Error(`listWorkoutsPage failed: ${error.message}`);
+    }
+    return { workouts: data.map(toWorkout), page, pageCount: pages, total };
+  }
 }
 
 /** Dodaje trening zalogowanemu biegaczowi; `user_id` nadaje baza (domyślnie `auth.uid()`). */

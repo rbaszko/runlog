@@ -1,0 +1,42 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { workoutsListPath } from "@/lib/pagination";
+
+interface Props {
+  /** Bieżąca strona (już przycięta do zakresu). */
+  page: number;
+  pageCount: number;
+}
+
+const { page, pageCount } = Astro.props;
+const hasNewer = page > 1;
+const hasOlder = page < pageCount;
+---
+
+<!-- Nawigacja pod listą treningów; tylko gdy jest więcej niż jedna strona. Działa bez JS (zwykłe linki ?page=N).
+     Nieaktywny kierunek to wyłączony przycisk: czytnik ogłasza go jako niedostępny, układ się nie przesuwa. -->
+{pageCount > 1 && (
+  <nav aria-label="Stronicowanie treningów" class="mt-4 flex items-center justify-between gap-2">
+    {hasNewer ? (
+      <a href={workoutsListPath(page - 1)} rel="prev" class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Nowsze
+      </a>
+    ) : (
+      <button type="button" disabled class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Nowsze
+      </button>
+    )}
+    <span class="text-sm text-muted-foreground">
+      Strona {page} z {pageCount}
+    </span>
+    {hasOlder ? (
+      <a href={workoutsListPath(page + 1)} rel="next" class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Starsze
+      </a>
+    ) : (
+      <button type="button" disabled class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Starsze
+      </button>
+    )}
+  </nav>
+)}

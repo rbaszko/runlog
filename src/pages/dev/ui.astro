@@ -11,6 +11,7 @@ import { ServerError } from "@/components/auth/ServerError";
 import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
 import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import WorkoutActions from "@/components/workouts/WorkoutActions.astro";
+import WorkoutsPagination from "@/components/workouts/WorkoutsPagination.astro";
 import Notice from "@/components/Notice.astro";
 import { accountNoticeMessage, workoutNoticeMessage } from "@/lib/notices";
 import { workoutErrorMessage } from "@/lib/validation/workout";
@@ -144,6 +145,12 @@ const readinessSamples = [
                 </WorkoutListItem>
               ))}
             </ul>
+            <h3 class="pt-4 text-sm font-semibold text-foreground">
+              stronicowanie (4 na stronę): pierwsza, środkowa, ostatnia — hover i focus-visible na linkach
+            </h3>
+            <WorkoutsPagination page={1} pageCount={3} />
+            <WorkoutsPagination page={2} pageCount={3} />
+            <WorkoutsPagination page={3} pageCount={3} />
           </div>
           <div class="space-y-4">
             <div class="space-y-2">

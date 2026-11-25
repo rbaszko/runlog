@@ -41,6 +41,7 @@ const GUARDED_FILES = [
   "src/pages/account.astro",
   "src/components/account/DeleteAccountForm.tsx",
   "src/pages/index.astro",
+  "src/components/workouts/WorkoutsPagination.astro",
 ];
 
 const PALETTE =
