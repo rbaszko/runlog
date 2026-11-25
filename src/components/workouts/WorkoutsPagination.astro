@@ -1,7 +1,6 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
 import { workoutsListPath } from "@/lib/pagination";
-import { cn } from "@/lib/utils";
 
 interface Props {
   /** Bieżąca strona (już przycięta do zakresu). */
@@ -12,11 +11,10 @@ interface Props {
 const { page, pageCount } = Astro.props;
 const hasNewer = page > 1;
 const hasOlder = page < pageCount;
-// Nieaktywny kierunek wygląda jak przycisk, ale nie jest linkiem — układ się nie przesuwa między stronami.
-const inactive = cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer-events-none opacity-50");
 ---
 
-<!-- Nawigacja pod listą treningów; tylko gdy jest więcej niż jedna strona. Działa bez JS (zwykłe linki ?page=N). -->
+<!-- Nawigacja pod listą treningów; tylko gdy jest więcej niż jedna strona. Działa bez JS (zwykłe linki ?page=N).
+     Nieaktywny kierunek to wyłączony przycisk: czytnik ogłasza go jako niedostępny, układ się nie przesuwa. -->
 {pageCount > 1 && (
   <nav aria-label="Stronicowanie treningów" class="mt-4 flex items-center justify-between gap-2">
     {hasNewer ? (
@@ -24,9 +22,9 @@ const inactive = cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer
         Nowsze
       </a>
     ) : (
-      <span aria-disabled="true" class:list={inactive}>
+      <button type="button" disabled class:list={buttonVariants({ variant: "outline", size: "sm" })}>
         Nowsze
-      </span>
+      </button>
     )}
     <span class="text-sm text-muted-foreground">
       Strona {page} z {pageCount}
@@ -36,9 +34,9 @@ const inactive = cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer
         Starsze
       </a>
     ) : (
-      <span aria-disabled="true" class:list={inactive}>
+      <button type="button" disabled class:list={buttonVariants({ variant: "outline", size: "sm" })}>
         Starsze
-      </span>
+      </button>
     )}
   </nav>
 )}
