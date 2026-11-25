@@ -59,16 +59,37 @@ export function readinessCategory(score: number): ReadinessCategory {
   return "Niegotowy";
 }
 
+/**
+ * Zaokrąglenie do 0,01. Progi, wartości i punkty składowych są zaokrąglane, zanim się je porówna lub zsumuje,
+ * żeby błąd zmiennoprzecinkowy (np. próg 30.000000000000004) nie przesuwał składowej do braków ani wyniku
+ * do innej kategorii. Dokładność 0,01 odpowiada danym (dystans numeric(6,2)) i temu, co widzi biegacz.
+ */
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 function component(
   key: ReadinessComponentKey,
   unit: string,
-  actual: number,
-  threshold: number,
-  forceFull = false,
+  rawActual: number,
+  rawThreshold: number,
+  flatRace = false,
 ): ReadinessComponent {
-  const ratio = forceFull || threshold <= 0 ? 1 : Math.min(1, actual / threshold);
+  const actual = round2(rawActual);
+  const threshold = round2(rawThreshold);
+  const ratio = flatRace || threshold <= 0 ? 1 : Math.min(1, actual / threshold);
   const maxPoints = WEIGHTS[key];
-  return { key, label: LABELS[key], unit, actual, threshold, ratio, points: ratio * maxPoints, maxPoints };
+  return {
+    key,
+    label: LABELS[key],
+    unit,
+    actual,
+    threshold,
+    ratio,
+    points: round2(ratio * maxPoints),
+    maxPoints,
+    ...(flatRace ? { flatRace: true } : {}),
+  };
 }
 
 /** Ocena gotowości biegacza do biegu docelowego na dzień `today` (`YYYY-MM-DD`, strefa aplikacji). */
@@ -124,7 +145,8 @@ export function computeReadiness(workouts: Workout[], race: TargetRace | null, t
     component("regularity", "%", regularityPercent, REGULARITY_SHARE * 100),
   ];
 
-  const score = Math.round(components.reduce((sum, c) => sum + c.points, 0));
+  // Punkty składowych są już zaokrąglone do 0,01; suma do pełnych punktów (PRD: „wynik zaokrąglany”).
+  const score = Math.round(round2(components.reduce((sum, c) => sum + c.points, 0)));
 
   return {
     kind: "score",

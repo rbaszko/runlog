@@ -88,10 +88,6 @@ const readinessSamples = [
     title: "empty: za mało danych",
     readiness: computeReadiness(fourEasyWeeks(10).slice(0, 2), sampleRace(addDays(today, 49), 100, 4000), today),
   },
-  {
-    title: "bieg już się odbył",
-    readiness: computeReadiness(referenceWorkouts, sampleRace(addDays(today, -3), 100, 4000), today),
-  },
 ];
 ---
 
@@ -160,17 +156,20 @@ const readinessSamples = [
         </h2>
         <p class="text-xs text-muted-foreground">
           Stany disabled i loading: N/A (ocena nie ma kontrolek formularza i renderuje się po stronie serwera). Hover i
-          focus-visible: link „Dodaj trening” w stanie „za mało danych”.
+          focus-visible: link „Dodaj trening” w stanie „za mało danych”. Bez karty oceny: brak biegu (pusty stan
+          /target-race) i bieg po dacie (ostrzeżenie „Data biegu minęła” w karcie biegu).
         </p>
         <div class="grid gap-4 lg:grid-cols-2">
           {readinessSamples.map(({ title, readiness }) => (
             <div class="space-y-2">
-              <h3 class="text-sm font-semibold text-foreground">{title}</h3>
-              {readiness.kind !== "no-race" && <ReadinessCard readiness={readiness} raceName="Ultra Beskidy 100" />}
+              <p class="text-sm font-semibold text-foreground">{title}</p>
+              {readiness.kind === "score" || readiness.kind === "insufficient-data" ? (
+                <ReadinessCard readiness={readiness} raceName="Ultra Beskidy 100" />
+              ) : null}
             </div>
           ))}
           <div class="space-y-2">
-            <h3 class="text-sm font-semibold text-foreground">error: treningi się nie wczytały</h3>
+            <p class="text-sm font-semibold text-foreground">error: treningi się nie wczytały</p>
             <ServerError message="Nie udało się wczytać treningów, więc nie możemy pokazać oceny gotowości. Spróbuj ponownie później." />
           </div>
         </div>

@@ -111,6 +111,26 @@ describe("computeReadiness — powtarzalność i okno", () => {
   });
 });
 
+describe("computeReadiness — granica progu", () => {
+  it("wartość równa progowi to mocna strona mimo błędu zmiennoprzecinkowego (bieg 50 km za 34 dni)", () => {
+    // Bez zaokrąglenia próg objętości wynosi 30.000000000000004, a 30 km/tydz. trafiałoby do braków.
+    const workouts = [0, 1, 2, 3].map((week) => inWeek(week, 0, 30));
+    const result = scored(
+      computeReadiness(workouts, race({ distanceKm: 50, elevationGainM: 0, raceDate: addDays(TODAY, 34) }), TODAY),
+    );
+    const volume = result.components.find((c) => c.key === "weeklyVolume");
+    expect(volume?.threshold).toBe(30);
+    expect(volume?.ratio).toBe(1);
+    expect(result.strengths).toContain("weeklyVolume");
+  });
+
+  it("trening z jutrzejszą datą nie wpływa na ocenę", () => {
+    const base = computeReadiness(referenceWorkouts(), race(), TODAY);
+    const withFuture = computeReadiness([...referenceWorkouts(), run(-1, 90, 3000)], race(), TODAY);
+    expect(withFuture).toEqual(base);
+  });
+});
+
 describe("computeReadiness — stany bez wyniku", () => {
   it("bez biegu docelowego zwraca no-race", () => {
     expect(computeReadiness(referenceWorkouts(), null, TODAY)).toEqual({ kind: "no-race" });
@@ -161,6 +181,7 @@ describe("computeReadiness — przewyższenie", () => {
     const result = scored(computeReadiness(fourWeeksFlat, race({ elevationGainM: 0 }), TODAY));
     const elevation = result.components.find((c) => c.key === "elevation");
     expect(elevation?.points).toBe(25);
+    expect(elevation?.flatRace).toBe(true);
     expect(result.strengths).toContain("elevation");
   });
 
@@ -177,7 +198,7 @@ describe("computeReadiness — przewyższenie", () => {
   it("liczy D+/km jako sumę przewyższeń przez sumę dystansu", () => {
     const workouts = [inWeek(0, 0, 20), run(1, 5, 250), inWeek(1, 0, 10), inWeek(2, 0, 10), inWeek(3, 0, 10)];
     const result = scored(computeReadiness(workouts, race(), TODAY));
-    expect(result.components.find((c) => c.key === "elevation")?.actual).toBeCloseTo(250 / 55, 5);
+    expect(result.components.find((c) => c.key === "elevation")?.actual).toBe(4.55); // 250 m / 55 km, zaokrąglone do 0,01 (średnia z treningów dałaby 25);
   });
 });
 
@@ -214,7 +235,7 @@ describe("expectedLevel", () => {
     [2, 1],
     [1, 1],
     [0, 1],
-  ])("dla %d tygodni do startu wynosi %d", (weeks, level) => {
+  ])("dla %s tygodni do startu wynosi %s", (weeks, level) => {
     expect(expectedLevel(weeks)).toBeCloseTo(level, 10);
   });
 });

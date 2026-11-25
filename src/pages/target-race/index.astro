@@ -111,7 +111,8 @@ const daysUntil = race ? formatDaysUntil(daysBetween(today, race.raceDate)) : nu
           <ServerError message={readinessError} />
         </div>
       )}
-      {race && readiness && readiness.kind !== "no-race" && (
+      {/* Bieg po dacie: ostrzeżenie w karcie biegu wystarcza, bez osobnej karty oceny. */}
+      {race && readiness && readiness.kind !== "no-race" && readiness.kind !== "race-passed" && (
         <ReadinessCard readiness={readiness} raceName={race.name} />
       )}
     </main>

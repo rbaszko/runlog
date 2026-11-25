@@ -43,13 +43,15 @@ export interface ReadinessComponent {
   unit: string;
   /** Wartość biegacza (dla regularności: odsetek tygodni 0–100). */
   actual: number;
-  /** Próg dający 100% składowej (dla przewyższenia na płaskim biegu: 0). */
+  /** Próg dający 100% składowej, zaokrąglony do 0,01 (dla przewyższenia na płaskim biegu: 0). */
   threshold: number;
   /** Stosunek do progu, ograniczony do 0–1. */
   ratio: number;
-  /** Punkty przed zaokrągleniem (`ratio × maxPoints`). */
+  /** Punkty `ratio × maxPoints`, zaokrąglone do 0,01. */
   points: number;
   maxPoints: number;
+  /** Tylko dla przewyższenia: bieg płaski (D+/km poniżej progu) — składowa daje pełne punkty. */
+  flatRace?: boolean;
 }
 
 /** Wynik oceny gotowości albo powód, dla którego wyniku nie ma. */
