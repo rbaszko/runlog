@@ -1,10 +1,24 @@
 ---
 import HomeIllustration from "@/components/HomeIllustration.astro";
+import Notice from "@/components/Notice.astro";
 import Topbar from "@/components/Topbar.astro";
+
+interface Props {
+  /** Komunikat z białej listy (np. po usunięciu konta, S-06); `null` nic nie renderuje. */
+  notice?: string | null;
+}
+
+const { notice = null } = Astro.props;
 ---
 
 <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
   <Topbar />
+
+  {notice && (
+    <div class="mx-auto max-w-xl">
+      <Notice message={notice} />
+    </div>
+  )}
 
   <main class="mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center sm:py-24">
     <h1 class="text-5xl font-bold text-foreground sm:text-6xl">RunLog</h1>

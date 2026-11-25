@@ -2,14 +2,14 @@
 import { CircleCheck } from "lucide-react";
 
 interface Props {
-  /** Tekst z białej listy (`workoutNoticeMessage`); `null` nic nie renderuje. */
+  /** Tekst z białej listy (`workoutNoticeMessage`, `accountNoticeMessage`); `null` nic nie renderuje. */
   message: string | null;
 }
 
 const { message } = Astro.props;
 ---
 
-<!-- Komunikat po udanej akcji na treningu (S-04); rola --success, jak „Liczy się do oceny”. -->
+<!-- Komunikat po udanej akcji (?notice= z białej listy: treningi S-04, konto S-06); rola --success, jak „Liczy się do oceny”. -->
 {message && (
   <p
     role="status"

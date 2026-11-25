@@ -221,28 +221,28 @@ Migracja addytywna (nowa funkcja). Na produkcję `npx supabase db push --linked`
 
 #### Automated
 
-- [x] 1.1 Migracja stosuje się na lokalnym Supabase bez błędów
-- [x] 1.2 `npm test` przechodzi (`account.test.ts`, `notices.test.ts`)
-- [x] 1.3 `npm run build:gated` przechodzi
-- [x] 1.4 Lokalny pełny smoke przechodzi, w tym zły e-mail, usunięcie konta i brak ponownego logowania
+- [x] 1.1 Migracja stosuje się na lokalnym Supabase bez błędów — f780d8e
+- [x] 1.2 `npm test` przechodzi (`account.test.ts`, `notices.test.ts`) — f780d8e
+- [x] 1.3 `npm run build:gated` przechodzi — f780d8e
+- [x] 1.4 Lokalny pełny smoke przechodzi, w tym zły e-mail, usunięcie konta i brak ponownego logowania — f780d8e
 
 #### Manual
 
-- [x] 1.5 Przegląd migracji (brak argumentów, `search_path = ''`, `execute` tylko dla `authenticated`)
-- [x] 1.6 Po smoke w lokalnej bazie nie ma danych usuniętego konta smoke
+- [x] 1.5 Przegląd migracji (brak argumentów, `search_path = ''`, `execute` tylko dla `authenticated`) — f780d8e
+- [x] 1.6 Po smoke w lokalnej bazie nie ma danych usuniętego konta smoke — f780d8e
 
 ### Phase 2: Strona konta i komunikaty
 
 #### Automated
 
-- [ ] 2.1 `npm test` przechodzi (`routes.test.ts` z `/account`)
-- [ ] 2.2 `npm run lint:ui` zgłasza 31 pilnowanych plików
-- [ ] 2.3 `npm run build:gated` przechodzi
-- [ ] 2.4 Lokalny pełny smoke przechodzi, w tym strona konta, anonimowy i komunikat na `/`
-- [ ] 2.5 Zrzuty zapisane w `context/changes/delete-account/screenshots/`
+- [x] 2.1 `npm test` przechodzi (`routes.test.ts` z `/account`)
+- [x] 2.2 `npm run lint:ui` zgłasza 31 pilnowanych plików
+- [x] 2.3 `npm run build:gated` przechodzi
+- [x] 2.4 Lokalny pełny smoke przechodzi, w tym strona konta, anonimowy i komunikat na `/`
+- [x] 2.5 Zrzuty zapisane w `context/changes/delete-account/screenshots/`
 
 #### Manual
 
-- [ ] 2.6 Usunięcie z `/account`: przycisk aktywny po właściwym e-mailu, komunikat na `/`, brak ponownego logowania
-- [ ] 2.7 Obsługa z klawiatury; strona spójna (desktop, 375 px)
-- [ ] 2.8 `/?notice=Dowolny%20tekst` nie pokazuje tekstu
+- [x] 2.6 Usunięcie z `/account`: przycisk aktywny po właściwym e-mailu, komunikat na `/`, brak ponownego logowania
+- [x] 2.7 Obsługa z klawiatury; strona spójna (desktop, 375 px)
+- [x] 2.8 `/?notice=Dowolny%20tekst` nie pokazuje tekstu

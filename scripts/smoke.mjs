@@ -114,6 +114,11 @@ const readonlySteps = [
     () => request("/target-race/edit"),
     { status: 302, location: "/auth/signin?next=%2Ftarget-race%2Fedit", exactLocation: true },
   ],
+  [
+    "account redirects anonymous user",
+    () => request("/account"),
+    { status: 302, location: "/auth/signin?next=%2Faccount", exactLocation: true },
+  ],
 ];
 
 const writeSteps = [
@@ -323,6 +328,7 @@ const writeSteps = [
     () => ({ status: 200, bodyIncludes: "Trening usunięty.", bodyExcludes: editHref(workoutId) }),
   ],
   // S-06: usunięcie konta pierwszego biegacza (ma bieg docelowy — znika kaskadą razem z kontem).
+  ["account page renders", () => request("/account"), { status: 200, bodyIncludes: "Usuń konto na zawsze" }],
   [
     "delete account rejects a wrong email",
     () => request("/api/account/delete", { method: "POST", form: { confirmEmail: otherEmail } }),
@@ -333,6 +339,16 @@ const writeSteps = [
     // Inna wielkość liter i spacje: potwierdzenie porównuje adresy po normalizacji.
     () => request("/api/account/delete", { method: "POST", form: { confirmEmail: ` ${email.toUpperCase()} ` } }),
     { status: 302, location: "/?notice=accountDeleted", exactLocation: true },
+  ],
+  [
+    "home shows account deleted notice",
+    () => request("/?notice=accountDeleted"),
+    { status: 200, bodyIncludes: "Konto i wszystkie dane zostały usunięte." },
+  ],
+  [
+    "home ignores injected notice text",
+    () => request("/?notice=Dowolny%20tekst"),
+    { status: 200, bodyExcludes: "Dowolny tekst" },
   ],
   ["workouts redirects after account deletion", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   [

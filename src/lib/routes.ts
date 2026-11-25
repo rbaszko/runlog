@@ -8,7 +8,7 @@ export const DEFAULT_SIGNED_IN_PATH = "/workouts";
  * Chronione segmenty: niezalogowany trafia z nich na logowanie, a po zalogowaniu może na nie wrócić.
  * Nowa chroniona strona = nowy wpis tutaj (middleware i `safeNextPath` czytają tę samą listę).
  */
-export const PROTECTED_ROUTES: readonly string[] = ["/workouts", "/target-race"];
+export const PROTECTED_ROUTES: readonly string[] = ["/workouts", "/target-race", "/account"];
 
 /** Najdłuższa akceptowana wartość `next` (dłuższa = podejrzana, odrzucamy). */
 const MAX_NEXT_LENGTH = 512;

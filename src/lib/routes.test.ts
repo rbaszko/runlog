@@ -2,16 +2,25 @@ import { describe, expect, it } from "vitest";
 import { isProtectedPath, safeNextPath, withNext } from "@/lib/routes";
 
 describe("isProtectedPath — dopasowanie po segmencie", () => {
-  it.each(["/workouts", "/workouts/new", "/target-race", "/target-race/edit"])("%s jest chroniona", (path) => {
-    expect(isProtectedPath(path)).toBe(true);
-  });
-
-  it.each(["/", "/workoutsX", "/target-racer", "/auth/signin", "/api/workouts", "/dev/ui"])(
-    "%s nie jest chroniona",
+  it.each(["/workouts", "/workouts/new", "/target-race", "/target-race/edit", "/account"])(
+    "%s jest chroniona",
     (path) => {
-      expect(isProtectedPath(path)).toBe(false);
+      expect(isProtectedPath(path)).toBe(true);
     },
   );
+
+  it.each([
+    "/",
+    "/workoutsX",
+    "/target-racer",
+    "/accounts",
+    "/auth/signin",
+    "/api/workouts",
+    "/api/account/delete",
+    "/dev/ui",
+  ])("%s nie jest chroniona", (path) => {
+    expect(isProtectedPath(path)).toBe(false);
+  });
 });
 
 describe("safeNextPath — poprawne cele", () => {
@@ -19,6 +28,7 @@ describe("safeNextPath — poprawne cele", () => {
     ["/workouts", "/workouts"],
     ["/workouts/new", "/workouts/new"],
     ["/target-race/edit", "/target-race/edit"],
+    ["/account", "/account"],
     ["/workouts?x=1", "/workouts?x=1"],
     ["/target-race#sekcja", "/target-race"],
   ])("%s → %s", (raw, expected) => {
