@@ -246,3 +246,7 @@ Migracja addytywna (nowa funkcja). Na produkcję `npx supabase db push --linked`
 - [x] 2.6 Usunięcie z `/account`: przycisk aktywny po właściwym e-mailu, komunikat na `/`, brak ponownego logowania — 4a69cd2
 - [x] 2.7 Obsługa z klawiatury; strona spójna (desktop, 375 px) — 4a69cd2
 - [x] 2.8 `/?notice=Dowolny%20tekst` nie pokazuje tekstu — 4a69cd2
+
+> **Addendum (impl-review F1):** formularz usunięcia konta wymaga JS, tak jak `DeleteWorkoutButton` (S-04): HTML z serwera ma zablokowany przycisk (puste pole), więc bez JS konta nie da się usunąć. Serwer i tak sprawdza adres ponownie (`emailMismatch`).
+>
+> **Addendum (impl-review F4) — przyjęte ryzyko:** `delete_own_account()` jest dostępna jako RPC PostgREST (`POST /rest/v1/rpc/delete_own_account`) dla każdej sesji `authenticated`, bez potwierdzenia e-mailem — potwierdzenie jest ochroną UX, nie barierą. Akceptowalne dla MVP: przejęta sesja i tak może usunąć dane biegacza przez RLS. Linter Supabase może oznaczyć `security definer` w schemacie `public`. Jeśli model zagrożeń urośnie: wymagać ponownego uwierzytelnienia (hasło). Konto bez e-maila (np. przyszłe OAuth/telefon) nie przejdzie obecnej trasy (`!user.email` → `emailMismatch`) — przy dodaniu takiego logowania trzeba zmienić potwierdzenie.

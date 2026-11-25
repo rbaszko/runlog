@@ -97,7 +97,7 @@ export function AccountKitchenSink() {
       </StateCard>
 
       <StateCard title="error: ?error=emailMismatch">
-        <DeleteAccountForm accountEmail={SAMPLE_ACCOUNT_EMAIL} serverError={ACCOUNT_ERRORS.emailMismatch} />
+        <DeleteAccountForm accountEmail={SAMPLE_ACCOUNT_EMAIL} fieldError={ACCOUNT_ERRORS.emailMismatch} />
       </StateCard>
 
       <StateCard title="loading: po wysłaniu">

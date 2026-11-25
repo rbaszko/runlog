@@ -9,7 +9,11 @@ import { accountErrorMessage } from "@/lib/validation/account";
 const { user } = Astro.locals;
 const email = user?.email ?? "";
 // ?error= to klucz komunikatu; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
-const error = accountErrorMessage(Astro.url.searchParams.get("error"));
+// emailMismatch dotyczy wpisanego adresu, więc trafia do pola (aria-invalid); reszta pod polem.
+const errorCode = Astro.url.searchParams.get("error");
+const error = accountErrorMessage(errorCode);
+const fieldError = errorCode === "emailMismatch" ? error : null;
+const serverError = fieldError ? null : error;
 ---
 
 <Layout title="Konto — RunLog">
@@ -37,7 +41,7 @@ const error = accountErrorMessage(Astro.url.searchParams.get("error"));
                 Usuniemy konto oraz wszystkie Twoje treningi i bieg docelowy. Tej operacji nie można cofnąć.
               </p>
             </div>
-            <DeleteAccountForm accountEmail={email} serverError={error} client:load />
+            <DeleteAccountForm accountEmail={email} fieldError={fieldError} serverError={serverError} client:load />
           </CardContent>
         </Card>
       </section>

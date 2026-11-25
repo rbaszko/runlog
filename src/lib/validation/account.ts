@@ -1,5 +1,10 @@
+import { z } from "zod";
+
 // Usunięcie konta (S-06): jedna reguła potwierdzenia dla formularza (wyspa React) i `POST /api/account/delete`.
 // Biegacz potwierdza decyzję, wpisując adres e-mail swojego konta.
+
+/** Pola formularza usunięcia konta; zgodność adresu sprawdza `emailMatches` z e-mailem z sesji. */
+export const deleteAccountSchema = z.object({ confirmEmail: z.string() });
 
 /**
  * Komunikaty pod stałymi kluczami. Trasa API przekierowuje z kluczem w `?error=`, a strona tłumaczy go

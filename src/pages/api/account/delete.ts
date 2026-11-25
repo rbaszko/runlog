@@ -1,7 +1,7 @@
 import type { APIRoute, APIContext } from "astro";
-import { z } from "zod";
+import { parseCookieHeader } from "@supabase/ssr";
 import { createClient } from "@/lib/supabase";
-import { emailMatches, type AccountErrorCode } from "@/lib/validation/account";
+import { deleteAccountSchema, emailMatches, type AccountErrorCode } from "@/lib/validation/account";
 
 export const prerender = false;
 
@@ -9,8 +9,6 @@ export const prerender = false;
 function redirectWithError(context: APIContext, code: AccountErrorCode) {
   return context.redirect(`/account?error=${code}`);
 }
-
-const deleteAccountSchema = z.object({ confirmEmail: z.string() });
 
 /**
  * Usunięcie konta (S-06): biegacz potwierdza e-mailem swojego konta, funkcja `delete_own_account()` usuwa go
@@ -45,12 +43,16 @@ export const POST: APIRoute = async (context) => {
     return redirectWithError(context, "deleteFailed");
   }
 
-  // Konto już nie istnieje: scope "local" tylko czyści ciasteczka sesji, bez wywołania serwera auth
-  // z tokenem usuniętego użytkownika. Błąd wylogowania nie cofa udanego usunięcia.
+  // Konto już nie istnieje. scope "local" kończy tylko tę sesję: auth-js woła /logout, ignoruje 401/403/404
+  // (usunięty użytkownik) i czyści ciasteczka. Przy innym błędzie sesji wraca bez czyszczenia — wtedy usuwamy
+  // ciasteczka sesji Supabase (sb-*) sami. Błąd wylogowania nie cofa udanego usunięcia.
   const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
   if (signOutError) {
     // eslint-disable-next-line no-console -- konto usunięte; logujemy tylko problem z czyszczeniem sesji
     console.error(`signOut after account deletion failed: ${signOutError.message}`);
+    for (const { name } of parseCookieHeader(context.request.headers.get("Cookie") ?? "")) {
+      if (name.startsWith("sb-")) context.cookies.delete(name, { path: "/" });
+    }
   }
   return context.redirect("/?notice=accountDeleted");
 };

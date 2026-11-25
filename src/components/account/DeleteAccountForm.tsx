@@ -7,6 +7,9 @@ import { useDeleteAccountForm } from "@/components/hooks/useDeleteAccountForm";
 interface Props {
   /** Adres e-mail zalogowanego biegacza — jedyna wartość, która odblokowuje usunięcie. */
   accountEmail: string;
+  /** Błąd dotyczący wpisanego adresu (`emailMismatch`) — pokazany przy polu, z `aria-invalid`. */
+  fieldError?: string | null;
+  /** Pozostałe błędy serwera (`deleteFailed`) — pokazane pod polem. */
   serverError?: string | null;
   /** Tylko `/dev/ui`: wpisana wartość na start (statyczne stany do zrzutów). */
   initialValue?: string;
@@ -14,12 +17,19 @@ interface Props {
 
 /**
  * Usunięcie konta (S-06): przycisk jest aktywny dopiero po wpisaniu adresu e-mail konta.
- * Bez JS przycisk działa, ale serwer i tak odrzuci niezgodny adres (`?error=emailMismatch`).
+ * Wymaga JS (jak `DeleteWorkoutButton`): HTML z serwera ma zablokowany przycisk, więc bez JS konta nie da się
+ * usunąć przypadkiem. Serwer i tak sprawdza adres ponownie (`?error=emailMismatch`).
  */
-export default function DeleteAccountForm({ accountEmail, serverError, initialValue }: Props) {
-  const { confirmEmail, setConfirmEmail, matches, pending, handleSubmit } = useDeleteAccountForm(
+export default function DeleteAccountForm({
+  accountEmail,
+  fieldError: initialFieldError,
+  serverError,
+  initialValue,
+}: Props) {
+  const { confirmEmail, setConfirmEmail, fieldError, matches, pending, handleSubmit } = useDeleteAccountForm(
     accountEmail,
     initialValue,
+    initialFieldError,
   );
 
   return (
@@ -31,6 +41,7 @@ export default function DeleteAccountForm({ accountEmail, serverError, initialVa
         value={confirmEmail}
         onChange={setConfirmEmail}
         autoComplete="off"
+        error={fieldError}
         hint={
           <p className="text-muted-foreground mt-1 text-xs">
             Przycisk usunięcia odblokuje się po wpisaniu adresu Twojego konta.
