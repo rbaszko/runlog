@@ -70,7 +70,7 @@ function targetRaceForm(name, raceDate) {
 }
 
 const readonlySteps = [
-  ["home renders", () => request("/"), { status: 200 }],
+  ["home renders", () => request("/"), { status: 200, bodyExcludes: "production-ready starter" }],
   // /dashboard (strona ze startera) został usunięty; ten krok pilnuje, żeby nie wrócił.
   ["dashboard is gone", () => request("/dashboard"), { status: 404 }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],

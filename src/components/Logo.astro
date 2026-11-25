@@ -1,0 +1,37 @@
+---
+/**
+ * Logo RunLog: profil dwóch szczytów, wijąca się trasa i punkt mety na szczycie.
+ * Kolory z tokenów (`fill-primary`, `stroke-link`, `fill-foreground`). Z `title` logo jest obrazem
+ * z dostępną nazwą z `<title>` (bez `aria-label`, żeby czytnik nie powtarzał nazwy); bez `title` jest dekoracją ukrytą przed czytnikiem (np. obok napisu „RunLog”).
+ * Ta sama geometria jest w `public/favicon.svg` (tam ze stałymi kolorami).
+ */
+interface Props {
+  size?: number;
+  title?: string;
+  class?: string;
+}
+
+const { size = 48, title, class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  width={size}
+  height={size}
+  class:list={[className]}
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+>
+  {title && <title>{title}</title>}
+  <path class="fill-primary" d="M2 54 L22 20 L31 34 L42 14 L62 54 Z"></path>
+  <path
+    class="stroke-link"
+    d="M12 54 C18 48 24 50 28 44 C32 38 30 34 36 30 C40 27 40 22 42 17"
+    fill="none"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+  <circle class="fill-foreground" cx="42" cy="14" r="3.5"></circle>
+</svg>

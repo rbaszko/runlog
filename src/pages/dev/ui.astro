@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import WorkoutForm from "@/components/workouts/WorkoutForm";
 import { KitchenSink } from "@/components/dev/KitchenSink";
+import Logo from "@/components/Logo.astro";
 import { ServerError } from "@/components/auth/ServerError";
 import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
 import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
@@ -55,6 +56,21 @@ const loadErrorMessage = "Nie udało się wczytać treningów. Spróbuj ponownie
         </Card>
         <KitchenSink />
       </div>
+
+      <section class="mt-8 space-y-4" aria-labelledby="ks-logo">
+        <h2 id="ks-logo" class="text-lg font-semibold text-foreground">
+          Logo
+        </h2>
+        <div class="flex flex-wrap items-end gap-8">
+          <Logo size={24} title="RunLog" />
+          <Logo size={48} title="RunLog" />
+          <Logo size={96} title="RunLog" />
+          <span class="flex items-center gap-2 font-semibold text-foreground">
+            <Logo size={24} />
+            RunLog
+          </span>
+        </div>
+      </section>
 
       <section class="mt-8 space-y-4" aria-labelledby="ks-list">
         <h2 id="ks-list" class="text-lg font-semibold text-foreground">
