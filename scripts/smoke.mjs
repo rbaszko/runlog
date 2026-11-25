@@ -73,6 +73,8 @@ const readonlySteps = [
   ["home renders", () => request("/"), { status: 200, bodyExcludes: "production-ready starter" }],
   // /dashboard (strona ze startera) został usunięty; ten krok pilnuje, żeby nie wrócił.
   ["dashboard is gone", () => request("/dashboard"), { status: 404 }],
+  // Strona logowania po polsku (zmiana ui-auth); pilnuje, żeby nie wrócił angielski starter.
+  ["signin page renders in Polish", () => request("/auth/signin"), { status: 200, bodyIncludes: "Nie masz konta?" }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
 ];
