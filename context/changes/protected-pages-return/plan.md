@@ -295,12 +295,12 @@ Stare linki z `?error=<tekst>` (np. zakładki) pokażą komunikat ogólny zamias
 
 #### Automated
 
-- [x] 3.1 Trasy formularzy nie przekazują tekstu do `?error=`
-- [x] 3.2 `npm test` przechodzi (mapowanie kodów formularzy)
-- [x] 3.3 `npm run build:gated` przechodzi
-- [x] 3.4 Lokalny pełny smoke przechodzi
-- [x] 3.5 `CLAUDE.md` zawiera regułę o kodach `?error=` i `safeNextPath`
+- [x] 3.1 Trasy formularzy nie przekazują tekstu do `?error=` — d6ddd5f
+- [x] 3.2 `npm test` przechodzi (mapowanie kodów formularzy) — d6ddd5f
+- [x] 3.3 `npm run build:gated` przechodzi — d6ddd5f
+- [x] 3.4 Lokalny pełny smoke przechodzi — d6ddd5f
+- [x] 3.5 `CLAUDE.md` zawiera regułę o kodach `?error=` i `safeNextPath` — d6ddd5f
 
 #### Manual
 
-- [x] 3.6 `/workouts/new?error=Dowolny%20tekst` nie pokazuje tekstu; data z przyszłości pokazuje polski komunikat
+- [x] 3.6 `/workouts/new?error=Dowolny%20tekst` nie pokazuje tekstu; data z przyszłości pokazuje polski komunikat — d6ddd5f
