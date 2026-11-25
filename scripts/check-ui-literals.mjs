@@ -25,6 +25,12 @@ const GUARDED_FILES = [
   "src/components/Welcome.astro",
   "src/components/Logo.astro",
   "src/components/HomeIllustration.astro",
+  "src/components/AuthLayout.astro",
+  "src/pages/auth/signin.astro",
+  "src/pages/auth/signup.astro",
+  "src/pages/auth/confirm-email.astro",
+  "src/components/auth/SignInForm.tsx",
+  "src/components/auth/SignUpForm.tsx",
 ];
 
 const PALETTE =

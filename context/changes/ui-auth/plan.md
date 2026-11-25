@@ -245,27 +245,27 @@ Nie dotyczy. Linki `?error=` z angielskimi komunikatami (np. z zakładek) nadal 
 
 #### Automated
 
-- [x] 2.1 Formularze nie zawierają angielskich tekstów
-- [x] 2.2 `signin.ts` i `signup.ts` nie przekazują `error.message` do `?error=`
-- [x] 2.3 Skan `lint:ui` daje 0 trafień w obu formularzach
-- [x] 2.4 `npm run build:gated` przechodzi
-- [x] 2.5 Lokalny pełny smoke przechodzi
+- [x] 2.1 Formularze nie zawierają angielskich tekstów — c3047b6
+- [x] 2.2 `signin.ts` i `signup.ts` nie przekazują `error.message` do `?error=` — c3047b6
+- [x] 2.3 Skan `lint:ui` daje 0 trafień w obu formularzach — c3047b6
+- [x] 2.4 `npm run build:gated` przechodzi — c3047b6
+- [x] 2.5 Lokalny pełny smoke przechodzi — c3047b6
 
 #### Manual
 
-- [x] 2.6 Błędne hasło pokazuje „Nieprawidłowy e-mail lub hasło.”
-- [x] 2.7 Walidacja po polsku; podpowiedź „Jeszcze 3 znaki”
+- [x] 2.6 Błędne hasło pokazuje „Nieprawidłowy e-mail lub hasło.” — c3047b6
+- [x] 2.7 Walidacja po polsku; podpowiedź „Jeszcze 3 znaki” — c3047b6
 
 ### Phase 3: Utrwalenie i stany
 
 #### Automated
 
-- [ ] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 21 pilnowanych plików
-- [ ] 3.2 `npm run build:gated` przechodzi
-- [ ] 3.3 Lokalny pełny smoke przechodzi, w tym „signin page renders in Polish”
-- [ ] 3.4 `CLAUDE.md` ma regułę o polskich tekstach i `authErrorMessage`
-- [ ] 3.5 Zrzuty zapisane w `context/changes/ui-auth/screenshots/`
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 21 pilnowanych plików
+- [x] 3.2 `npm run build:gated` przechodzi
+- [x] 3.3 Lokalny pełny smoke przechodzi, w tym „signin page renders in Polish”
+- [x] 3.4 `CLAUDE.md` ma regułę o polskich tekstach i `authErrorMessage`
+- [x] 3.5 Zrzuty zapisane w `context/changes/ui-auth/screenshots/`
 
 #### Manual
 
-- [ ] 3.6 Zrzuty i reguła przejrzane
+- [x] 3.6 Zrzuty i reguła przejrzane
