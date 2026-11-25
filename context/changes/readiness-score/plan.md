@@ -311,25 +311,25 @@ Nie dotyczy (brak zmian w bazie).
 
 #### Automated
 
-- [x] 1.1 `npm test` przechodzi i raportuje testy z `src/lib/dates.test.ts`
-- [x] 1.2 `npm run build:gated` uruchamia `npm test` i przechodzi
-- [x] 1.3 Celowe zepsucie `isCountedTowardScore` daje czerwony test (break-check)
+- [x] 1.1 `npm test` przechodzi i raportuje testy z `src/lib/dates.test.ts` — 96a8987
+- [x] 1.2 `npm run build:gated` uruchamia `npm test` i przechodzi — 96a8987
+- [x] 1.3 Celowe zepsucie `isCountedTowardScore` daje czerwony test (break-check) — 96a8987
 
 #### Manual
 
-- [x] 1.4 Brak zmian widocznych dla użytkownika — potwierdzenie przejścia dalej
+- [x] 1.4 Brak zmian widocznych dla użytkownika — potwierdzenie przejścia dalej — 96a8987
 
 ### Phase 2: Reguła oceny
 
 #### Automated
 
-- [ ] 2.1 `npm test` przechodzi; `readiness.test.ts` zawiera test przykładu referencyjnego (= 85)
-- [ ] 2.2 Celowe zepsucie reguły daje czerwony test (break-check)
-- [ ] 2.3 `npm run build:gated` przechodzi
+- [x] 2.1 `npm test` przechodzi; `readiness.test.ts` zawiera test przykładu referencyjnego (= 85)
+- [x] 2.2 Celowe zepsucie reguły daje czerwony test (break-check)
+- [x] 2.3 `npm run build:gated` przechodzi
 
 #### Manual
 
-- [ ] 2.4 Przegląd przypadków testowych względem kryteriów akceptacji US-01
+- [x] 2.4 Przegląd przypadków testowych względem kryteriów akceptacji US-01
 
 ### Phase 3: /target-race na tokenach
 

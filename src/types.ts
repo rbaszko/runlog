@@ -28,3 +28,45 @@ export interface TargetRace {
 
 /** Dane potrzebne do wpisania lub zmiany biegu docelowego. */
 export type UpsertTargetRaceCommand = Omit<TargetRace, "id" | "createdAt" | "updatedAt">;
+
+/** Składowe oceny gotowości (PRD, Business Logic → Parametry reguły). */
+export type ReadinessComponentKey = "longestRun" | "weeklyVolume" | "elevation" | "regularity";
+
+export type ReadinessCategory = "Niegotowy" | "W trakcie przygotowań" | "Gotowy";
+
+/** Jedna składowa oceny: wartość biegacza względem (skalowanego) progu i przyznane punkty. */
+export interface ReadinessComponent {
+  key: ReadinessComponentKey;
+  /** Polska nazwa składowej do wyświetlenia. */
+  label: string;
+  /** Jednostka `actual` i `threshold` do wyświetlenia (np. „km”, „m/km”, „%”). */
+  unit: string;
+  /** Wartość biegacza (dla regularności: odsetek tygodni 0–100). */
+  actual: number;
+  /** Próg dający 100% składowej (dla przewyższenia na płaskim biegu: 0). */
+  threshold: number;
+  /** Stosunek do progu, ograniczony do 0–1. */
+  ratio: number;
+  /** Punkty przed zaokrągleniem (`ratio × maxPoints`). */
+  points: number;
+  maxPoints: number;
+}
+
+/** Wynik oceny gotowości albo powód, dla którego wyniku nie ma. */
+export type Readiness =
+  | { kind: "no-race" }
+  | { kind: "race-passed" }
+  | { kind: "insufficient-data"; weeksWithWorkouts: number; requiredWeeks: number }
+  | {
+      kind: "score";
+      /** Wynik całkowity 0–100. */
+      score: number;
+      category: ReadinessCategory;
+      /** Oczekiwany poziom 0,5–1 zależny od czasu do startu. */
+      expectedLevel: number;
+      components: ReadinessComponent[];
+      /** Składowe ≥ 100% progu. */
+      strengths: ReadinessComponentKey[];
+      /** Składowe < 100% progu. */
+      gaps: ReadinessComponentKey[];
+    };
