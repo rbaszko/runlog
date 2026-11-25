@@ -274,14 +274,14 @@ Migracja addytywna (expand): granty i polityki. Na produkcję `npx supabase db p
 
 #### Automated
 
-- [x] 3.1 `npm test` przechodzi (`notices.test.ts`)
-- [x] 3.2 `npm run lint:ui` zgłasza 26 pilnowanych plików
-- [x] 3.3 `npm run build:gated` przechodzi
-- [x] 3.4 Lokalny pełny smoke przechodzi, w tym komunikat po usunięciu
-- [x] 3.5 Zrzuty zapisane w `context/changes/edit-delete-workouts/screenshots/`
+- [x] 3.1 `npm test` przechodzi (`notices.test.ts`) — c98978d
+- [x] 3.2 `npm run lint:ui` zgłasza 26 pilnowanych plików — c98978d
+- [x] 3.3 `npm run build:gated` przechodzi — c98978d
+- [x] 3.4 Lokalny pełny smoke przechodzi, w tym komunikat po usunięciu — c98978d
+- [x] 3.5 Zrzuty zapisane w `context/changes/edit-delete-workouts/screenshots/` — c98978d
 
 #### Manual
 
-- [x] 3.6 Usunięcie z potwierdzeniem, komunikat, ocena się zmienia
-- [x] 3.7 „Anuluj” przywraca stan i fokus; obsługa z klawiatury
-- [x] 3.8 `/workouts?notice=Dowolny%20tekst` nie pokazuje tekstu
+- [x] 3.6 Usunięcie z potwierdzeniem, komunikat, ocena się zmienia — c98978d
+- [x] 3.7 „Anuluj” przywraca stan i fokus; obsługa z klawiatury — c98978d
+- [x] 3.8 `/workouts?notice=Dowolny%20tekst` nie pokazuje tekstu — c98978d
