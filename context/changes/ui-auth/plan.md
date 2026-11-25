@@ -232,29 +232,29 @@ Nie dotyczy. Linki `?error=` z angielskimi komunikatami (np. z zakładek) nadal 
 
 #### Automated
 
-- [x] 1.1 Skan `lint:ui` daje 0 trafień w `AuthLayout.astro` i trzech stronach auth
-- [x] 1.2 Strony auth nie zawierają angielskich tytułów
-- [x] 1.3 `npm run build:gated` przechodzi
+- [x] 1.1 Skan `lint:ui` daje 0 trafień w `AuthLayout.astro` i trzech stronach auth — cc164f0
+- [x] 1.2 Strony auth nie zawierają angielskich tytułów — cc164f0
+- [x] 1.3 `npm run build:gated` przechodzi — cc164f0
 
 #### Manual
 
-- [x] 1.4 Logo nad kartą prowadzi na `/`, karty spójne z `/` i `/workouts`
-- [x] 1.5 Karta przeglądarki pokazuje polski tytuł
+- [x] 1.4 Logo nad kartą prowadzi na `/`, karty spójne z `/` i `/workouts` — cc164f0
+- [x] 1.5 Karta przeglądarki pokazuje polski tytuł — cc164f0
 
 ### Phase 2: Polskie formularze i błędy
 
 #### Automated
 
-- [ ] 2.1 Formularze nie zawierają angielskich tekstów
-- [ ] 2.2 `signin.ts` i `signup.ts` nie przekazują `error.message` do `?error=`
-- [ ] 2.3 Skan `lint:ui` daje 0 trafień w obu formularzach
-- [ ] 2.4 `npm run build:gated` przechodzi
-- [ ] 2.5 Lokalny pełny smoke przechodzi
+- [x] 2.1 Formularze nie zawierają angielskich tekstów
+- [x] 2.2 `signin.ts` i `signup.ts` nie przekazują `error.message` do `?error=`
+- [x] 2.3 Skan `lint:ui` daje 0 trafień w obu formularzach
+- [x] 2.4 `npm run build:gated` przechodzi
+- [x] 2.5 Lokalny pełny smoke przechodzi
 
 #### Manual
 
-- [ ] 2.6 Błędne hasło pokazuje „Nieprawidłowy e-mail lub hasło.”
-- [ ] 2.7 Walidacja po polsku; podpowiedź „Jeszcze 3 znaki”
+- [x] 2.6 Błędne hasło pokazuje „Nieprawidłowy e-mail lub hasło.”
+- [x] 2.7 Walidacja po polsku; podpowiedź „Jeszcze 3 znaki”
 
 ### Phase 3: Utrwalenie i stany
 
