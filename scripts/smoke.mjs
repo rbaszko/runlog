@@ -77,6 +77,12 @@ const readonlySteps = [
   ["signin page renders in Polish", () => request("/auth/signin"), { status: 200, bodyIncludes: "Nie masz konta?" }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
+  // S-05: przekierowanie na logowanie pamięta, dokąd biegacz chciał wejść.
+  [
+    "protected subpage keeps return path",
+    () => request("/target-race/edit"),
+    { status: 302, location: "/auth/signin?next=%2Ftarget-race%2Fedit", exactLocation: true },
+  ],
 ];
 
 const writeSteps = [
@@ -96,6 +102,21 @@ const writeSteps = [
     { status: 302, location: "/workouts", exactLocation: true },
   ],
   ["home redirects signed-in user", () => request("/"), { status: 302, location: "/workouts", exactLocation: true }],
+  [
+    "signed-in user skips signin page",
+    () => request("/auth/signin"),
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
+  [
+    "signin returns to requested page",
+    () => request("/api/auth/signin", { method: "POST", form: { email, password, next: "/target-race" } }),
+    { status: 302, location: "/target-race", exactLocation: true },
+  ],
+  [
+    "signin ignores external next",
+    () => request("/api/auth/signin", { method: "POST", form: { email, password, next: "//evil.example" } }),
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
   [
     "add workout saves and redirects to list",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate()) }),
