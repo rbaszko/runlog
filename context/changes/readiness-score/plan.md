@@ -323,25 +323,25 @@ Nie dotyczy (brak zmian w bazie).
 
 #### Automated
 
-- [x] 2.1 `npm test` przechodzi; `readiness.test.ts` zawiera test przykładu referencyjnego (= 85)
-- [x] 2.2 Celowe zepsucie reguły daje czerwony test (break-check)
-- [x] 2.3 `npm run build:gated` przechodzi
+- [x] 2.1 `npm test` przechodzi; `readiness.test.ts` zawiera test przykładu referencyjnego (= 85) — 05e2fda
+- [x] 2.2 Celowe zepsucie reguły daje czerwony test (break-check) — 05e2fda
+- [x] 2.3 `npm run build:gated` przechodzi — 05e2fda
 
 #### Manual
 
-- [x] 2.4 Przegląd przypadków testowych względem kryteriów akceptacji US-01
+- [x] 2.4 Przegląd przypadków testowych względem kryteriów akceptacji US-01 — 05e2fda
 
 ### Phase 3: /target-race na tokenach
 
 #### Automated
 
-- [ ] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 23 pilnowane pliki
-- [ ] 3.2 `npm run build:gated` przechodzi
-- [ ] 3.3 Lokalny pełny smoke przechodzi
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 23 pilnowane pliki
+- [x] 3.2 `npm run build:gated` przechodzi
+- [x] 3.3 Lokalny pełny smoke przechodzi
 
 #### Manual
 
-- [ ] 3.4 `/target-race` i `/target-race/edit` spójne z `/workouts`, desktop i 375 px
+- [x] 3.4 `/target-race` i `/target-race/edit` spójne z `/workouts`, desktop i 375 px
 
 ### Phase 4: Ocena na stronie i stany
 

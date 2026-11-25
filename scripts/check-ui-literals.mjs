@@ -26,6 +26,8 @@ const GUARDED_FILES = [
   "src/components/Logo.astro",
   "src/components/HomeIllustration.astro",
   "src/layouts/AuthLayout.astro",
+  "src/pages/target-race/index.astro",
+  "src/pages/target-race/edit.astro",
   "src/pages/auth/signin.astro",
   "src/pages/auth/signup.astro",
   "src/pages/auth/confirm-email.astro",
