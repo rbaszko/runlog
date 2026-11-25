@@ -347,15 +347,15 @@ Nie dotyczy (brak zmian w bazie).
 
 #### Automated
 
-- [x] 4.1 `npm test` i `npm run build:gated` przechodzą
-- [x] 4.2 `npm run lint:ui` zgłasza 24 pilnowane pliki
-- [x] 4.3 Lokalny pełny smoke przechodzi, w tym „target race shows readiness section”
-- [x] 4.4 `CLAUDE.md` zawiera regułę o `src/lib/readiness.ts` i `npm test`
-- [x] 4.5 Zrzuty zapisane w `context/changes/readiness-score/screenshots/`
+- [x] 4.1 `npm test` i `npm run build:gated` przechodzą — 460506d
+- [x] 4.2 `npm run lint:ui` zgłasza 24 pilnowane pliki — 460506d
+- [x] 4.3 Lokalny pełny smoke przechodzi, w tym „target race shows readiness section” — 460506d
+- [x] 4.4 `CLAUDE.md` zawiera regułę o `src/lib/readiness.ts` i `npm test` — 460506d
+- [x] 4.5 Zrzuty zapisane w `context/changes/readiness-score/screenshots/` — 460506d
 
 #### Manual
 
-- [x] 4.6 Dane przykładu referencyjnego pokazują 85 i „Gotowy”, 4 braki
-- [x] 4.7 Po dodaniu treningu ocena się zmienia
-- [x] 4.8 Ocena pojawia się bez zauważalnego opóźnienia (< 1 s)
-- [x] 4.9 Zrzuty i reguła przejrzane
+- [x] 4.6 Dane przykładu referencyjnego pokazują 85 i „Gotowy”, 4 braki — 460506d
+- [x] 4.7 Po dodaniu treningu ocena się zmienia — 460506d
+- [x] 4.8 Ocena pojawia się bez zauważalnego opóźnienia (< 1 s) — 460506d
+- [x] 4.9 Zrzuty i reguła przejrzane — 460506d
