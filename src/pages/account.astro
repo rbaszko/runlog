@@ -1,0 +1,50 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import DeleteAccountForm from "@/components/account/DeleteAccountForm";
+import { Card, CardContent } from "@/components/ui/card";
+import { accountErrorMessage } from "@/lib/validation/account";
+
+// Strona chroniona (PROTECTED_ROUTES): middleware przepuszcza tu tylko zalogowanego biegacza.
+const { user } = Astro.locals;
+const email = user?.email ?? "";
+// ?error= to klucz komunikatu; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
+// emailMismatch dotyczy wpisanego adresu, więc trafia do pola (aria-invalid); reszta pod polem.
+const errorCode = Astro.url.searchParams.get("error");
+const error = accountErrorMessage(errorCode);
+const fieldError = errorCode === "emailMismatch" ? error : null;
+const serverError = fieldError ? null : error;
+---
+
+<Layout title="Konto — RunLog">
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto max-w-sm space-y-4">
+      <h1 class="text-3xl font-bold text-foreground">Konto</h1>
+
+      <Card className="gap-0 backdrop-blur-xl">
+        <CardContent className="space-y-1">
+          <p class="text-xs text-muted-foreground">Adres e-mail</p>
+          <p class="break-all text-foreground">{email}</p>
+        </CardContent>
+      </Card>
+
+      <section aria-labelledby="delete-account-heading">
+        <Card className="gap-0 border-destructive/40 backdrop-blur-xl">
+          <CardContent className="space-y-4">
+            <div class="space-y-1">
+              <h2 id="delete-account-heading" class="text-lg font-semibold text-foreground">
+                Usuń konto
+              </h2>
+              <p class="text-sm text-muted-foreground">
+                Usuniemy konto oraz wszystkie Twoje treningi i bieg docelowy. Tej operacji nie można cofnąć.
+              </p>
+            </div>
+            <DeleteAccountForm accountEmail={email} fieldError={fieldError} serverError={serverError} client:load />
+          </CardContent>
+        </Card>
+      </section>
+    </main>
+  </div>
+</Layout>

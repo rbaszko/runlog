@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Plus, Route } from "lucide-react";
+import { Plus, Route, Trash2 } from "lucide-react";
+import DeleteAccountForm from "@/components/account/DeleteAccountForm";
+import { ACCOUNT_ERRORS } from "@/lib/validation/account";
 import { FormField } from "@/components/auth/FormField";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
@@ -75,6 +77,38 @@ export function KitchenSink() {
         <p className="text-muted-foreground text-sm">
           N/A: formularz nie ma stanu „brak danych”. Pola mają placeholdery, a data domyślnie ustawia się na dziś.
         </p>
+      </StateCard>
+    </>
+  );
+}
+
+const SAMPLE_ACCOUNT_EMAIL = "biegacz@example.com";
+
+/** Stany formularza usunięcia konta (S-06) dla `/dev/ui`. Nie wysyłaj — konto przykładowe. */
+export function AccountKitchenSink() {
+  return (
+    <>
+      <StateCard title="default / empty: przycisk zablokowany">
+        <DeleteAccountForm accountEmail={SAMPLE_ACCOUNT_EMAIL} />
+      </StateCard>
+
+      <StateCard title="zgodny e-mail: przycisk aktywny (hover, focus-visible)">
+        <DeleteAccountForm accountEmail={SAMPLE_ACCOUNT_EMAIL} initialValue={SAMPLE_ACCOUNT_EMAIL} />
+      </StateCard>
+
+      <StateCard title="error: ?error=emailMismatch">
+        <DeleteAccountForm accountEmail={SAMPLE_ACCOUNT_EMAIL} fieldError={ACCOUNT_ERRORS.emailMismatch} />
+      </StateCard>
+
+      <StateCard title="loading: po wysłaniu">
+        <SubmitButton
+          variant="destructive"
+          pending
+          pendingText="Usuwanie konta..."
+          icon={<Trash2 className="size-4" />}
+        >
+          Usuń konto na zawsze
+        </SubmitButton>
       </StateCard>
     </>
   );

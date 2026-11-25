@@ -19,6 +19,7 @@ interface FormFieldProps {
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
   min?: string;
   max?: string;
+  autoComplete?: string;
 }
 
 export function FormField({
@@ -36,6 +37,7 @@ export function FormField({
   inputMode,
   min,
   max,
+  autoComplete,
 }: FormFieldProps) {
   return (
     <div>
@@ -58,6 +60,7 @@ export function FormField({
           inputMode={inputMode}
           min={min}
           max={max}
+          autoComplete={autoComplete}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
           className="pl-10"

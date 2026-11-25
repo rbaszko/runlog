@@ -13,3 +13,16 @@ export function workoutNoticeMessage(code: string | null): string | null {
   if (code === null || !Object.hasOwn(WORKOUT_NOTICES, code)) return null;
   return WORKOUT_NOTICES[code as WorkoutNoticeCode];
 }
+
+// Komunikat po usunięciu konta (S-06), pokazywany na stronie głównej. Osobna mapa: `/` nie zna kluczy treningów.
+const ACCOUNT_NOTICES = {
+  accountDeleted: "Konto i wszystkie dane zostały usunięte.",
+} as const;
+
+export type AccountNoticeCode = keyof typeof ACCOUNT_NOTICES;
+
+/** Klucz `?notice=` na `/` → komunikat; brak, pusty albo nieznany klucz → `null`. */
+export function accountNoticeMessage(code: string | null): string | null {
+  if (code === null || !Object.hasOwn(ACCOUNT_NOTICES, code)) return null;
+  return ACCOUNT_NOTICES[code as AccountNoticeCode];
+}

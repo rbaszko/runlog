@@ -2,13 +2,17 @@
 import Welcome from "@/components/Welcome.astro";
 import Layout from "@/layouts/Layout.astro";
 import { DEFAULT_SIGNED_IN_PATH } from "@/lib/routes";
+import { accountNoticeMessage } from "@/lib/notices";
 
 // Zalogowany biegacz nie ma tu nic do zrobienia (strona startowa zachęca do logowania).
 if (Astro.locals.user) {
   return Astro.redirect(DEFAULT_SIGNED_IN_PATH);
 }
+
+// ?notice= to klucz z białej listy (po usunięciu konta, S-06); dowolny tekst z adresu nigdy nie trafia na stronę.
+const notice = accountNoticeMessage(Astro.url.searchParams.get("notice"));
 ---
 
 <Layout>
-  <Welcome />
+  <Welcome notice={notice} />
 </Layout>
