@@ -1,10 +1,10 @@
 ---
 change_id: ui-home
 title: Strona startowa RunLog zamiast strony startera, z logo biegowym
-status: impl_reviewed
+status: archived
 created: 2026-11-24
 updated: 2026-11-25
-archived_at: null
+archived_at: 2026-11-25T05:12:59Z
 ---
 
 ## Notes
