@@ -235,14 +235,14 @@ Migracja addytywna (nowa funkcja). Na produkcję `npx supabase db push --linked`
 
 #### Automated
 
-- [x] 2.1 `npm test` przechodzi (`routes.test.ts` z `/account`)
-- [x] 2.2 `npm run lint:ui` zgłasza 31 pilnowanych plików
-- [x] 2.3 `npm run build:gated` przechodzi
-- [x] 2.4 Lokalny pełny smoke przechodzi, w tym strona konta, anonimowy i komunikat na `/`
-- [x] 2.5 Zrzuty zapisane w `context/changes/delete-account/screenshots/`
+- [x] 2.1 `npm test` przechodzi (`routes.test.ts` z `/account`) — 4a69cd2
+- [x] 2.2 `npm run lint:ui` zgłasza 31 pilnowanych plików — 4a69cd2
+- [x] 2.3 `npm run build:gated` przechodzi — 4a69cd2
+- [x] 2.4 Lokalny pełny smoke przechodzi, w tym strona konta, anonimowy i komunikat na `/` — 4a69cd2
+- [x] 2.5 Zrzuty zapisane w `context/changes/delete-account/screenshots/` — 4a69cd2
 
 #### Manual
 
-- [x] 2.6 Usunięcie z `/account`: przycisk aktywny po właściwym e-mailu, komunikat na `/`, brak ponownego logowania
-- [x] 2.7 Obsługa z klawiatury; strona spójna (desktop, 375 px)
-- [x] 2.8 `/?notice=Dowolny%20tekst` nie pokazuje tekstu
+- [x] 2.6 Usunięcie z `/account`: przycisk aktywny po właściwym e-mailu, komunikat na `/`, brak ponownego logowania — 4a69cd2
+- [x] 2.7 Obsługa z klawiatury; strona spójna (desktop, 375 px) — 4a69cd2
+- [x] 2.8 `/?notice=Dowolny%20tekst` nie pokazuje tekstu — 4a69cd2
