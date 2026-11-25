@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CreateWorkoutCommand, Workout } from "@/types";
+import type { CreateWorkoutCommand, UpdateWorkoutCommand, Workout } from "@/types";
 
 // Dostęp do tabeli `public.workouts`. Izolację danych gwarantuje RLS (tylko wiersze z user_id = auth.uid());
 // jawny filtr po userId w listWorkouts to obrona w głąb, nie jedyna bariera.
+// Operacje na jednym treningu nie dostają błędu dla cudzego wiersza — RLS zwraca 0 wierszy, a serwis
+// zwraca wtedy `null`/`false` („brak treningu”), żeby nie ujawniać, czy cudzy trening istnieje.
 
 interface WorkoutRow {
   id: string;
@@ -60,4 +62,52 @@ export async function createWorkout(supabase: SupabaseClient, command: CreateWor
     throw new Error(`createWorkout failed: ${error.message}`);
   }
   return toWorkout(data);
+}
+
+/** Trening o danym `id` albo `null`, gdy nie istnieje lub należy do innego biegacza (RLS). */
+export async function getWorkout(supabase: SupabaseClient, id: string): Promise<Workout | null> {
+  const { data, error } = await supabase
+    .from("workouts")
+    .select(WORKOUT_COLUMNS)
+    .eq("id", id)
+    .maybeSingle<WorkoutRow>();
+
+  if (error) {
+    throw new Error(`getWorkout failed: ${error.message}`);
+  }
+  return data ? toWorkout(data) : null;
+}
+
+/** Zmienia pola treningu; `null`, gdy trening nie istnieje lub należy do innego biegacza (RLS: 0 wierszy). */
+export async function updateWorkout(
+  supabase: SupabaseClient,
+  id: string,
+  command: UpdateWorkoutCommand,
+): Promise<Workout | null> {
+  const { data, error } = await supabase
+    .from("workouts")
+    .update({
+      workout_date: command.workoutDate,
+      distance_km: command.distanceKm,
+      elevation_gain_m: command.elevationGainM,
+      duration_seconds: command.durationSeconds,
+    })
+    .eq("id", id)
+    .select(WORKOUT_COLUMNS)
+    .maybeSingle<WorkoutRow>();
+
+  if (error) {
+    throw new Error(`updateWorkout failed: ${error.message}`);
+  }
+  return data ? toWorkout(data) : null;
+}
+
+/** Usuwa trening; `false`, gdy trening nie istnieje lub należy do innego biegacza (RLS: 0 wierszy). */
+export async function deleteWorkout(supabase: SupabaseClient, id: string): Promise<boolean> {
+  const { data, error } = await supabase.from("workouts").delete().eq("id", id).select("id");
+
+  if (error) {
+    throw new Error(`deleteWorkout failed: ${error.message}`);
+  }
+  return data.length > 0;
 }

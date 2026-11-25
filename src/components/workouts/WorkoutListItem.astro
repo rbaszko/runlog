@@ -14,8 +14,9 @@ interface Props {
 const { workout, counted } = Astro.props;
 ---
 
-<!-- Pozycja listy treningów. Slot `actions` czeka na akcje edycji i usuwania (roadmapa S-04). -->
-<li>
+<!-- Pozycja listy treningów. Slot `actions` czeka na akcje edycji i usuwania (roadmapa S-04).
+     data-workout-id: tymczasowy znacznik dla smoke (S-04 faza 1), zastąpi go link „Edytuj” z fazy 2. -->
+<li data-workout-id={workout.id}>
   <Card className={cn("gap-0 py-4 backdrop-blur-xl", !counted && "border-border/50 bg-card/50")}>
     <CardContent className="px-4">
       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">

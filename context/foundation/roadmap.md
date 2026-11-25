@@ -39,14 +39,14 @@ Biegacz ultra przed zawodami nie wie, czy dotychczasowe treningi wystarczą do u
 
 ## At a glance
 
-| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status   |
-| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | -------- |
-| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | done     |
-| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | done     |
-| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | done     |
-| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | proposed |
-| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | done     |
-| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | proposed |
+| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status      |
+| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | ----------- |
+| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | done        |
+| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | done        |
+| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | done        |
+| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | in-progress |
+| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | done        |
+| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | proposed    |
 
 ## Streams
 
@@ -134,7 +134,7 @@ Wydzielenie ich wcześniej nie odblokowałoby żadnego wycinka, którego nie da 
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Niskie ryzyko; PRD świadomie akceptuje, że edycja i usuwanie zmieniają ocenę bez śladu — nie budujemy historii zmian.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-05: Dostęp do chronionych stron i powrót po logowaniu
 
