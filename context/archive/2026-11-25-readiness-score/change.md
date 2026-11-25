@@ -1,10 +1,10 @@
 ---
 change_id: readiness-score
 title: Ocena gotowości 0–100 z kategorią i uzasadnieniem (S-03)
-status: impl_reviewed
+status: archived
 created: 2026-11-25
 updated: 2026-11-25
-archived_at: null
+archived_at: 2026-11-25T08:30:03Z
 ---
 
 ## Notes
