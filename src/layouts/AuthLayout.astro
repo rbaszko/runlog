@@ -13,13 +13,15 @@ const { title, centered = false } = Astro.props;
 
 <Layout title={`${title} — RunLog`}>
   <div class="bg-cosmic flex min-h-screen flex-col items-center justify-center gap-6 p-4">
-    <a
-      href="/"
-      class="flex items-center gap-2 rounded-md text-xl font-semibold text-foreground transition-colors hover:text-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-    >
-      <Logo size={32} />
-      RunLog
-    </a>
+    <header>
+      <a
+        href="/"
+        class="flex items-center gap-2 rounded-md text-xl font-semibold text-foreground transition-colors hover:text-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        <Logo size={32} />
+        RunLog
+      </a>
+    </header>
     <main class="w-full max-w-sm">
       <Card className="backdrop-blur-xl">
         <CardContent className={centered ? "text-center" : undefined}>

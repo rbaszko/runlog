@@ -3,9 +3,7 @@ export type AuthAction = "signin" | "signup";
 const MESSAGES_BY_CODE: Record<string, string> = {
   invalid_credentials: "Nieprawidłowy e-mail lub hasło.",
   email_not_confirmed: "Potwierdź adres e-mail, klikając link z wiadomości.",
-  user_already_exists: "Konto z tym adresem już istnieje.",
-  email_exists: "Konto z tym adresem już istnieje.",
-  weak_password: "Hasło jest za słabe. Użyj co najmniej 6 znaków.",
+  weak_password: "Hasło jest za słabe. Wybierz dłuższe lub trudniejsze hasło.",
   over_email_send_rate_limit: "Za dużo prób. Spróbuj ponownie za kilka minut.",
   over_request_rate_limit: "Za dużo prób. Spróbuj ponownie za kilka minut.",
   email_address_invalid: "Ten adres e-mail jest nieprawidłowy.",
@@ -13,7 +11,8 @@ const MESSAGES_BY_CODE: Record<string, string> = {
 
 const FALLBACK: Record<AuthAction, string> = {
   signin: "Nie udało się zalogować. Spróbuj ponownie.",
-  signup: "Nie udało się założyć konta. Spróbuj ponownie.",
+  // Ten sam komunikat także dla istniejącego adresu, żeby nie zdradzać, czy konto istnieje.
+  signup: "Nie udało się założyć konta. Jeśli masz już konto, zaloguj się.",
 };
 
 const UNAVAILABLE: Record<AuthAction, string> = {

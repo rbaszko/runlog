@@ -1,7 +1,7 @@
 ---
 change_id: ui-auth
 title: Strony auth na tokenach, wspólny układ z logo i polskie teksty
-status: implemented
+status: impl_reviewed
 created: 2026-11-25
 updated: 2026-11-25
 archived_at: null

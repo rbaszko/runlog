@@ -14,6 +14,8 @@ export const POST: APIRoute = async (context) => {
   const { error } = await supabase.auth.signUp({ email, password });
 
   if (error) {
+    // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, użytkownik widzi polski komunikat
+    console.error("auth signup failed", { code: error.code, status: error.status, message: error.message });
     return context.redirect(`/auth/signup?error=${encodeURIComponent(authErrorMessage(error, "signup"))}`);
   }
 
