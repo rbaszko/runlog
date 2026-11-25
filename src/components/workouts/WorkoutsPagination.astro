@@ -1,0 +1,44 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { workoutsListPath } from "@/lib/pagination";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Bieżąca strona (już przycięta do zakresu). */
+  page: number;
+  pageCount: number;
+}
+
+const { page, pageCount } = Astro.props;
+const hasNewer = page > 1;
+const hasOlder = page < pageCount;
+// Nieaktywny kierunek wygląda jak przycisk, ale nie jest linkiem — układ się nie przesuwa między stronami.
+const inactive = cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer-events-none opacity-50");
+---
+
+<!-- Nawigacja pod listą treningów; tylko gdy jest więcej niż jedna strona. Działa bez JS (zwykłe linki ?page=N). -->
+{pageCount > 1 && (
+  <nav aria-label="Stronicowanie treningów" class="mt-4 flex items-center justify-between gap-2">
+    {hasNewer ? (
+      <a href={workoutsListPath(page - 1)} rel="prev" class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Nowsze
+      </a>
+    ) : (
+      <span aria-disabled="true" class:list={inactive}>
+        Nowsze
+      </span>
+    )}
+    <span class="text-sm text-muted-foreground">
+      Strona {page} z {pageCount}
+    </span>
+    {hasOlder ? (
+      <a href={workoutsListPath(page + 1)} rel="next" class:list={buttonVariants({ variant: "outline", size: "sm" })}>
+        Starsze
+      </a>
+    ) : (
+      <span aria-disabled="true" class:list={inactive}>
+        Starsze
+      </span>
+    )}
+  </nav>
+)}

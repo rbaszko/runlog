@@ -166,6 +166,17 @@ const writeSteps = [
     { status: 302, location: "/workouts", exactLocation: true },
   ],
   ["workouts list shows the new workout", () => request("/workouts"), { status: 200, bodyIncludes: renderedMarker }],
+  // Paginacja: zły ?page= → strona 1, ponad zakres → ostatnia; przy jednym treningu bez nawigacji stron.
+  [
+    "workouts list treats an invalid page as page 1",
+    () => request("/workouts?page=abc"),
+    { status: 200, bodyIncludes: renderedMarker, bodyExcludes: "Stronicowanie treningów" },
+  ],
+  [
+    "workouts list clamps a page beyond the range",
+    () => request("/workouts?page=99"),
+    { status: 200, bodyIncludes: renderedMarker, bodyExcludes: "Stronicowanie treningów" },
+  ],
   // S-04: edycja i usuwanie po id treningu.
   ["workouts list links to the edit page", readWorkoutId, { status: 200, bodyIncludes: "Edytuj trening z " }],
   [

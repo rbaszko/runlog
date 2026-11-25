@@ -7,10 +7,12 @@ import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
 import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import WorkoutActions from "@/components/workouts/WorkoutActions.astro";
 import Notice from "@/components/Notice.astro";
+import WorkoutsPagination from "@/components/workouts/WorkoutsPagination.astro";
 import { createClient } from "@/lib/supabase";
-import { listWorkouts } from "@/lib/services/workouts";
+import { listWorkoutsPage } from "@/lib/services/workouts";
 import { isCountedTowardScore, todayInAppZone } from "@/lib/dates";
 import { workoutNoticeMessage } from "@/lib/notices";
+import { WORKOUTS_PAGE_SIZE, parsePageParam } from "@/lib/pagination";
 import { workoutErrorMessage } from "@/lib/validation/workout";
 import type { Workout } from "@/types";
 
@@ -19,8 +21,12 @@ const today = todayInAppZone();
 // ?notice= i ?error= to klucze z białej listy; dowolny tekst z adresu nigdy nie trafia na stronę.
 const notice = workoutNoticeMessage(Astro.url.searchParams.get("notice"));
 const actionError = workoutErrorMessage(Astro.url.searchParams.get("error"));
+// ?page= zły → 1, ponad zakres → ostatnia strona (przycina listWorkoutsPage); adres w pasku się nie zmienia.
+const requestedPage = parsePageParam(Astro.url.searchParams.get("page"));
 
 let workouts: Workout[] = [];
+let page = 1;
+let pageCount = 1;
 let loadError: string | null = null;
 
 const supabase = createClient(Astro.request.headers, Astro.cookies);
@@ -28,7 +34,7 @@ if (!supabase || !user) {
   loadError = "Nie udało się wczytać treningów. Spróbuj ponownie później.";
 } else {
   try {
-    workouts = await listWorkouts(supabase, user.id);
+    ({ workouts, page, pageCount } = await listWorkoutsPage(supabase, user.id, requestedPage, WORKOUTS_PAGE_SIZE));
   } catch (error) {
     // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
     console.error(error);
@@ -73,6 +79,8 @@ if (!supabase || !user) {
           ))}
         </ul>
       )}
+
+      {!loadError && <WorkoutsPagination page={page} pageCount={pageCount} />}
     </main>
   </div>
 </Layout>
