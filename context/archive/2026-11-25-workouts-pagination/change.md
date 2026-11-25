@@ -1,10 +1,10 @@
 ---
 change_id: workouts-pagination
 title: Paginacja listy treningów
-status: impl_reviewed
+status: archived
 created: 2026-11-25
 updated: 2026-11-25
-archived_at: null
+archived_at: 2026-11-25T15:51:30Z
 ---
 
 ## Notes
