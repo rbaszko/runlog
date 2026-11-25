@@ -1,0 +1,98 @@
+---
+import { z } from "zod";
+import { workoutErrorMessage, type WorkoutFormValues } from "@/lib/validation/workout";
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import WorkoutForm from "@/components/workouts/WorkoutForm";
+import { ServerError } from "@/components/auth/ServerError";
+import { Card, CardContent } from "@/components/ui/card";
+import { createClient } from "@/lib/supabase";
+import { getWorkout } from "@/lib/services/workouts";
+import { todayInAppZone } from "@/lib/dates";
+import { formatDuration } from "@/lib/format";
+import type { Workout } from "@/types";
+
+// „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
+const today = todayInAppZone();
+const { user } = Astro.locals;
+// ?error= to klucz komunikatu; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
+const error = workoutErrorMessage(Astro.url.searchParams.get("error"));
+
+// Niepoprawne id, nieistniejący albo cudzy trening (RLS: 0 wierszy) → 404, bez zdradzania, który to przypadek.
+const idResult = z.uuid().safeParse(Astro.params.id);
+if (!idResult.success) {
+  return new Response(null, { status: 404 });
+}
+const id = idResult.data;
+
+// Bez udanego odczytu nie pokazujemy formularza: zapis nadpisałby trening, którego biegacz nie widział.
+const LOAD_FAILED = "Nie udało się wczytać treningu. Spróbuj ponownie później.";
+let workout: Workout | null = null;
+let loadError: string | null = null;
+
+const supabase = createClient(Astro.request.headers, Astro.cookies);
+if (!supabase || !user) {
+  loadError = LOAD_FAILED;
+} else {
+  try {
+    workout = await getWorkout(supabase, id);
+  } catch (err) {
+    // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
+    console.error(err);
+    loadError = LOAD_FAILED;
+  }
+  if (!loadError && !workout) {
+    return new Response(null, { status: 404 });
+  }
+}
+
+// Wartości formularza to stringi w formacie, który przechodzi walidację przy ponownym zapisie:
+// dystans z przecinkiem dziesiętnym bez jednostki, czas `h:mm:ss` albo puste pole (bez „—” z `formatDuration`).
+const initialValues: WorkoutFormValues | undefined = workout
+  ? {
+      workoutDate: workout.workoutDate,
+      distanceKm: String(workout.distanceKm).replace(".", ","),
+      elevationGainM: String(workout.elevationGainM),
+      duration: workout.durationSeconds === null ? "" : formatDuration(workout.durationSeconds),
+    }
+  : undefined;
+---
+
+<Layout title={`${loadError ? "Trening" : "Edytuj trening"} — RunLog`}>
+  <div class="bg-cosmic min-h-screen w-full p-4 sm:p-8">
+    <Topbar />
+
+    <main class="mx-auto max-w-sm">
+      <Card className="gap-0 backdrop-blur-xl sm:py-8">
+        <CardContent className="sm:px-8">
+          {loadError || !initialValues ? (
+            <>
+              <ServerError message={loadError ?? LOAD_FAILED} />
+              <p class="mt-4 text-center text-sm">
+                <a href="/workouts" class="text-link hover:text-foreground hover:underline">
+                  Wróć
+                </a>
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 class="mb-6 text-center text-2xl font-bold text-foreground">Edytuj trening</h1>
+              <WorkoutForm
+                today={today}
+                initialValues={initialValues}
+                action={`/api/workouts/${id}`}
+                serverError={error}
+                client:load
+              />
+              <p class="mt-4 text-center text-sm">
+                <a href="/workouts" class="text-link hover:text-foreground hover:underline">
+                  Anuluj
+                </a>
+              </p>
+            </>
+          )}
+        </CardContent>
+      </Card>
+    </main>
+  </div>
+</Layout>

@@ -8,6 +8,7 @@ import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
 import { createClient } from "@/lib/supabase";
 import { listWorkouts } from "@/lib/services/workouts";
 import { isCountedTowardScore, todayInAppZone } from "@/lib/dates";
+import { formatWorkoutDate } from "@/lib/format";
 import type { Workout } from "@/types";
 
 const { user } = Astro.locals;
@@ -53,7 +54,16 @@ if (!supabase || !user) {
       ) : (
         <ul class="space-y-2">
           {workouts.map((workout) => (
-            <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)} />
+            <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)}>
+              <a
+                slot="actions"
+                href={`/workouts/${workout.id}/edit`}
+                class="text-sm text-link hover:text-foreground hover:underline"
+                aria-label={`Edytuj trening z ${formatWorkoutDate(workout.workoutDate)}`}
+              >
+                Edytuj
+              </a>
+            </WorkoutListItem>
           ))}
         </ul>
       )}

@@ -249,26 +249,26 @@ Migracja addytywna (expand): granty i polityki. Na produkcję `npx supabase db p
 
 #### Automated
 
-- [x] 1.1 Migracja stosuje się na lokalnym Supabase bez błędów
-- [x] 1.2 `npm test` przechodzi (klucze `notFound`/`deleteFailed`)
-- [x] 1.3 `npm run build:gated` przechodzi
-- [x] 1.4 Lokalny pełny smoke przechodzi, w tym edycja, usunięcie i izolacja
+- [x] 1.1 Migracja stosuje się na lokalnym Supabase bez błędów — a468d6b
+- [x] 1.2 `npm test` przechodzi (klucze `notFound`/`deleteFailed`) — a468d6b
+- [x] 1.3 `npm run build:gated` przechodzi — a468d6b
+- [x] 1.4 Lokalny pełny smoke przechodzi, w tym edycja, usunięcie i izolacja — a468d6b
 
 #### Manual
 
-- [x] 1.5 Przegląd migracji (granty i polityki per operacja)
+- [x] 1.5 Przegląd migracji (granty i polityki per operacja) — a468d6b
 
 ### Phase 2: Edycja
 
 #### Automated
 
-- [ ] 2.1 `npm test` i `npm run build:gated` przechodzą
-- [ ] 2.2 Lokalny pełny smoke przechodzi, w tym strona edycji i 404 dla cudzego treningu
+- [x] 2.1 `npm test` i `npm run build:gated` przechodzą
+- [x] 2.2 Lokalny pełny smoke przechodzi, w tym strona edycji i 404 dla cudzego treningu
 
 #### Manual
 
-- [ ] 2.3 Edycja z listy zapisuje się, ocena na `/target-race` się zmienia
-- [ ] 2.4 Strona edycji spójna z `/workouts/new` (desktop, 375 px)
+- [x] 2.3 Edycja z listy zapisuje się, ocena na `/target-race` się zmienia
+- [x] 2.4 Strona edycji spójna z `/workouts/new` (desktop, 375 px)
 
 ### Phase 3: Usuwanie i komunikaty
 

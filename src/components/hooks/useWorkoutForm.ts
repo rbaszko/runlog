@@ -6,15 +6,20 @@ import { focusFirstInvalidField } from "@/lib/form";
 
 type WorkoutFormErrors = Partial<Record<keyof WorkoutFormValues, string>>;
 
-/** Stan i walidacja formularza treningu; ten sam schemat co `POST /api/workouts`. */
-export function useWorkoutForm(today: string) {
+/**
+ * Stan i walidacja formularza treningu; ten sam schemat co `POST /api/workouts` i `POST /api/workouts/[id]`.
+ * `initialValues` przychodzą z serwera przy edycji (S-04); przy dodawaniu puste pola z dzisiejszą datą.
+ */
+export function useWorkoutForm(today: string, initialValues?: WorkoutFormValues) {
   const schema = useMemo(() => createWorkoutSchema(today), [today]);
-  const [values, setValues] = useState<WorkoutFormValues>({
-    workoutDate: today,
-    distanceKm: "",
-    elevationGainM: "",
-    duration: "",
-  });
+  const [values, setValues] = useState<WorkoutFormValues>(
+    initialValues ?? {
+      workoutDate: today,
+      distanceKm: "",
+      elevationGainM: "",
+      duration: "",
+    },
+  );
   const { pending, markPending } = useSubmitPending();
   const [errors, setErrors] = useState<WorkoutFormErrors>({});
 

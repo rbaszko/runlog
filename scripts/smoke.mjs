@@ -73,10 +73,11 @@ function workoutForm(workoutDate, elevationGainM = elevationMarker) {
   return { workoutDate, distanceKm: "5,5", elevationGainM, duration: "" };
 }
 
-// The list renders each workout as <li data-workout-id="<uuid>">; the smoke runner has exactly one workout.
+// The list links each workout to /workouts/<uuid>/edit („Edytuj”); the smoke runner has exactly one workout.
+const editHref = (id) => `href="/workouts/${id}/edit"`;
 async function readWorkoutId() {
   const response = await request("/workouts");
-  workoutId = /data-workout-id="([0-9a-f-]{36})"/.exec(response.body)?.[1] ?? "";
+  workoutId = /href="\/workouts\/([0-9a-f-]{36})\/edit"/.exec(response.body)?.[1] ?? "";
   return response;
 }
 
@@ -161,7 +162,13 @@ const writeSteps = [
   ],
   ["workouts list shows the new workout", () => request("/workouts"), { status: 200, bodyIncludes: renderedMarker }],
   // S-04: edycja i usuwanie po id treningu.
-  ["workouts list exposes the workout id", readWorkoutId, { status: 200, bodyIncludes: 'data-workout-id="' }],
+  ["workouts list links to the edit page", readWorkoutId, { status: 200, bodyIncludes: "Edytuj trening z " }],
+  [
+    "edit page shows the workout",
+    () => request(`/workouts/${workoutId}/edit`),
+    { status: 200, bodyIncludes: `value="${elevationMarker}"` },
+  ],
+  ["edit page 404 for a malformed id", () => request("/workouts/not-a-uuid/edit"), { status: 404 }],
   [
     "edit workout saves and redirects",
     () =>
@@ -260,6 +267,7 @@ const writeSteps = [
     { status: 200, bodyExcludes: secondRaceName },
   ],
   // S-04: RLS — cudzy trening wygląda jak nieistniejący (0 wierszy → notFound), bez zmian w danych.
+  ["edit page 404 for other runner's workout", () => request(`/workouts/${workoutId}/edit`), { status: 404 }],
   [
     "second runner cannot edit first runner's workout",
     () =>
@@ -284,7 +292,7 @@ const writeSteps = [
     () => request("/workouts"),
     () => ({
       status: 200,
-      bodyIncludes: `data-workout-id="${workoutId}"`,
+      bodyIncludes: editHref(workoutId),
       bodyExcludes: intruderRenderedMarker,
     }),
   ],
@@ -301,7 +309,7 @@ const writeSteps = [
   [
     "workouts list no longer shows the deleted workout",
     () => request("/workouts"),
-    () => ({ status: 200, bodyExcludes: `data-workout-id="${workoutId}"` }),
+    () => ({ status: 200, bodyExcludes: editHref(workoutId) }),
   ],
 ];
 
