@@ -39,14 +39,14 @@ Biegacz ultra przed zawodami nie wie, czy dotychczasowe treningi wystarczą do u
 
 ## At a glance
 
-| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status      |
-| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | ----------- |
-| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | done        |
-| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | done        |
-| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | done        |
-| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | done        |
-| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | done        |
-| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | in-progress |
+| ID   | Change ID              | Outcome (user can …)                                                                           | Prerequisites | PRD refs               | Status |
+| ---- | ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- | ---------------------- | ------ |
+| S-01 | log-workouts           | dodać trening i zobaczyć listę swoich treningów z oznaczeniem tych liczonych do oceny          | —             | FR-003, FR-004         | done   |
+| S-02 | set-target-race        | wpisać bieg docelowy (dystans, przewyższenie, data)                                            | —             | FR-008                 | done   |
+| S-03 | readiness-score        | zobaczyć punktową ocenę gotowości z mocnymi stronami i brakami                                 | S-01, S-02    | US-01, FR-009          | done   |
+| S-04 | edit-delete-workouts   | poprawić lub usunąć trening, a ocena gotowości się aktualizuje                                 | S-01          | FR-006, FR-007, US-01  | done   |
+| S-05 | protected-pages-return | trafić na logowanie przy wejściu na chronioną stronę i po zalogowaniu wrócić tam, gdzie chciał | —             | FR-001, FR-002, FR-011 | done   |
+| S-06 | delete-account         | usunąć swoje konto wraz ze wszystkimi swoimi danymi                                            | S-01, S-02    | FR-012                 | done   |
 
 ## Streams
 
@@ -159,7 +159,7 @@ Wydzielenie ich wcześniej nie odblokowałoby żadnego wycinka, którego nie da 
 - **Unknowns:**
   - Czy usunięcie wymaga dodatkowego potwierdzenia (np. wpisania hasła lub e-maila)? — Owner: user. Block: no.
 - **Risk:** Operacja nieodwracalna; musi usunąć dane ze wszystkich tabel z `S-01` i `S-02` — dlatego stoi po nich, a nie na początku.
-- **Status:** in-progress
+- **Status:** done
 
 ## Backlog Handoff
 
@@ -199,3 +199,4 @@ PRD nie ma otwartych pytań (`## Open Questions`: „Brak otwartych pytań”). 
 - **S-03: user can otworzyć ocenę gotowości i zobaczyć wynik 0–100 z kategorią („Niegotowy” / „W trakcie przygotowań” / „Gotowy”) oraz uzasadnieniem (mocne strony i braki); przy < 4 tygodniach danych albo bez biegu docelowego widzi odpowiedni komunikat zamiast wyniku.** — Archived 2026-11-25 → `context/archive/2026-11-25-readiness-score/`. Lesson: —.
 - **S-05: user can założyć konto, zalogować się i wylogować, a niezalogowany przy wejściu na listę treningów, bieg lub ocenę trafia na logowanie i po nim wraca na stronę, na którą chciał wejść.** — Archived 2026-11-25 → `context/archive/2026-11-25-protected-pages-return/`. Lesson: —.
 - **S-04: user can poprawić lub usunąć swój trening, a ocena gotowości od razu uwzględnia zmianę.** — Archived 2026-11-25 → `context/archive/2026-11-25-edit-delete-workouts/`. Lesson: —.
+- **S-06: user can usunąć swoje konto, a wraz z nim wszystkie swoje treningi i bieg docelowy.** — Archived 2026-11-25 → `context/archive/2026-11-25-delete-account/`. Lesson: —.
