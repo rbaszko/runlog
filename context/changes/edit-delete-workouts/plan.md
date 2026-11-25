@@ -285,3 +285,14 @@ Migracja addytywna (expand): granty i polityki. Na produkcję `npx supabase db p
 - [x] 3.6 Usunięcie z potwierdzeniem, komunikat, ocena się zmienia — c98978d
 - [x] 3.7 „Anuluj” przywraca stan i fokus; obsługa z klawiatury — c98978d
 - [x] 3.8 `/workouts?notice=Dowolny%20tekst` nie pokazuje tekstu — c98978d
+
+> **Addendum (impl-review F1):** 3.2 — `lint:ui` zgłasza 28 pilnowanych plików: 26 z planu + `WorkoutActions.astro` i `WorkoutNotice.astro` (wydzielone w fazie 3, oba pilnowane).
+
+> **Addendum (impl-review F2) — odstępstwa od planu, wprowadzone w implementacji:**
+>
+> - `WorkoutActions.astro` (link „Edytuj” + `DeleteWorkoutButton`) i `WorkoutNotice.astro` (komunikat `--success`, `role="status"`) — wydzielone, żeby lista i `/dev/ui` renderowały to samo.
+> - `useConfirmStep` w `src/components/hooks/` — fokus w dwóch krokach (reguła hooków z `CLAUDE.md`); `DeleteWorkoutButton` ma prop `initialConfirming` używany tylko przez `/dev/ui`.
+> - `WorkoutForm` wybiera etykietę i ikonę przez `editing = initialValues !== undefined` („Zapisz zmiany” / „Zapisz trening”) zamiast propsów `submitLabel`/`pendingText`; domyślna etykieta dodawania to istniejące „Zapisz trening”, nie „Dodaj”.
+> - `/workouts` renderuje każdy klucz `?error=` z `WORKOUT_ERRORS` (biała lista), nie tylko `notFound`/`deleteFailed`.
+> - Trasa zapisu: nieczytelne dane formularza → `invalidForm`; błąd Supabase → `/workouts/<id>/edit?error=saveFailed`.
+> - Smoke ponad plan: 404 dla błędnego id, odrzucenie przyszłej daty przy edycji, „Usuń” na liście, komunikat `updated`, ignorowanie wstrzykniętego `?notice=`.

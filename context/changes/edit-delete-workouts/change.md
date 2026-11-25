@@ -1,7 +1,7 @@
 ---
 change_id: edit-delete-workouts
 title: Edycja i usuwanie treningów (S-04)
-status: implemented
+status: impl_reviewed
 created: 2026-11-25
 updated: 2026-11-25
 archived_at: null

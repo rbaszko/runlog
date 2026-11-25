@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useConfirmStep } from "@/components/hooks/useConfirmStep";
@@ -18,6 +19,8 @@ interface Props {
 export default function DeleteWorkoutButton({ workoutId, dateLabel, initialConfirming = false }: Props) {
   const { confirming, start, cancel, triggerRef, confirmRef } = useConfirmStep(initialConfirming);
   const { pending, markPending } = useSubmitPending();
+  // Pytanie opisuje przycisk potwierdzenia, więc czytnik ekranu przeczyta je po przeniesieniu fokusu.
+  const questionId = useId();
 
   if (!confirming) {
     return (
@@ -46,8 +49,14 @@ export default function DeleteWorkoutButton({ workoutId, dateLabel, initialConfi
         }
         markPending();
       }}
+      // Escape działa jak „Anuluj” (fokus wraca na „Usuń”), dopóki formularz nie został wysłany.
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && !pending) cancel();
+      }}
     >
-      <span className="text-foreground text-sm">Usunąć ten trening?</span>
+      <span id={questionId} className="text-foreground text-sm">
+        Usunąć ten trening?
+      </span>
       <Button
         ref={confirmRef}
         type="submit"
@@ -55,6 +64,7 @@ export default function DeleteWorkoutButton({ workoutId, dateLabel, initialConfi
         size="sm"
         disabled={pending}
         aria-label={`Usuń trening z ${dateLabel} na stałe`}
+        aria-describedby={questionId}
       >
         <Trash2 className="size-4" />
         {pending ? "Usuwanie..." : "Usuń"}
