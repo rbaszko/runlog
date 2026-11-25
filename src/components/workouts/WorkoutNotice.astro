@@ -1,0 +1,21 @@
+---
+import { CircleCheck } from "lucide-react";
+
+interface Props {
+  /** Tekst z białej listy (`workoutNoticeMessage`); `null` nic nie renderuje. */
+  message: string | null;
+}
+
+const { message } = Astro.props;
+---
+
+<!-- Komunikat po udanej akcji na treningu (S-04); rola --success, jak „Liczy się do oceny”. -->
+{message && (
+  <p
+    role="status"
+    class="flex items-center gap-2 rounded-lg border border-success/40 bg-success/20 px-3 py-2 text-sm text-success-foreground"
+  >
+    <CircleCheck className="size-4 shrink-0" />
+    {message}
+  </p>
+)}

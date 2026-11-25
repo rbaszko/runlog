@@ -14,7 +14,7 @@ interface Props {
 const { workout, counted } = Astro.props;
 ---
 
-<!-- Pozycja listy treningów. Slot `actions` czeka na akcje edycji i usuwania (roadmapa S-04). -->
+<!-- Pozycja listy treningów. Slot `actions` przyjmuje akcje edycji i usuwania (S-04). -->
 <li>
   <Card className={cn("gap-0 py-4 backdrop-blur-xl", !counted && "border-border/50 bg-card/50")}>
     <CardContent className="px-4">

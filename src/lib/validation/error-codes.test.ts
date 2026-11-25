@@ -40,6 +40,11 @@ describe("walidacja treningu — klucz do ?error=, tekst w formularzu bez zmian"
     expect(workoutErrorMessage(null)).toBeNull();
   });
 
+  it("klucze tras edycji i usuwania mają własne komunikaty", () => {
+    expect(workoutErrorMessage("notFound")).toBe("Nie znaleziono treningu.");
+    expect(workoutErrorMessage("deleteFailed")).toBe("Nie udało się usunąć treningu. Spróbuj ponownie.");
+  });
+
   it("błąd bez klucza → invalidForm", () => {
     expect(workoutErrorCode([{ params: {} }])).toBe("invalidForm");
     expect(workoutErrorCode([])).toBe("invalidForm");

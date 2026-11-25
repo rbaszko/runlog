@@ -3,7 +3,7 @@ import { addDays } from "@/lib/dates";
 import { parseDuration } from "@/lib/format";
 import type { CreateWorkoutCommand } from "@/types";
 
-// Jedna definicja reguł dla formularza (wyspa React) i `POST /api/workouts`.
+// Jedna definicja reguł dla formularza (wyspa React), `POST /api/workouts` i `POST /api/workouts/[id]`.
 // „Dziś” przychodzi z zewnątrz (fabryka schematu), bo w obu miejscach musi być datą warszawską z serwera,
 // nie datą ze strefy przeglądarki.
 
@@ -49,6 +49,8 @@ export const WORKOUT_ERRORS = {
   durationTooLong: "Czas musi być krótszy niż 100 h",
   invalidForm: "Niepoprawne dane formularza.",
   saveFailed: "Nie udało się zapisać treningu. Spróbuj ponownie.",
+  notFound: "Nie znaleziono treningu.",
+  deleteFailed: "Nie udało się usunąć treningu. Spróbuj ponownie.",
 } as const;
 
 export type WorkoutErrorCode = keyof typeof WORKOUT_ERRORS;

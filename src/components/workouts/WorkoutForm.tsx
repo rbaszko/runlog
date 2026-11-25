@@ -1,20 +1,26 @@
-import { Calendar, Mountain, Plus, Route, Timer } from "lucide-react";
+import { Calendar, Mountain, Plus, Route, Save, Timer } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
 import { useWorkoutForm } from "@/components/hooks/useWorkoutForm";
+import type { WorkoutFormValues } from "@/lib/validation/workout";
 
 interface Props {
   /** Dzisiejsza data w Europe/Warsaw (`YYYY-MM-DD`), wyliczona na serwerze. */
   today: string;
   serverError?: string | null;
+  /** Wartości edytowanego treningu (S-04); bez nich formularz dodaje nowy trening. */
+  initialValues?: WorkoutFormValues;
+  /** Adres zapisu; domyślnie dodawanie (`/api/workouts`), przy edycji `/api/workouts/<id>`. */
+  action?: string;
 }
 
-export default function WorkoutForm({ today, serverError }: Props) {
-  const { values, errors, pending, setField, handleSubmit } = useWorkoutForm(today);
+export default function WorkoutForm({ today, serverError, initialValues, action = "/api/workouts" }: Props) {
+  const { values, errors, pending, setField, handleSubmit } = useWorkoutForm(today, initialValues);
+  const editing = initialValues !== undefined;
 
   return (
-    <form method="POST" action="/api/workouts" className="space-y-4" onSubmit={handleSubmit} noValidate>
+    <form method="POST" action={action} className="space-y-4" onSubmit={handleSubmit} noValidate>
       <FormField
         id="workoutDate"
         type="date"
@@ -68,8 +74,12 @@ export default function WorkoutForm({ today, serverError }: Props) {
 
       <ServerError message={serverError} />
 
-      <SubmitButton pending={pending} pendingText="Zapisywanie..." icon={<Plus className="size-4" />}>
-        Zapisz trening
+      <SubmitButton
+        pending={pending}
+        pendingText="Zapisywanie..."
+        icon={editing ? <Save className="size-4" /> : <Plus className="size-4" />}
+      >
+        {editing ? "Zapisz zmiany" : "Zapisz trening"}
       </SubmitButton>
     </form>
   );

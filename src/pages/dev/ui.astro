@@ -10,6 +10,10 @@ import Logo from "@/components/Logo.astro";
 import { ServerError } from "@/components/auth/ServerError";
 import WorkoutListItem from "@/components/workouts/WorkoutListItem.astro";
 import WorkoutsEmptyState from "@/components/workouts/WorkoutsEmptyState.astro";
+import WorkoutActions from "@/components/workouts/WorkoutActions.astro";
+import WorkoutNotice from "@/components/workouts/WorkoutNotice.astro";
+import { workoutNoticeMessage } from "@/lib/notices";
+import { workoutErrorMessage } from "@/lib/validation/workout";
 import { Card, CardContent } from "@/components/ui/card";
 import ReadinessCard from "@/components/target-race/ReadinessCard.astro";
 import { computeReadiness } from "@/lib/readiness";
@@ -126,18 +130,31 @@ const readinessSamples = [
           Lista treningów (/workouts)
         </h2>
         <p class="text-xs text-muted-foreground">
-          Stany disabled i loading: N/A (do S-04 lista nie ma kontrolek, a renderuje się po stronie serwera).
+          Akcje (S-04): hover i focus-visible na „Edytuj” i „Usuń”; drugi trening pokazuje krok potwierdzenia usunięcia.
+          Loading: po potwierdzeniu przycisk „Usuń” jest zablokowany z tekstem „Usuwanie...” (nie wysyłaj tu formularza
+          — identyfikatory są przykładowe).
         </p>
         <div class="grid gap-4 lg:grid-cols-2">
           <div class="space-y-2">
             <h3 class="text-sm font-semibold text-foreground">default: liczony, bez czasu, nieliczony (przygaszony)</h3>
             <ul class="space-y-2">
-              {sampleWorkouts.map((workout) => (
-                <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)} />
+              {sampleWorkouts.map((workout, index) => (
+                <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)}>
+                  <WorkoutActions slot="actions" workout={workout} confirming={index === 1} />
+                </WorkoutListItem>
               ))}
             </ul>
           </div>
           <div class="space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-sm font-semibold text-foreground">komunikaty po akcji (?notice=updated / deleted)</h3>
+              <WorkoutNotice message={workoutNoticeMessage("updated")} />
+              <WorkoutNotice message={workoutNoticeMessage("deleted")} />
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-semibold text-foreground">error akcji (?error=notFound)</h3>
+              <ServerError message={workoutErrorMessage("notFound")} />
+            </div>
             <div class="space-y-2">
               <h3 class="text-sm font-semibold text-foreground">empty</h3>
               <WorkoutsEmptyState />

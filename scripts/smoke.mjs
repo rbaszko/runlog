@@ -14,9 +14,21 @@ const otherEmail = `smoke-${runId}-b@example.com`;
 const password = "Smoke-Test-Passw0rd!";
 const jar = new Map();
 
-// Workout marker: a random 4-digit elevation (pl-PL renders 4 digits without a thousands separator).
-const elevationMarker = String(1000 + Math.floor(Math.random() * 9000));
-const renderedMarker = `${elevationMarker} m D+`;
+// Workout markers: random 4-digit elevations (pl-PL renders 4 digits without a thousands separator), from
+// disjoint ranges so they never collide: as added, after the owner's edit, and the second runner's attempted edit.
+function randomElevation(from) {
+  return String(from + Math.floor(Math.random() * 3000));
+}
+const elevationMarker = randomElevation(1000);
+const editedElevationMarker = randomElevation(4000);
+const intruderElevationMarker = randomElevation(7000);
+const rendered = (elevation) => `${elevation} m D+`;
+const renderedMarker = rendered(elevationMarker);
+const editedRenderedMarker = rendered(editedElevationMarker);
+const intruderRenderedMarker = rendered(intruderElevationMarker);
+
+// Id of the smoke workout, read from the list HTML after it is added (S-04: edit and delete need it).
+let workoutId = "";
 
 // "Today" in the app's zone (Europe/Warsaw), same as src/lib/dates.ts. The future date adds 2 days of margin.
 function warsawDate(offsetDays = 0) {
@@ -57,8 +69,21 @@ async function request(path, { method = "GET", form } = {}) {
   };
 }
 
-function workoutForm(workoutDate) {
-  return { workoutDate, distanceKm: "5,5", elevationGainM: elevationMarker, duration: "" };
+function workoutForm(workoutDate, elevationGainM = elevationMarker) {
+  return { workoutDate, distanceKm: "5,5", elevationGainM, duration: "" };
+}
+
+// The list links each workout to /workouts/<uuid>/edit („Edytuj”); the smoke runner has exactly one workout.
+const editHref = (id) => `href="/workouts/${id}/edit"`;
+async function readWorkoutId() {
+  const response = await request("/workouts");
+  workoutId = /href="\/workouts\/([0-9a-f-]{36})\/edit"/.exec(response.body)?.[1] ?? "";
+  return response;
+}
+
+function signInFresh(signInEmail) {
+  jar.clear();
+  return request("/api/auth/signin", { method: "POST", form: { email: signInEmail, password } });
 }
 
 // Target race markers: unique race names per run; the second save must replace the first (one race per runner).
@@ -136,6 +161,50 @@ const writeSteps = [
     { status: 302, location: "/workouts", exactLocation: true },
   ],
   ["workouts list shows the new workout", () => request("/workouts"), { status: 200, bodyIncludes: renderedMarker }],
+  // S-04: edycja i usuwanie po id treningu.
+  ["workouts list links to the edit page", readWorkoutId, { status: 200, bodyIncludes: "Edytuj trening z " }],
+  [
+    "edit page shows the workout",
+    () => request(`/workouts/${workoutId}/edit`),
+    { status: 200, bodyIncludes: `value="${elevationMarker}"` },
+  ],
+  ["edit page 404 for a malformed id", () => request("/workouts/not-a-uuid/edit"), { status: 404 }],
+  [
+    "edit workout saves and redirects",
+    () =>
+      request(`/api/workouts/${workoutId}`, {
+        method: "POST",
+        form: workoutForm(warsawDate(), editedElevationMarker),
+      }),
+    { status: 302, location: "/workouts?notice=updated", exactLocation: true },
+  ],
+  [
+    "workouts list shows the edited workout",
+    () => request("/workouts"),
+    { status: 200, bodyIncludes: editedRenderedMarker, bodyExcludes: renderedMarker },
+  ],
+  ["workouts list offers delete", () => request("/workouts"), { status: 200, bodyIncludes: "Usuń trening z " }],
+  [
+    "workouts list shows the updated notice",
+    () => request("/workouts?notice=updated"),
+    { status: 200, bodyIncludes: "Trening zapisany." },
+  ],
+  [
+    "workouts list ignores injected notice text",
+    () => request("/workouts?notice=Dowolny%20tekst"),
+    { status: 200, bodyExcludes: "Dowolny tekst" },
+  ],
+  [
+    "edit workout rejects a future date",
+    () => request(`/api/workouts/${workoutId}`, { method: "POST", form: workoutForm(warsawDate(2)) }),
+    // Expected as a function: the id is only known at run time.
+    () => ({ status: 302, location: `/workouts/${workoutId}/edit?error=dateInFuture`, exactLocation: true }),
+  ],
+  [
+    "edit workout rejects a malformed id",
+    () => request("/api/workouts/not-a-uuid", { method: "POST", form: workoutForm(warsawDate()) }),
+    { status: 302, location: "/workouts?error=notFound", exactLocation: true },
+  ],
   [
     "add workout rejects a future date",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate(2)) }),
@@ -201,12 +270,57 @@ const writeSteps = [
   [
     "second runner does not see first runner's workout",
     () => request("/workouts"),
-    { status: 200, bodyExcludes: renderedMarker },
+    { status: 200, bodyExcludes: editedRenderedMarker },
   ],
   [
     "second runner does not see first runner's target race",
     () => request("/target-race"),
     { status: 200, bodyExcludes: secondRaceName },
+  ],
+  // S-04: RLS — cudzy trening wygląda jak nieistniejący (0 wierszy → notFound), bez zmian w danych.
+  ["edit page 404 for other runner's workout", () => request(`/workouts/${workoutId}/edit`), { status: 404 }],
+  [
+    "second runner cannot edit first runner's workout",
+    () =>
+      request(`/api/workouts/${workoutId}`, {
+        method: "POST",
+        form: workoutForm(warsawDate(), intruderElevationMarker),
+      }),
+    { status: 302, location: "/workouts?error=notFound", exactLocation: true },
+  ],
+  [
+    "second runner cannot delete first runner's workout",
+    () => request(`/api/workouts/${workoutId}/delete`, { method: "POST" }),
+    { status: 302, location: "/workouts?error=notFound", exactLocation: true },
+  ],
+  [
+    "first runner signs in again",
+    () => signInFresh(email),
+    { status: 302, location: "/workouts", exactLocation: true },
+  ],
+  [
+    "first runner's workout unchanged",
+    () => request("/workouts"),
+    () => ({
+      status: 200,
+      bodyIncludes: editHref(workoutId),
+      bodyExcludes: intruderRenderedMarker,
+    }),
+  ],
+  [
+    "first runner's workout keeps the edited values",
+    () => request("/workouts"),
+    { status: 200, bodyIncludes: editedRenderedMarker },
+  ],
+  [
+    "delete workout removes it",
+    () => request(`/api/workouts/${workoutId}/delete`, { method: "POST" }),
+    { status: 302, location: "/workouts?notice=deleted", exactLocation: true },
+  ],
+  [
+    "workouts list no longer shows the deleted workout",
+    () => request("/workouts?notice=deleted"),
+    () => ({ status: 200, bodyIncludes: "Trening usunięty.", bodyExcludes: editHref(workoutId) }),
   ],
 ];
 
@@ -214,8 +328,10 @@ const steps = SMOKE_MODE === "readonly" ? readonlySteps : [...readonlySteps, ...
 console.log(`Smoke mode: ${SMOKE_MODE} (${steps.length} steps) against ${BASE_URL}\n`);
 
 let failed = 0;
-for (const [name, run, expected] of steps) {
+for (const [name, run, expectedOrFn] of steps) {
   const actual = await run();
+  // Steps that depend on run-time values (e.g. the workout id) give expectations as a function.
+  const expected = typeof expectedOrFn === "function" ? expectedOrFn() : expectedOrFn;
   const ok =
     actual.status === expected.status &&
     (expected.location === undefined ||

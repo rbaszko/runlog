@@ -13,6 +13,9 @@ export interface Workout {
 /** Dane potrzebne do dodania treningu; `user_id` nadaje baza (`auth.uid()`). */
 export type CreateWorkoutCommand = Omit<Workout, "id" | "createdAt">;
 
+/** Dane do zmiany treningu — te same pola i reguły co przy dodawaniu. */
+export type UpdateWorkoutCommand = CreateWorkoutCommand;
+
 /** Bieg docelowy biegacza (co najwyżej jeden na biegacza). */
 export interface TargetRace {
   id: string;

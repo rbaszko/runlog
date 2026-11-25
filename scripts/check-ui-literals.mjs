@@ -34,6 +34,10 @@ const GUARDED_FILES = [
   "src/pages/auth/confirm-email.astro",
   "src/components/auth/SignInForm.tsx",
   "src/components/auth/SignUpForm.tsx",
+  "src/pages/workouts/[id]/edit.astro",
+  "src/components/workouts/DeleteWorkoutButton.tsx",
+  "src/components/workouts/WorkoutActions.astro",
+  "src/components/workouts/WorkoutNotice.astro",
 ];
 
 const PALETTE =
