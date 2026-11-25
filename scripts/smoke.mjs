@@ -183,6 +183,17 @@ const writeSteps = [
     () => request("/workouts"),
     { status: 200, bodyIncludes: editedRenderedMarker, bodyExcludes: renderedMarker },
   ],
+  ["workouts list offers delete", () => request("/workouts"), { status: 200, bodyIncludes: "Usuń trening z " }],
+  [
+    "workouts list shows the updated notice",
+    () => request("/workouts?notice=updated"),
+    { status: 200, bodyIncludes: "Trening zapisany." },
+  ],
+  [
+    "workouts list ignores injected notice text",
+    () => request("/workouts?notice=Dowolny%20tekst"),
+    { status: 200, bodyExcludes: "Dowolny tekst" },
+  ],
   [
     "edit workout rejects a future date",
     () => request(`/api/workouts/${workoutId}`, { method: "POST", form: workoutForm(warsawDate(2)) }),
@@ -308,8 +319,8 @@ const writeSteps = [
   ],
   [
     "workouts list no longer shows the deleted workout",
-    () => request("/workouts"),
-    () => ({ status: 200, bodyExcludes: editHref(workoutId) }),
+    () => request("/workouts?notice=deleted"),
+    () => ({ status: 200, bodyIncludes: "Trening usunięty.", bodyExcludes: editHref(workoutId) }),
   ],
 ];
 

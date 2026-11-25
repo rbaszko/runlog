@@ -262,26 +262,26 @@ Migracja addytywna (expand): granty i polityki. Na produkcję `npx supabase db p
 
 #### Automated
 
-- [x] 2.1 `npm test` i `npm run build:gated` przechodzą
-- [x] 2.2 Lokalny pełny smoke przechodzi, w tym strona edycji i 404 dla cudzego treningu
+- [x] 2.1 `npm test` i `npm run build:gated` przechodzą — 5be0c43
+- [x] 2.2 Lokalny pełny smoke przechodzi, w tym strona edycji i 404 dla cudzego treningu — 5be0c43
 
 #### Manual
 
-- [x] 2.3 Edycja z listy zapisuje się, ocena na `/target-race` się zmienia
-- [x] 2.4 Strona edycji spójna z `/workouts/new` (desktop, 375 px)
+- [x] 2.3 Edycja z listy zapisuje się, ocena na `/target-race` się zmienia — 5be0c43
+- [x] 2.4 Strona edycji spójna z `/workouts/new` (desktop, 375 px) — 5be0c43
 
 ### Phase 3: Usuwanie i komunikaty
 
 #### Automated
 
-- [ ] 3.1 `npm test` przechodzi (`notices.test.ts`)
-- [ ] 3.2 `npm run lint:ui` zgłasza 26 pilnowanych plików
-- [ ] 3.3 `npm run build:gated` przechodzi
-- [ ] 3.4 Lokalny pełny smoke przechodzi, w tym komunikat po usunięciu
-- [ ] 3.5 Zrzuty zapisane w `context/changes/edit-delete-workouts/screenshots/`
+- [x] 3.1 `npm test` przechodzi (`notices.test.ts`)
+- [x] 3.2 `npm run lint:ui` zgłasza 26 pilnowanych plików
+- [x] 3.3 `npm run build:gated` przechodzi
+- [x] 3.4 Lokalny pełny smoke przechodzi, w tym komunikat po usunięciu
+- [x] 3.5 Zrzuty zapisane w `context/changes/edit-delete-workouts/screenshots/`
 
 #### Manual
 
-- [ ] 3.6 Usunięcie z potwierdzeniem, komunikat, ocena się zmienia
-- [ ] 3.7 „Anuluj” przywraca stan i fokus; obsługa z klawiatury
-- [ ] 3.8 `/workouts?notice=Dowolny%20tekst` nie pokazuje tekstu
+- [x] 3.6 Usunięcie z potwierdzeniem, komunikat, ocena się zmienia
+- [x] 3.7 „Anuluj” przywraca stan i fokus; obsługa z klawiatury
+- [x] 3.8 `/workouts?notice=Dowolny%20tekst` nie pokazuje tekstu

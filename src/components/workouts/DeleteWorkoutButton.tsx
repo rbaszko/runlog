@@ -1,0 +1,67 @@
+import { Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useConfirmStep } from "@/components/hooks/useConfirmStep";
+import { useSubmitPending } from "@/components/hooks/useSubmitPending";
+
+interface Props {
+  workoutId: string;
+  /** Data treningu do wyświetlenia (np. „23 lis 2026”) — rozróżnia przyciski dla czytników ekranu. */
+  dateLabel: string;
+  /** Tylko `/dev/ui`: start od kroku potwierdzenia (statyczny stan do zrzutów). */
+  initialConfirming?: boolean;
+}
+
+/**
+ * Usuwanie treningu w dwóch krokach w miejscu (S-04): „Usuń” → „Usunąć ten trening?” z potwierdzeniem i „Anuluj”.
+ * Bez JS przycisk „Usuń” nic nie robi — nie da się usunąć treningu przypadkiem.
+ */
+export default function DeleteWorkoutButton({ workoutId, dateLabel, initialConfirming = false }: Props) {
+  const { confirming, start, cancel, triggerRef, confirmRef } = useConfirmStep(initialConfirming);
+  const { pending, markPending } = useSubmitPending();
+
+  if (!confirming) {
+    return (
+      <Button
+        ref={triggerRef}
+        type="button"
+        variant="ghost"
+        size="sm"
+        onClick={start}
+        aria-label={`Usuń trening z ${dateLabel}`}
+      >
+        Usuń
+      </Button>
+    );
+  }
+
+  return (
+    <form
+      method="POST"
+      action={`/api/workouts/${workoutId}/delete`}
+      className="flex flex-wrap items-center gap-2"
+      onSubmit={(e) => {
+        if (pending) {
+          e.preventDefault();
+          return;
+        }
+        markPending();
+      }}
+    >
+      <span className="text-foreground text-sm">Usunąć ten trening?</span>
+      <Button
+        ref={confirmRef}
+        type="submit"
+        variant="destructive"
+        size="sm"
+        disabled={pending}
+        aria-label={`Usuń trening z ${dateLabel} na stałe`}
+      >
+        <Trash2 className="size-4" />
+        {pending ? "Usuwanie..." : "Usuń"}
+      </Button>
+      <Button type="button" variant="ghost" size="sm" onClick={cancel} disabled={pending}>
+        Anuluj
+      </Button>
+    </form>
+  );
+}
