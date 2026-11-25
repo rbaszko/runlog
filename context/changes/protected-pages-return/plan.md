@@ -281,26 +281,26 @@ Stare linki z `?error=<tekst>` (np. zakładki) pokażą komunikat ogólny zamias
 
 #### Automated
 
-- [x] 2.1 Wszystkie trasy `/api/auth/*` mają `prerender = false`
-- [x] 2.2 `npm test` przechodzi (`auth.test.ts`, `auth-errors.test.ts`)
-- [x] 2.3 Celowe zepsucie mapowania daje czerwony test (break-check)
-- [x] 2.4 `npm run build:gated` przechodzi
-- [x] 2.5 Lokalny pełny smoke przechodzi, w tym nowe kroki
+- [x] 2.1 Wszystkie trasy `/api/auth/*` mają `prerender = false` — 5911b78
+- [x] 2.2 `npm test` przechodzi (`auth.test.ts`, `auth-errors.test.ts`) — 5911b78
+- [x] 2.3 Celowe zepsucie mapowania daje czerwony test (break-check) — 5911b78
+- [x] 2.4 `npm run build:gated` przechodzi — 5911b78
+- [x] 2.5 Lokalny pełny smoke przechodzi, w tym nowe kroki — 5911b78
 
 #### Manual
 
-- [x] 2.6 `/auth/signin?error=Dowolny%20tekst` nie pokazuje tekstu; złe hasło pokazuje polski komunikat
+- [x] 2.6 `/auth/signin?error=Dowolny%20tekst` nie pokazuje tekstu; złe hasło pokazuje polski komunikat — 5911b78
 
 ### Phase 3: Kody błędów w formularzach
 
 #### Automated
 
-- [ ] 3.1 Trasy formularzy nie przekazują tekstu do `?error=`
-- [ ] 3.2 `npm test` przechodzi (mapowanie kodów formularzy)
-- [ ] 3.3 `npm run build:gated` przechodzi
-- [ ] 3.4 Lokalny pełny smoke przechodzi
-- [ ] 3.5 `CLAUDE.md` zawiera regułę o kodach `?error=` i `safeNextPath`
+- [x] 3.1 Trasy formularzy nie przekazują tekstu do `?error=`
+- [x] 3.2 `npm test` przechodzi (mapowanie kodów formularzy)
+- [x] 3.3 `npm run build:gated` przechodzi
+- [x] 3.4 Lokalny pełny smoke przechodzi
+- [x] 3.5 `CLAUDE.md` zawiera regułę o kodach `?error=` i `safeNextPath`
 
 #### Manual
 
-- [ ] 3.6 `/workouts/new?error=Dowolny%20tekst` nie pokazuje tekstu; data z przyszłości pokazuje polski komunikat
+- [x] 3.6 `/workouts/new?error=Dowolny%20tekst` nie pokazuje tekstu; data z przyszłości pokazuje polski komunikat

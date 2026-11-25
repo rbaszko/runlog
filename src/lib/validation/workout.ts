@@ -27,41 +27,88 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const DECIMAL_PATTERN = /^\d+(?:\.(\d+))?$/;
 const INTEGER_PATTERN = /^\d+$/;
 
-function fail(ctx: z.RefinementCtx, message: string): never {
-  ctx.addIssue({ code: "custom", message });
+/**
+ * Komunikaty walidacji pod stałymi kluczami. Formularz (wyspa React) pokazuje tekst z `message`;
+ * trasa API przekierowuje z kluczem w `?error=`, a strona tłumaczy go z powrotem przez tę mapę.
+ */
+export const WORKOUT_ERRORS = {
+  dateRequired: "Podaj datę treningu",
+  dateInvalid: "Podaj poprawną datę",
+  dateTooEarly: "Data nie może być wcześniejsza niż 1 stycznia 2000",
+  dateInFuture: "Data nie może być z przyszłości",
+  distanceRequired: "Podaj dystans",
+  distanceNotNumber: "Podaj dystans jako liczbę, np. 12,5",
+  distanceTooPrecise: "Dystans może mieć najwyżej 2 miejsca po przecinku",
+  distanceNotPositive: "Dystans musi być większy od 0",
+  distanceTooLarge: `Dystans nie może przekraczać ${MAX_DISTANCE_KM} km`,
+  elevationRequired: "Podaj przewyższenie (0, jeśli było płasko)",
+  elevationNotInteger: "Przewyższenie musi być liczbą całkowitą nie mniejszą niż 0",
+  elevationTooLarge: "Przewyższenie nie może przekraczać 30 000 m",
+  durationInvalid: "Podaj czas w formacie h:mm:ss lub mm:ss",
+  durationNotPositive: "Czas musi być dłuższy niż 0",
+  durationTooLong: "Czas musi być krótszy niż 100 h",
+  invalidForm: "Niepoprawne dane formularza.",
+  saveFailed: "Nie udało się zapisać treningu. Spróbuj ponownie.",
+} as const;
+
+export type WorkoutErrorCode = keyof typeof WORKOUT_ERRORS;
+
+function fail(ctx: z.RefinementCtx, code: WorkoutErrorCode): never {
+  ctx.addIssue({ code: "custom", message: WORKOUT_ERRORS[code], params: { code } });
   return z.NEVER;
+}
+
+function isErrorCode(code: unknown): code is WorkoutErrorCode {
+  return typeof code === "string" && Object.hasOwn(WORKOUT_ERRORS, code);
+}
+
+/** Klucz pierwszego błędu walidacji do `?error=`; brak klucza → `invalidForm`. */
+export function workoutErrorCode(issues: readonly object[]): WorkoutErrorCode {
+  // Tylko własne błędy (fail) niosą klucz w params; inne typy błędów zod → invalidForm.
+  const first = issues[0] as { params?: Record<string, unknown> } | undefined;
+  const code = first?.params?.code;
+  return isErrorCode(code) ? code : "invalidForm";
+}
+
+/**
+ * Tekst dla klucza z `?error=`: `null` (brak parametru) → brak komunikatu; nieznany klucz albo dowolny tekst
+ * z adresu → komunikat ogólny. Tekst z adresu nigdy nie trafia na stronę.
+ */
+export function workoutErrorMessage(code: string | null): string | null {
+  if (code === null || code === "") return null;
+  return isErrorCode(code) ? WORKOUT_ERRORS[code] : WORKOUT_ERRORS.saveFailed;
 }
 
 function workoutDateField(today: string) {
   return z.string().transform((raw, ctx) => {
     const value = raw.trim();
-    if (!value) return fail(ctx, "Podaj datę treningu");
+    if (!value) return fail(ctx, "dateRequired");
     // addDays(d, 0) normalizuje datę — dla nieistniejącego dnia (np. 2026-02-30) wynik się różni.
-    if (!DATE_PATTERN.test(value) || addDays(value, 0) !== value) return fail(ctx, "Podaj poprawną datę");
-    if (value < MIN_WORKOUT_DATE) return fail(ctx, "Data nie może być wcześniejsza niż 1 stycznia 2000");
-    if (value > today) return fail(ctx, "Data nie może być z przyszłości");
+    if (!DATE_PATTERN.test(value) || addDays(value, 0) !== value) return fail(ctx, "dateInvalid");
+    if (value < MIN_WORKOUT_DATE) return fail(ctx, "dateTooEarly");
+    if (value > today) return fail(ctx, "dateInFuture");
     return value;
   });
 }
 
 const distanceKmField = z.string().transform((raw, ctx) => {
   const value = raw.trim().replace(",", ".");
-  if (!value) return fail(ctx, "Podaj dystans");
+  if (!value) return fail(ctx, "distanceRequired");
   const match = DECIMAL_PATTERN.exec(value);
-  if (!match) return fail(ctx, "Podaj dystans jako liczbę, np. 12,5");
-  if (match[1] && match[1].length > 2) return fail(ctx, "Dystans może mieć najwyżej 2 miejsca po przecinku");
+  if (!match) return fail(ctx, "distanceNotNumber");
+  if (match[1] && match[1].length > 2) return fail(ctx, "distanceTooPrecise");
   const km = Number(value);
-  if (km <= 0) return fail(ctx, "Dystans musi być większy od 0");
-  if (km > MAX_DISTANCE_KM) return fail(ctx, `Dystans nie może przekraczać ${MAX_DISTANCE_KM} km`);
+  if (km <= 0) return fail(ctx, "distanceNotPositive");
+  if (km > MAX_DISTANCE_KM) return fail(ctx, "distanceTooLarge");
   return km;
 });
 
 const elevationGainMField = z.string().transform((raw, ctx) => {
   const value = raw.trim();
-  if (!value) return fail(ctx, "Podaj przewyższenie (0, jeśli było płasko)");
-  if (!INTEGER_PATTERN.test(value)) return fail(ctx, "Przewyższenie musi być liczbą całkowitą nie mniejszą niż 0");
+  if (!value) return fail(ctx, "elevationRequired");
+  if (!INTEGER_PATTERN.test(value)) return fail(ctx, "elevationNotInteger");
   const meters = Number(value);
-  if (meters > MAX_ELEVATION_GAIN_M) return fail(ctx, "Przewyższenie nie może przekraczać 30 000 m");
+  if (meters > MAX_ELEVATION_GAIN_M) return fail(ctx, "elevationTooLarge");
   return meters;
 });
 
@@ -69,9 +116,9 @@ const durationField = z.string().transform((raw, ctx) => {
   const value = raw.trim();
   if (!value) return null;
   const seconds = parseDuration(value);
-  if (seconds === null) return fail(ctx, "Podaj czas w formacie h:mm:ss lub mm:ss");
-  if (seconds <= 0) return fail(ctx, "Czas musi być dłuższy niż 0");
-  if (seconds >= MAX_DURATION_SECONDS) return fail(ctx, "Czas musi być krótszy niż 100 h");
+  if (seconds === null) return fail(ctx, "durationInvalid");
+  if (seconds <= 0) return fail(ctx, "durationNotPositive");
+  if (seconds >= MAX_DURATION_SECONDS) return fail(ctx, "durationTooLong");
   return seconds;
 });
 

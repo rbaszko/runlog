@@ -139,7 +139,7 @@ const writeSteps = [
   [
     "add workout rejects a future date",
     () => request("/api/workouts", { method: "POST", form: workoutForm(warsawDate(2)) }),
-    { status: 302, location: "/workouts/new?error=" },
+    { status: 302, location: "/workouts/new?error=dateInFuture", exactLocation: true },
   ],
   [
     "target race shows empty state before first save",
@@ -177,7 +177,7 @@ const writeSteps = [
   [
     "set target race rejects a past date",
     () => request("/api/target-race", { method: "POST", form: targetRaceForm(firstRaceName, warsawDate(-2)) }),
-    { status: 302, location: "/target-race/edit?error=" },
+    { status: 302, location: "/target-race/edit?error=raceDateInPast", exactLocation: true },
   ],
   [
     "signout clears session",

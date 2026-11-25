@@ -1,4 +1,5 @@
 ---
+import { targetRaceErrorMessage } from "@/lib/validation/target-race";
 import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import TargetRaceForm from "@/components/target-race/TargetRaceForm";
@@ -13,7 +14,8 @@ import type { TargetRace } from "@/types";
 // „Dziś” liczone na serwerze w Europe/Warsaw — przeglądarka biegacza może być w innej strefie.
 const today = todayInAppZone();
 const { user } = Astro.locals;
-const error = Astro.url.searchParams.get("error");
+// ?error= to klucz komunikatu; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
+const error = targetRaceErrorMessage(Astro.url.searchParams.get("error"));
 
 // Bez udanego odczytu nie pokazujemy formularza: zapis (upsert) zastąpiłby bieg, którego biegacz nie widział.
 const LOAD_FAILED = "Nie udało się wczytać aktualnego biegu docelowego. Spróbuj ponownie później.";
