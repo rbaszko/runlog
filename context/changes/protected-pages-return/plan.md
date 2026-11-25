@@ -267,29 +267,29 @@ Stare linki z `?error=<tekst>` (np. zakładki) pokażą komunikat ogólny zamias
 
 #### Automated
 
-- [x] 1.1 `npm test` przechodzi; `routes.test.ts` obejmuje przypadki ataku i poprawne
-- [x] 1.2 Celowe zepsucie `safeNextPath` daje czerwony test (break-check)
-- [x] 1.3 `npm run build:gated` przechodzi
-- [x] 1.4 Lokalny pełny smoke przechodzi, w tym 4 nowe kroki
+- [x] 1.1 `npm test` przechodzi; `routes.test.ts` obejmuje przypadki ataku i poprawne — b6d22e6
+- [x] 1.2 Celowe zepsucie `safeNextPath` daje czerwony test (break-check) — b6d22e6
+- [x] 1.3 `npm run build:gated` przechodzi — b6d22e6
+- [x] 1.4 Lokalny pełny smoke przechodzi, w tym 4 nowe kroki — b6d22e6
 
 #### Manual
 
-- [x] 1.5 Wylogowany: `/target-race/edit` → logowanie → powrót na `/target-race/edit`
-- [x] 1.6 `next` przechodzi przez rejestrację i potwierdzenie
+- [x] 1.5 Wylogowany: `/target-race/edit` → logowanie → powrót na `/target-race/edit` — b6d22e6
+- [x] 1.6 `next` przechodzi przez rejestrację i potwierdzenie — b6d22e6
 
 ### Phase 2: Trasy auth zgodne z regułami
 
 #### Automated
 
-- [ ] 2.1 Wszystkie trasy `/api/auth/*` mają `prerender = false`
-- [ ] 2.2 `npm test` przechodzi (`auth.test.ts`, `auth-errors.test.ts`)
-- [ ] 2.3 Celowe zepsucie mapowania daje czerwony test (break-check)
-- [ ] 2.4 `npm run build:gated` przechodzi
-- [ ] 2.5 Lokalny pełny smoke przechodzi, w tym nowe kroki
+- [x] 2.1 Wszystkie trasy `/api/auth/*` mają `prerender = false`
+- [x] 2.2 `npm test` przechodzi (`auth.test.ts`, `auth-errors.test.ts`)
+- [x] 2.3 Celowe zepsucie mapowania daje czerwony test (break-check)
+- [x] 2.4 `npm run build:gated` przechodzi
+- [x] 2.5 Lokalny pełny smoke przechodzi, w tym nowe kroki
 
 #### Manual
 
-- [ ] 2.6 `/auth/signin?error=Dowolny%20tekst` nie pokazuje tekstu; złe hasło pokazuje polski komunikat
+- [x] 2.6 `/auth/signin?error=Dowolny%20tekst` nie pokazuje tekstu; złe hasło pokazuje polski komunikat
 
 ### Phase 3: Kody błędów w formularzach
 

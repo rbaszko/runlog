@@ -77,6 +77,12 @@ const readonlySteps = [
   ["signin page renders in Polish", () => request("/auth/signin"), { status: 200, bodyIncludes: "Nie masz konta?" }],
   ["workouts redirects anonymous user", () => request("/workouts"), { status: 302, location: "/auth/signin" }],
   ["target race redirects anonymous user", () => request("/target-race"), { status: 302, location: "/auth/signin" }],
+  // S-05 (F1 z ui-auth): tekst z ?error= nie trafia na stronę — link nie podmieni treści komunikatu.
+  [
+    "signin page ignores injected error text",
+    () => request("/auth/signin?error=Twoje%20konto%20zablokowane"),
+    { status: 200, bodyExcludes: "Twoje konto zablokowane" },
+  ],
   // S-05: przekierowanie na logowanie pamięta, dokąd biegacz chciał wejść.
   [
     "protected subpage keeps return path",
@@ -91,10 +97,16 @@ const writeSteps = [
     () => request("/api/auth/signup", { method: "POST", form: { email, password } }),
     { status: 302, location: "/auth/confirm-email" },
   ],
+  // S-05: wejście tras auth walidowane zodem; ?error= niesie kod, nie tekst.
+  [
+    "signin rejects malformed input",
+    () => request("/api/auth/signin", { method: "POST", form: { email: "", password: "x" } }),
+    { status: 302, location: "/auth/signin?error=invalid_input", exactLocation: true },
+  ],
   [
     "signin rejects wrong password",
     () => request("/api/auth/signin", { method: "POST", form: { email, password: "wrong" } }),
-    { status: 302, location: "/auth/signin?error=" },
+    { status: 302, location: "/auth/signin?error=invalid_credentials", exactLocation: true },
   ],
   [
     "signin accepts correct password",

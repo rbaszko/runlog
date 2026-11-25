@@ -7,7 +7,7 @@ import { ServerError } from "@/components/auth/ServerError";
 import { useSubmitPending } from "@/components/hooks/useSubmitPending";
 import { focusFirstInvalidField } from "@/lib/form";
 
-const MIN_PASSWORD_LENGTH = 6;
+import { MIN_PASSWORD_LENGTH } from "@/lib/validation/auth";
 
 /** Polska odmiana: 1 znak, 2–4 znaki (poza 12–14), reszta znaków. */
 function pluralZnak(n: number): string {

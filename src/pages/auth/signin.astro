@@ -1,9 +1,11 @@
 ---
 import AuthLayout from "@/layouts/AuthLayout.astro";
 import SignInForm from "@/components/auth/SignInForm";
+import { authErrorMessageForCode } from "@/lib/auth-errors";
 import { safeNextPath, withNext } from "@/lib/routes";
 
-const error = Astro.url.searchParams.get("error");
+// ?error= to kod; tekst tylko z białej listy (dowolny tekst z adresu nigdy nie trafia na stronę).
+const error = authErrorMessageForCode(Astro.url.searchParams.get("error"), "signin");
 // Cel powrotu po zalogowaniu (S-05); tylko zwalidowana ścieżka trafia do formularza i linków.
 const next = safeNextPath(Astro.url.searchParams.get("next"));
 ---
