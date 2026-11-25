@@ -25,6 +25,15 @@ export function clampPage(page: number, count: number): number {
 }
 
 /**
+ * Dokleja numer strony listy do adresu akcji lub strony edycji (`?page=N` albo `&page=N`), żeby po akcji wrócić
+ * na tę samą stronę. Strona 1 nie dostaje parametru.
+ */
+export function withPage(path: string, page: number): string {
+  if (page <= 1) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}page=${String(page)}`;
+}
+
+/**
  * Adres listy treningów na danej stronie, z opcjonalnym kluczem `notice` / `error` (z białej listy, nie tekstem).
  * Strona 1 nie dostaje parametru `page`, więc adresy pierwszej strony są takie jak przed paginacją.
  */

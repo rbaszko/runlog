@@ -1,26 +1,35 @@
 ---
 import DeleteWorkoutButton from "@/components/workouts/DeleteWorkoutButton";
 import { formatWorkoutDate } from "@/lib/format";
+import { withPage } from "@/lib/pagination";
 import type { Workout } from "@/types";
 
 interface Props {
   workout: Workout;
+  /** Strona listy, na którą wracają edycja i usunięcie (domyślnie 1). */
+  page?: number;
   /** Tylko `/dev/ui`: pokazuje od razu krok potwierdzenia usunięcia. */
   confirming?: boolean;
 }
 
-const { workout, confirming = false } = Astro.props;
+const { workout, page = 1, confirming = false } = Astro.props;
 const dateLabel = formatWorkoutDate(workout.workoutDate);
 ---
 
 <!-- Akcje pozycji listy treningów (S-04), do slotu `actions` w WorkoutListItem. -->
 <div class="flex flex-wrap items-center gap-2">
   <a
-    href={`/workouts/${workout.id}/edit`}
+    href={withPage(`/workouts/${workout.id}/edit`, page)}
     class="rounded-sm px-1 text-sm text-link outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     aria-label={`Edytuj trening z ${dateLabel}`}
   >
     Edytuj
   </a>
-  <DeleteWorkoutButton workoutId={workout.id} dateLabel={dateLabel} initialConfirming={confirming} client:load />
+  <DeleteWorkoutButton
+    workoutId={workout.id}
+    dateLabel={dateLabel}
+    page={page}
+    initialConfirming={confirming}
+    client:load
+  />
 </div>

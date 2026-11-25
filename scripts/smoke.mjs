@@ -195,6 +195,16 @@ const writeSteps = [
     { status: 302, location: "/workouts?notice=updated", exactLocation: true },
   ],
   [
+    // Paginacja: edycja ze strony 2 wraca na stronę 2 (lista przytnie numer przy jednym treningu).
+    "edit workout returns to the list page it came from",
+    () =>
+      request(`/api/workouts/${workoutId}?page=2`, {
+        method: "POST",
+        form: workoutForm(warsawDate(), editedElevationMarker),
+      }),
+    { status: 302, location: "/workouts?page=2&notice=updated", exactLocation: true },
+  ],
+  [
     "workouts list shows the edited workout",
     () => request("/workouts"),
     { status: 200, bodyIncludes: editedRenderedMarker, bodyExcludes: renderedMarker },
@@ -330,7 +340,8 @@ const writeSteps = [
   ],
   [
     "delete workout removes it",
-    () => request(`/api/workouts/${workoutId}/delete`, { method: "POST" }),
+    // Zły ?page= → strona 1: przekierowanie bez parametru page, nigdy z surowym tekstem z adresu.
+    () => request(`/api/workouts/${workoutId}/delete?page=abc`, { method: "POST" }),
     { status: 302, location: "/workouts?notice=deleted", exactLocation: true },
   ],
   [

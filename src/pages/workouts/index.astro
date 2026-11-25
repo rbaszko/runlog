@@ -74,7 +74,7 @@ if (!supabase || !user) {
         <ul class="space-y-2">
           {workouts.map((workout) => (
             <WorkoutListItem workout={workout} counted={isCountedTowardScore(workout.workoutDate, today)}>
-              <WorkoutActions slot="actions" workout={workout} />
+              <WorkoutActions slot="actions" workout={workout} page={page} />
             </WorkoutListItem>
           ))}
         </ul>

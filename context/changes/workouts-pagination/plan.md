@@ -232,28 +232,28 @@ Brak — bez zmian w bazie.
 
 #### Automated
 
-- [x] 1.1 `npm test` przechodzi (w tym `pagination.test.ts`)
-- [x] 1.2 `npm run lint:ui` przechodzi z `WorkoutsPagination.astro` w `GUARDED_FILES`
-- [x] 1.3 `npm run build:gated` przechodzi
-- [x] 1.4 Lokalny pełny smoke przechodzi, w tym `?page=abc` i `?page=99`
+- [x] 1.1 `npm test` przechodzi (w tym `pagination.test.ts`) — 000373b
+- [x] 1.2 `npm run lint:ui` przechodzi z `WorkoutsPagination.astro` w `GUARDED_FILES` — 000373b
+- [x] 1.3 `npm run build:gated` przechodzi — 000373b
+- [x] 1.4 Lokalny pełny smoke przechodzi, w tym `?page=abc` i `?page=99` — 000373b
 
 #### Manual
 
-- [x] 1.5 Przy 9 treningach strony i krańce nawigacji się zgadzają
-- [x] 1.6 `?page=abc` → strona 1, `?page=99` → ostatnia; oznaczenie i ocena bez zmian
+- [x] 1.5 Przy 9 treningach strony i krańce nawigacji się zgadzają — 000373b
+- [x] 1.6 `?page=abc` → strona 1, `?page=99` → ostatnia; oznaczenie i ocena bez zmian — 000373b
 
 ### Phase 2: Powrót na tę samą stronę i `/dev/ui`
 
 #### Automated
 
-- [ ] 2.1 `npm test` przechodzi
-- [ ] 2.2 `npm run lint:ui` przechodzi
-- [ ] 2.3 `npm run build:gated` przechodzi
-- [ ] 2.4 Lokalny pełny smoke przechodzi, w tym powrót na `?page=2` po edycji i strona 1 po usunięciu z `?page=abc`
-- [ ] 2.5 Zrzuty `/dev/ui` i `/workouts` (desktop, 375 px) zapisane w `context/changes/workouts-pagination/screenshots/`
+- [x] 2.1 `npm test` przechodzi
+- [x] 2.2 `npm run lint:ui` przechodzi
+- [x] 2.3 `npm run build:gated` przechodzi
+- [x] 2.4 Lokalny pełny smoke przechodzi, w tym powrót na `?page=2` po edycji i strona 1 po usunięciu z `?page=abc`
+- [x] 2.5 Zrzuty `/dev/ui` i `/workouts` (desktop, 375 px) zapisane w `context/changes/workouts-pagination/screenshots/`
 
 #### Manual
 
-- [ ] 2.6 Edycja ze strony 2 (zapis, Anuluj, błąd walidacji) wraca na stronę 2
-- [ ] 2.7 Usunięcie jedynego treningu z ostatniej strony pokazuje nową ostatnią stronę z komunikatem
-- [ ] 2.8 Nawigacja z klawiatury i czytelność na 375 px
+- [x] 2.6 Edycja ze strony 2 (zapis, Anuluj, błąd walidacji) wraca na stronę 2
+- [x] 2.7 Usunięcie jedynego treningu z ostatniej strony pokazuje nową ostatnią stronę z komunikatem
+- [x] 2.8 Nawigacja z klawiatury i czytelność na 375 px

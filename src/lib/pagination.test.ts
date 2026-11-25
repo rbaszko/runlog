@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WORKOUTS_PAGE_SIZE, clampPage, pageCount, parsePageParam, workoutsListPath } from "@/lib/pagination";
+import { WORKOUTS_PAGE_SIZE, clampPage, pageCount, parsePageParam, withPage, workoutsListPath } from "@/lib/pagination";
 
 describe("parsePageParam — numer strony tylko z poprawnego zapisu", () => {
   it.each([
@@ -61,6 +61,17 @@ describe("clampPage — numer strony w zakresie", () => {
 
   it("pusta lista (0 stron) → 1", () => {
     expect(clampPage(4, 0)).toBe(1);
+  });
+});
+
+describe("withPage — numer strony w adresie akcji", () => {
+  it("strona 1 bez parametru", () => {
+    expect(withPage("/api/workouts/abc", 1)).toBe("/api/workouts/abc");
+  });
+
+  it("strona > 1 jako pierwszy albo kolejny parametr", () => {
+    expect(withPage("/api/workouts/abc/delete", 3)).toBe("/api/workouts/abc/delete?page=3");
+    expect(withPage("/workouts/abc/edit?error=dateInFuture", 2)).toBe("/workouts/abc/edit?error=dateInFuture&page=2");
   });
 });
 
