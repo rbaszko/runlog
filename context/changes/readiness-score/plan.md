@@ -335,27 +335,27 @@ Nie dotyczy (brak zmian w bazie).
 
 #### Automated
 
-- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 23 pilnowane pliki
-- [x] 3.2 `npm run build:gated` przechodzi
-- [x] 3.3 Lokalny pełny smoke przechodzi
+- [x] 3.1 `npm run lint:ui` kończy się kodem 0 i zgłasza 23 pilnowane pliki — ccaa9dd
+- [x] 3.2 `npm run build:gated` przechodzi — ccaa9dd
+- [x] 3.3 Lokalny pełny smoke przechodzi — ccaa9dd
 
 #### Manual
 
-- [x] 3.4 `/target-race` i `/target-race/edit` spójne z `/workouts`, desktop i 375 px
+- [x] 3.4 `/target-race` i `/target-race/edit` spójne z `/workouts`, desktop i 375 px — ccaa9dd
 
 ### Phase 4: Ocena na stronie i stany
 
 #### Automated
 
-- [ ] 4.1 `npm test` i `npm run build:gated` przechodzą
-- [ ] 4.2 `npm run lint:ui` zgłasza 24 pilnowane pliki
-- [ ] 4.3 Lokalny pełny smoke przechodzi, w tym „target race shows readiness section”
-- [ ] 4.4 `CLAUDE.md` zawiera regułę o `src/lib/readiness.ts` i `npm test`
-- [ ] 4.5 Zrzuty zapisane w `context/changes/readiness-score/screenshots/`
+- [x] 4.1 `npm test` i `npm run build:gated` przechodzą
+- [x] 4.2 `npm run lint:ui` zgłasza 24 pilnowane pliki
+- [x] 4.3 Lokalny pełny smoke przechodzi, w tym „target race shows readiness section”
+- [x] 4.4 `CLAUDE.md` zawiera regułę o `src/lib/readiness.ts` i `npm test`
+- [x] 4.5 Zrzuty zapisane w `context/changes/readiness-score/screenshots/`
 
 #### Manual
 
-- [ ] 4.6 Dane przykładu referencyjnego pokazują 85 i „Gotowy”, 4 braki
-- [ ] 4.7 Po dodaniu treningu ocena się zmienia
-- [ ] 4.8 Ocena pojawia się bez zauważalnego opóźnienia (< 1 s)
-- [ ] 4.9 Zrzuty i reguła przejrzane
+- [x] 4.6 Dane przykładu referencyjnego pokazują 85 i „Gotowy”, 4 braki
+- [x] 4.7 Po dodaniu treningu ocena się zmienia
+- [x] 4.8 Ocena pojawia się bez zauważalnego opóźnienia (< 1 s)
+- [x] 4.9 Zrzuty i reguła przejrzane

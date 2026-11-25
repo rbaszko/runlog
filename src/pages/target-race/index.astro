@@ -7,23 +7,42 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase";
 import { getTargetRace } from "@/lib/services/target-race";
+import { listWorkouts } from "@/lib/services/workouts";
+import { computeReadiness } from "@/lib/readiness";
+import ReadinessCard from "@/components/target-race/ReadinessCard.astro";
 import { daysBetween, todayInAppZone } from "@/lib/dates";
 import { formatDaysUntil, formatDistance, formatElevation, formatWorkoutDate } from "@/lib/format";
-import type { TargetRace } from "@/types";
+import type { Readiness, TargetRace } from "@/types";
 
 const { user } = Astro.locals;
 const today = todayInAppZone();
 
 let race: TargetRace | null = null;
 let loadError: string | null = null;
+let readiness: Readiness | null = null;
+let readinessError: string | null = null;
 
 const supabase = createClient(Astro.request.headers, Astro.cookies);
 if (!supabase || !user) {
   loadError = "Nie udało się wczytać biegu docelowego. Spróbuj ponownie później.";
 } else {
-  try {
-    race = await getTargetRace(supabase, user.id);
-  } catch (error) {
+  // Bieg i treningi równolegle; błąd treningów nie ukrywa biegu, tylko ocenę.
+  const [raceResult, workoutsResult] = await Promise.allSettled([
+    getTargetRace(supabase, user.id),
+    listWorkouts(supabase, user.id),
+  ]);
+  if (raceResult.status === "fulfilled") {
+    race = raceResult.value;
+    if (workoutsResult.status === "fulfilled") {
+      readiness = computeReadiness(workoutsResult.value, race, today);
+    } else {
+      // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
+      console.error(workoutsResult.reason);
+      readinessError =
+        "Nie udało się wczytać treningów, więc nie możemy pokazać oceny gotowości. Spróbuj ponownie później.";
+    }
+  } else {
+    const error: unknown = raceResult.reason;
     // eslint-disable-next-line no-console -- szczegóły trafiają do logów Workers, biegacz widzi ogólny komunikat
     console.error(error);
     loadError = "Nie udało się wczytać biegu docelowego. Spróbuj ponownie później.";
@@ -45,7 +64,8 @@ const daysUntil = race ? formatDaysUntil(daysBetween(today, race.raceDate)) : nu
       ) : !race ? (
         <Card className="backdrop-blur-xl">
           <CardContent className="text-center">
-            <p class="mb-4 text-muted-foreground">Nie masz jeszcze biegu docelowego.</p>
+            <p class="mb-1 text-muted-foreground">Nie masz jeszcze biegu docelowego.</p>
+            <p class="mb-4 text-sm text-muted-foreground">Po wpisaniu biegu zobaczysz tu ocenę gotowości.</p>
             <a href="/target-race/edit" class:list={buttonVariants()}>
               Wpisz bieg docelowy
             </a>
@@ -84,6 +104,15 @@ const daysUntil = race ? formatDaysUntil(daysBetween(today, race.raceDate)) : nu
             </a>
           </CardContent>
         </Card>
+      )}
+
+      {race && readinessError && (
+        <div class="mt-4">
+          <ServerError message={readinessError} />
+        </div>
+      )}
+      {race && readiness && readiness.kind !== "no-race" && (
+        <ReadinessCard readiness={readiness} raceName={race.name} />
       )}
     </main>
   </div>

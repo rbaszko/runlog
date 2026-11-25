@@ -15,6 +15,7 @@ This file provides guidance to AI Agent when working with code in this repositor
 - `npm run dev` — start dev server (Cloudflare workerd runtime)
 - `npm run build` — production build (SSR via `@astrojs/cloudflare`)
 - `npm run preview` — preview production build
+- `npm test` — vitest unit tests (`src/**/*.test.ts`, pure modules in `src/lib/` only); part of `build:gated`
 - `npm run lint` — ESLint with type-checked rules
 - `npm run lint:fix` — auto-fix lint issues
 - `npm run format` — Prettier (includes prettier-plugin-astro + prettier-plugin-tailwindcss)
@@ -68,6 +69,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs lint + build on every 
 - **Status**: positive state uses the `--success` role via `<Badge variant="success">` (`src/components/ui/badge.tsx`); do not add another green.
 - **Astro + React components**: in `.astro` files a link styled as a button is `<a class:list={buttonVariants()}>` (the Astro ESLint rule rewrites `class={...}` to `class:list`), not `<Button asChild>` (Astro passes children as static HTML, Radix `Slot` needs a React element). React components that take JSX props (e.g. `icon={<Plus />}`) cannot be used directly from `.astro`; wrap them in a `.tsx` component (see `src/components/dev/KitchenSink.tsx`).
 - **Language**: all UI text is Polish (`<html lang="pl">`) — headings, labels, placeholders, validation, pending texts, `<title>`. Auth pages (`/auth/*`) use `src/layouts/AuthLayout.astro` (logo link to `/`, `Card`, `icon`/`footer` slots). Supabase auth errors reach the user only through `authErrorMessage` (`src/lib/auth-errors.ts`, maps `error.code`); never put `error.message` into `?error=`.
+- **Readiness score**: the rule lives only in `src/lib/readiness.ts` (`computeReadiness(workouts, race, today)`, pure, no Supabase); pages load data and render `src/components/target-race/ReadinessCard.astro`. Week = 7-day block back from today (`scoringWeekIndex` in `src/lib/dates.ts`). Any change to the rule keeps `npm test` green, including the PRD reference example (= 85, „Gotowy”). Warning state uses the `--warning` role (`<Badge variant="warning">`, `bg-warning/20`), not an amber palette.
 - **Forms with native POST**: loading state comes from `useSubmitPending` (`src/components/hooks/`), passed to `SubmitButton` as `pending`. Do not use `useFormStatus` — it only tracks function actions.
 - **Kitchen sink**: `/dev/ui` (dev only, 404 in production) shows the workout form in all 7 states (default, hover, focus-visible, disabled, error, empty, loading) and the workouts list (`WorkoutListItem`, `WorkoutsEmptyState`, load error) on sample data. Screenshot it at desktop and 375px after visual changes.
 
