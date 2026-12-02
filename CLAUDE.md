@@ -76,6 +76,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs lint + build on every 
 - **Forms with native POST**: loading state comes from `useSubmitPending` (`src/components/hooks/`), passed to `SubmitButton` as `pending`. Do not use `useFormStatus` — it only tracks function actions.
 - **Kitchen sink**: `/dev/ui` (dev only, 404 in production) shows the workout form in all 7 states (default, hover, focus-visible, disabled, error, empty, loading) and the workouts list (`WorkoutListItem` with `WorkoutActions` incl. the delete confirm step, `WorkoutsEmptyState`, load error, `?notice=` messages, `notFound` error) and account deletion (`DeleteAccountForm`: empty/locked, matching e-mail, `emailMismatch`, loading; `accountDeleted` notice) on sample data. Screenshot it at desktop and 375px after visual changes.
 
+<!-- prettier-ignore-start -->
 <!-- BEGIN @przeprogramowani/10x-cli -->
 
 ## 10xDevs AI Toolkit - Module 3, Lesson 3 (10xDevs 4.0 Hooks)
@@ -88,11 +89,11 @@ test-plan.md "Quality Gates" -> pick the moment per gate -> /10x-configure-hook 
 
 ### Task Router - Where to start
 
-| Skill                                                            | Use it when                                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/10x-configure-hook`                                            | Turning the gates from `context/foundation/test-plan.md` into agent hooks, fixing hooks that fire but the agent never reacts to, or auditing an existing hook config. It detects the harness from the repo and carries dated per-harness references. |
-| `/10x-test-plan --status`                                        | Read the current gates and rollout state. Changing which gates exist belongs to Lesson 1, not here.                                                                                                                                                  |
-| `/10x-new` -> `/10x-research` -> `/10x-plan` -> `/10x-implement` | A hook surfaced a failure the agent cannot fix with a trivial correction (wrong business logic, flaky integration). Open a change instead of looping the hook.                                                                                       |
+| Skill | Use it when |
+| --- | --- |
+| `/10x-configure-hook` | Turning the gates from `context/foundation/test-plan.md` into agent hooks, fixing hooks that fire but the agent never reacts to, or auditing an existing hook config. It detects the harness from the repo and carries dated per-harness references. |
+| `/10x-test-plan --status` | Read the current gates and rollout state. Changing which gates exist belongs to Lesson 1, not here. |
+| `/10x-new` -> `/10x-research` -> `/10x-plan` -> `/10x-implement` | A hook surfaced a failure the agent cannot fix with a trivial correction (wrong business logic, flaky integration). Open a change instead of looping the hook. |
 
 ### Hook lifecycle
 
@@ -107,13 +108,13 @@ A hook that runs but sends its message down the wrong channel is the most common
 
 The slower the check, the rarer the moment:
 
-| Moment                               | Typical checks                                                          | Reaches the agent?               |
-| ------------------------------------ | ----------------------------------------------------------------------- | -------------------------------- |
-| Per edit                             | Lint/format of **the edited file only**; related tests if they are fast | Yes, mid-work                    |
-| End of turn (Stop or its equivalent) | Lint + tests for every file changed this turn, whole-project typecheck  | Yes, before the agent hands back |
-| Pre-commit (git)                     | Lint + tests on staged files; catches edits made without the agent      | No — blocks the commit           |
-| Pre-push (git)                       | Heavier suites, e2e that run locally                                    | No — blocks the push             |
-| CI                                   | Integration, shared state, infrastructure you do not have locally       | No — PR feedback                 |
+| Moment | Typical checks | Reaches the agent? |
+| --- | --- | --- |
+| Per edit | Lint/format of **the edited file only**; related tests if they are fast | Yes, mid-work |
+| End of turn (Stop or its equivalent) | Lint + tests for every file changed this turn, whole-project typecheck | Yes, before the agent hands back |
+| Pre-commit (git) | Lint + tests on staged files; catches edits made without the agent | No — blocks the commit |
+| Pre-push (git) | Heavier suites, e2e that run locally | No — blocks the push |
+| CI | Integration, shared state, infrastructure you do not have locally | No — PR feedback |
 
 Local layers do not replace CI; each one saves a CI round-trip. Start with one per-edit lint hook and one end-of-turn typecheck, then add layers when you see what escapes.
 
@@ -135,3 +136,4 @@ Local layers do not replace CI; each one saves a CI round-trip. Start with one p
 - Do not author CI pipelines or install git-hook managers unasked; recommend pre-commit/pre-push gates, let the user decide.
 
 <!-- END @przeprogramowani/10x-cli -->
+<!-- prettier-ignore-end -->
