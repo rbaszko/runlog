@@ -321,8 +321,8 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Automated
 
-- [x] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
+- [x] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md` — 728235a
 
 #### Manual
 
-- [x] 5.2 §6.3 i §6.5 bez „TBD”, opisy wskazują istniejące pliki
+- [x] 5.2 §6.3 i §6.5 bez „TBD”, opisy wskazują istniejące pliki — 728235a
