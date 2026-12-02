@@ -254,20 +254,20 @@ Hook końca tury dodaje czas `astro check` (kilkadziesiąt sekund) tylko w turac
 
 #### Automated
 
-- [x] 1.1 Testy reguły przechodzą: `npx vitest run src/lib/local-target.test.ts`
-- [x] 1.2 Cały zestaw unit, lint i typy przechodzą: `npm test && npm run lint && npx astro check`
-- [x] 1.3 Mutacja: zamiana porównania hosta na zawsze-`true` w `local-target.ts` czerwieni testy (przywrócone po sprawdzeniu)
+- [x] 1.1 Testy reguły przechodzą: `npx vitest run src/lib/local-target.test.ts` — 7616bba
+- [x] 1.2 Cały zestaw unit, lint i typy przechodzą: `npm test && npm run lint && npx astro check` — 7616bba
+- [x] 1.3 Mutacja: zamiana porównania hosta na zawsze-`true` w `local-target.ts` czerwieni testy (przywrócone po sprawdzeniu) — 7616bba
 
 ### Phase 2: Bezpiecznik smoke + przepięcie scenariusza i Playwrighta + negatywny krok CI
 
 #### Automated
 
-- [ ] 2.1 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
-- [ ] 2.2 Odmowa bez żądań: brak `BASE_URL`, `smoke.invalid` i `localhost:4321` przy produkcyjnym `.dev.vars` → kod 2, zero linii `PASS`/`FAIL`
-- [ ] 2.3 Readonly na produkcji działa: „All smoke steps passed”
-- [ ] 2.4 Scenariusz odmawia przy produkcyjnym `.dev.vars` i przy `smoke.invalid` (kod 2)
-- [ ] 2.5 Lokalnie z lokalnym Supabase: pełny smoke, scenariusz i `npm run test:e2e` zielone; `.dev.vars` przywrócony i przebudowany
-- [ ] 2.6 Celowe zepsucie: bez wywołania bezpiecznika negatywny krok CI failuje; przywrócone
+- [x] 2.1 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
+- [x] 2.2 Odmowa bez żądań: brak `BASE_URL`, `smoke.invalid` i `localhost:4321` przy produkcyjnym `.dev.vars` → kod 2, zero linii `PASS`/`FAIL`
+- [x] 2.3 Readonly na produkcji działa: „All smoke steps passed”
+- [x] 2.4 Scenariusz odmawia przy produkcyjnym `.dev.vars` i przy `smoke.invalid` (kod 2)
+- [x] 2.5 Lokalnie z lokalnym Supabase: pełny smoke, scenariusz i `npm run test:e2e` zielone; `.dev.vars` przywrócony i przebudowany
+- [x] 2.6 Celowe zepsucie: bez wywołania bezpiecznika negatywny krok CI failuje; przywrócone
 - [ ] 2.7 CI na PR zielone (`ci`, `smoke` z nowym krokiem negatywnym)
 
 ### Phase 3: §5 i `lessons.md` zgodne z repo

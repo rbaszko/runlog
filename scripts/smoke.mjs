@@ -1,12 +1,48 @@
 // Smoke test: proves the built app, the Cloudflare adapter and the Supabase auth flow still work together.
-// Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:4321 node scripts/smoke.mjs
+// Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:<port> node scripts/smoke.mjs
 // SMOKE_MODE=readonly runs only the anonymous steps (no signup, no DB writes, no e-mail) — use it against production.
+// SMOKE_MODE=full (default) writes accounts and data, so it refuses (exit 2, before any request) unless BASE_URL is
+// local and every .dev.vars the server may read (repo, dist/server) has one local SUPABASE_URL — see
+// src/lib/local-target.ts and context/foundation/lessons.md („Local full smoke…”).
 
-const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
+import { readFileSync } from "node:fs";
+import { checkWriteTarget } from "../src/lib/local-target.ts";
+
+const BASE_URL = process.env.BASE_URL ?? "";
 const SMOKE_MODE = process.env.SMOKE_MODE ?? "full";
 if (!["full", "readonly"].includes(SMOKE_MODE)) {
   console.error(`Unknown SMOKE_MODE "${SMOKE_MODE}" (expected "full" or "readonly")`);
   process.exit(2);
+}
+// Bez wartości domyślnej: localhost:4321 to zwykle `npm run dev` człowieka z produkcyjnym Supabase.
+if (!BASE_URL) {
+  console.error("Refusing to run: BASE_URL is required (e.g. BASE_URL=http://localhost:4399 npm run smoke).");
+  process.exit(2);
+}
+
+function readOptional(relativePath) {
+  try {
+    return readFileSync(new URL(relativePath, import.meta.url), "utf8");
+  } catch {
+    return null;
+  }
+}
+
+// Bezpiecznik ryzyka #5: przed jakimkolwiek żądaniem. Pełny smoke na produkcji założył śmieciowe konta i zużył limit maili.
+if (SMOKE_MODE === "full") {
+  const verdict = checkWriteTarget({
+    baseUrl: BASE_URL,
+    devVarsFiles: [
+      { label: ".dev.vars", content: readOptional("../.dev.vars") },
+      { label: "dist/server/.dev.vars", content: readOptional("../dist/server/.dev.vars") },
+    ],
+  });
+  if (!verdict.ok) {
+    for (const reason of verdict.reasons) console.error(`Refusing to run full smoke: ${reason}`);
+    console.error("Full smoke writes accounts and data — run it only against a local preview with local Supabase,");
+    console.error("or use SMOKE_MODE=readonly (e.g. against production). See context/foundation/lessons.md.");
+    process.exit(2);
+  }
 }
 const runId = Date.now();
 const email = `smoke-${runId}@example.com`;

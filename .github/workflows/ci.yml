@@ -52,6 +52,22 @@ jobs:
           printf 'SUPABASE_URL=%s\nSUPABASE_KEY=%s\n' "$API_URL" "$ANON_KEY" > .env
           cp .env .dev.vars
       - run: npm run build
+      # Bezpiecznik ryzyka #5 (src/lib/local-target.ts): testy zapisujące muszą odmówić (kod 2) nielokalnego celu,
+      # zanim wyślą żądanie. Cel .invalid (RFC 2606) nigdy się nie rozwiąże — gdyby bezpiecznik zawiódł, żądanie
+      # i tak nigdzie nie dojdzie. Nigdy nie testujemy odmowy na adresie produkcji.
+      - name: Write tests refuse a non-local target
+        run: |
+          for script in smoke scenario; do
+            set +e
+            BASE_URL=https://smoke.invalid npm run --silent "$script"
+            code=$?
+            set -e
+            if [ "$code" -ne 2 ]; then
+              echo "::error::npm run $script with a non-local BASE_URL exited $code, expected 2 (guard refusal)"
+              exit 1
+            fi
+            echo "npm run $script refused the non-local target (exit 2)"
+          done
       # Smoke i scenariusz w jednym kroku: preview startuje w tle i musi działać dla obu.
       - name: Run smoke test and readiness scenario against production preview
         run: |
