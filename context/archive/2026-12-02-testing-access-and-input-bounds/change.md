@@ -1,10 +1,10 @@
 ---
 change_id: testing-access-and-input-bounds
 title: Testy izolacji danych biegaczy i walidacji wejścia (faza 2 planu testów)
-status: impl_reviewed
+status: archived
 created: 2026-12-02
 updated: 2026-12-02
-archived_at: null
+archived_at: 2026-12-02T15:28:36Z
 ---
 
 ## Notes
