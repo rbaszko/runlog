@@ -1,7 +1,7 @@
 ---
 change_id: testing-browser-critical-paths
 title: Testy e2e krytycznych ścieżek w przeglądarce (faza 3 planu testów)
-status: implementing
+status: implemented
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null

@@ -296,12 +296,12 @@ Nie dotyczy.
 
 #### Automated
 
-- [ ] 4.1 Job `smoke` w PR jest zielony
-- [ ] 4.2 Job `ci` w PR jest zielony
+- [x] 4.1 Job `smoke` w PR jest zielony — 3b19e3a
+- [x] 4.2 Job `ci` w PR jest zielony — 3b19e3a
 
 #### Manual
 
-- [ ] 4.3 W logu joba `smoke` krok e2e pokazuje wszystkie testy jako passed
+- [x] 4.3 W logu joba `smoke` krok e2e pokazuje wszystkie testy jako passed — 3b19e3a
 
 ### Phase 5: Cookbook
 
