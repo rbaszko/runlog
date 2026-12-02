@@ -9,14 +9,15 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(23);
 
--- R0 bez biegu (przypadki odrzucane), R1–R3 po jednym biegu przyjętym na granicy (unique user_id).
+-- R0 bez biegu (przypadki odrzucane), R1–R4 po jednym biegu przyjętym na granicy (unique user_id).
 insert into auth.users (id, email) values
   ('30000000-0000-0000-0000-000000000000', 'checks-r0@test.local'),
   ('30000000-0000-0000-0000-000000000001', 'checks-r1@test.local'),
   ('30000000-0000-0000-0000-000000000002', 'checks-r2@test.local'),
-  ('30000000-0000-0000-0000-000000000003', 'checks-r3@test.local');
+  ('30000000-0000-0000-0000-000000000003', 'checks-r3@test.local'),
+  ('30000000-0000-0000-0000-000000000004', 'checks-r4@test.local');
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- Treningi
@@ -65,6 +66,8 @@ select throws_ok($$ insert into public.target_races (user_id, race_date, distanc
   values ('30000000-0000-0000-0000-000000000000', '2027-06-01', 1000.01, 0) $$, '23514', null, 'bieg: dystans 1000,01 odrzucony');
 select lives_ok($$ insert into public.target_races (user_id, race_date, distance_km, elevation_gain_m)
   values ('30000000-0000-0000-0000-000000000002', '2027-06-01', 1000, 0) $$, 'bieg: dystans 1000 przyjęty');
+select lives_ok($$ insert into public.target_races (user_id, race_date, distance_km, elevation_gain_m)
+  values ('30000000-0000-0000-0000-000000000004', '2027-06-01', 0.01, 0) $$, 'bieg: dystans 0,01 przyjęty');
 
 select throws_ok($$ insert into public.target_races (user_id, race_date, distance_km, elevation_gain_m)
   values ('30000000-0000-0000-0000-000000000000', '2027-06-01', 100, -1) $$, '23514', null, 'bieg: przewyższenie -1 odrzucone');

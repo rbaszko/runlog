@@ -42,6 +42,22 @@ describe("createTargetRaceSchema — odrzucenia z kodem", () => {
   });
 });
 
+describe("createTargetRaceSchema — nazwa po przycięciu spacji", () => {
+  // Wyrocznia: nazwa jest opcjonalna (PRD FR-008); limit 100 znaków dotyczy nazwy bez spacji na brzegach.
+  function parsedName(name: string) {
+    const result = createTargetRaceSchema(TODAY).safeParse({ ...VALID, name });
+    return result.success ? result.data.name : `błąd: ${targetRaceErrorCode(result.error.issues)}`;
+  }
+
+  it("same spacje → brak nazwy", () => {
+    expect(parsedName("   ")).toBeNull();
+  });
+
+  it("100 znaków otoczonych spacjami (102 przed przycięciem) → przyjęte, bez spacji", () => {
+    expect(parsedName(` ${"x".repeat(100)} `)).toBe("x".repeat(100));
+  });
+});
+
 describe("createTargetRaceSchema — wartości na granicy są przyjmowane", () => {
   it.each([
     ["name", ""],

@@ -141,6 +141,8 @@ Pierwsza warstwa testów SQL: izolacja danych (#6) sprawdzana z pominięciem apl
 
 **Implementation Note**: Po automatycznej weryfikacji zatrzymaj się na ręczne potwierdzenie przed fazą 3.
 
+**Korekta weryfikacji 2.4 (po implementacji, impl-review F2)**: usunięcie polityki select nie jest wyciekiem — bez polityki RLS odmawia wszystkiego, więc test słusznie przechodzi. Krok 2.4 zweryfikowano mutacjami poszerzającymi dostęp (lokalna baza, każda przywrócona): `using (true)` na select `target_races` → pada „B: select nie zwraca biegu A”; otwarte select/update/delete `workouts` → padają asercje widoczności, update i delete; `grant select … to anon` → padają asercje `anon`. Szczegóły: commit 143d527, `test-plan.md` §6.6. Tytuł wiersza 2.4 w Progress pozostaje bez zmian (konwencja Progress).
+
 ---
 
 ## Phase 3: Limity bazy (pgTAP)
@@ -308,18 +310,18 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Automated
 
-- [ ] 4.1 Job `smoke` w PR jest zielony
-- [ ] 4.2 Job `ci` w PR jest zielony
+- [x] 4.1 Job `smoke` w PR jest zielony — 1be2f4c
+- [x] 4.2 Job `ci` w PR jest zielony — 1be2f4c
 
 #### Manual
 
-- [ ] 4.3 W logu joba `smoke` krok testów SQL pokazuje wszystkie asercje jako `ok`
+- [x] 4.3 W logu joba `smoke` krok testów SQL pokazuje wszystkie asercje jako `ok` — 1be2f4c
 
 ### Phase 5: Cookbook
 
 #### Automated
 
-- [ ] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
+- [x] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
 
 #### Manual
 

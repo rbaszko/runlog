@@ -7,9 +7,10 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(20);
+select plan(24);
 
--- Biegacz A (trening + bieg docelowy) i biegacz B (trening), wstawieni jako właściciel bazy.
+-- Biegacz A i biegacz B — każdy z treningiem i biegiem docelowym (B ma własne dane, żeby asercje „nie widzi cudzych”
+-- miały kontrolę pozytywną w obu tabelach). Wstawieni jako właściciel bazy.
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'runner-a@test.local'),
   ('22222222-2222-2222-2222-222222222222', 'runner-b@test.local');
@@ -19,7 +20,8 @@ insert into public.workouts (id, user_id, workout_date, distance_km, elevation_g
   ('bbbbbbbb-0000-0000-0000-000000000001', '22222222-2222-2222-2222-222222222222', '2026-11-21', 5, 0);
 
 insert into public.target_races (user_id, race_date, distance_km, elevation_gain_m) values
-  ('11111111-1111-1111-1111-111111111111', '2027-06-01', 100, 4000);
+  ('11111111-1111-1111-1111-111111111111', '2027-06-01', 100, 4000),
+  ('22222222-2222-2222-2222-222222222222', '2027-07-01', 50, 500);
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- Jako biegacz B (rola authenticated, sub = B).
@@ -32,12 +34,20 @@ select is((select count(*)::int from public.target_races where user_id = '111111
   0, 'B: select nie zwraca biegu A');
 select is((select count(*)::int from public.workouts),
   1, 'B: widzi własny trening (kontrola, że tożsamość w teście działa)');
+select is((select count(*)::int from public.target_races),
+  1, 'B: widzi własny bieg (kontrola dla target_races)');
 
 -- Próby zmiany i usunięcia cudzych wierszy: bez błędu, ale bez skutku (RLS → 0 wierszy). Skutek sprawdzany niżej.
 update public.workouts set distance_km = 99 where id = 'aaaaaaaa-0000-0000-0000-000000000001';
 delete from public.workouts where id = 'aaaaaaaa-0000-0000-0000-000000000001';
 update public.target_races set distance_km = 1 where user_id = '11111111-1111-1111-1111-111111111111';
 
+-- Grant update obejmuje user_id (wymóg upsertu), więc sprawdzamy with check polityki update: B nie przeniesie
+-- własnego biegu na konto A.
+select throws_ok(
+  $$ update public.target_races set user_id = '11111111-1111-1111-1111-111111111111'
+     where user_id = '22222222-2222-2222-2222-222222222222' $$,
+  '42501', null, 'B: przeniesienie własnego biegu na user_id = A → odrzucone przez RLS');
 select throws_ok(
   $$ delete from public.target_races where user_id = '11111111-1111-1111-1111-111111111111' $$,
   '42501', null, 'B: delete z target_races → brak uprawnień (bieg znika tylko z kontem)');
@@ -79,7 +89,7 @@ reset role;
 -- Usunięcie konta A (FR-012): kaskada czyści oba jego zbiory danych, B zostaje nietknięty.
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated"}';
-select public.delete_own_account();
+select lives_ok($$ select public.delete_own_account() $$, 'delete_own_account: wywołanie jako A się udaje');
 reset role;
 
 select is((select count(*)::int from auth.users where id = '11111111-1111-1111-1111-111111111111'),
@@ -109,6 +119,10 @@ select is_empty(
          where k.conrelid = c.oid and k.contype = 'f' and a.attname = 'user_id'
            and k.confrelid = 'auth.users'::regclass and k.confdeltype = 'c') $$,
   'strażnik: każda tabela w public ma user_id → auth.users on delete cascade');
+select is_empty(
+  $$ select tablename || '.' || policyname from pg_policies
+     where schemaname = 'public' and (qual = 'true' or with_check = 'true') $$,
+  'strażnik: żadna polityka w public nie przepuszcza wszystkich wierszy (using/with check = true)');
 
 select * from finish();
 rollback;
