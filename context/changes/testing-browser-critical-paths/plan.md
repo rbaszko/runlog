@@ -262,24 +262,24 @@ Nie dotyczy.
 
 #### Automated
 
-- [x] 1.1 E2E przechodzą lokalnie (lokalny Supabase, `.dev.vars` wg lessons.md): `npm run test:e2e`
-- [x] 1.2 Lint przechodzi: `npm run lint`
-- [x] 1.3 Bezpiecznik: przy `.dev.vars` wskazującym Supabase spoza localhost `npm run test:e2e` kończy się błędem przed uruchomieniem serwera
+- [x] 1.1 E2E przechodzą lokalnie (lokalny Supabase, `.dev.vars` wg lessons.md): `npm run test:e2e` — 0884dac
+- [x] 1.2 Lint przechodzi: `npm run lint` — 0884dac
+- [x] 1.3 Bezpiecznik: przy `.dev.vars` wskazującym Supabase spoza localhost `npm run test:e2e` kończy się błędem przed uruchomieniem serwera — 0884dac
 
 #### Manual
 
-- [x] 1.4 Test bazowy łapie zmianę `id` pola e-mail w `SignInForm`; zmiana wycofana
+- [x] 1.4 Test bazowy łapie zmianę `id` pola e-mail w `SignInForm`; zmiana wycofana — 0884dac
 
 ### Phase 2: Ryzyko #4 — błędy formularza logowania
 
 #### Automated
 
-- [ ] 2.1 E2E przechodzą lokalnie: `npm run test:e2e`
-- [ ] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 E2E przechodzą lokalnie: `npm run test:e2e`
+- [x] 2.2 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 2.3 Test pustych pól łapie usunięcie `client:load` z `SignInForm`; zmiana wycofana
+- [x] 2.3 Test pustych pól łapie usunięcie `client:load` z `SignInForm`; zmiana wycofana
 
 ### Phase 3: Ryzyko #1 — formularz treningu zmienia ocenę
 
