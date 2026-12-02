@@ -278,19 +278,19 @@ Nie dotyczy (bez zmian schematu i danych).
 
 #### Automated
 
-- [ ] 3.1 Job `smoke` w PR jest zielony i jego log zawiera przebieg scenariusza
-- [ ] 3.2 Job `ci` w PR jest zielony
+- [x] 3.1 Job `smoke` w PR jest zielony i jego log zawiera przebieg scenariusza — 5a0f3a8
+- [x] 3.2 Job `ci` w PR jest zielony — 5a0f3a8
 
 #### Manual
 
-- [ ] 3.3 W logu joba `smoke` widać wszystkie kroki scenariusza z wynikiem PASS
+- [x] 3.3 W logu joba `smoke` widać wszystkie kroki scenariusza z wynikiem PASS — 5a0f3a8
 
 ### Phase 4: Cookbook
 
 #### Automated
 
-- [ ] 4.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
+- [x] 4.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
 
 #### Manual
 
-- [ ] 4.2 §6.1 i §6.2 bez „TBD — see §3 Phase 1”, opisy wskazują istniejące pliki
+- [x] 4.2 §6.1 i §6.2 bez „TBD — see §3 Phase 1”, opisy wskazują istniejące pliki
