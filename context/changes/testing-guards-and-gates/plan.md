@@ -211,6 +211,8 @@ Uruchomić `/10x-configure-hook`, który czyta §5, audytuje `.claude/settings.j
 - `.claude/settings.json` to poprawny JSON z zachowanymi `permissions`: `node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"`
 - Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
 
+**Implementation Note (2026-12-02)**: Hook końca tury uruchamia cały `npm test` zamiast `vitest related` — trwa 4 s i łapie też czerwony test w module tylko zaimportowanym (§6.6 test-plan.md). Dowód hooków to zacommitowany test `scripts/__tests__/agent-hooks.test.mjs` (`npm run test:hooks`, własny `vitest.hooks.config.ts`, poza `npm test`/`build:gated` — decyzja użytkownika), wymagany przez `/10x-configure-hook`; skrypty hooków w Node, bo Git Bash nie ma `jq`.
+
 #### Manual Verification:
 
 - W nowej sesji agent po celowym błędzie w edytowanym pliku sam go poprawia (hook dociera)

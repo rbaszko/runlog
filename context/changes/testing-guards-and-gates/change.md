@@ -1,7 +1,7 @@
 ---
 change_id: testing-guards-and-gates
 title: Bezpieczniki testów zapisujących i bramki jakości (faza 4 planu testów)
-status: implementing
+status: impl_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
