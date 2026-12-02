@@ -127,7 +127,11 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 
 ### 6.3 Adding a test for a new per-runner table or API route
 
-- TBD — see §3 Phase 2 (wzorzec „inny biegacz dostaje 0 wierszy przy każdej operacji” i „zła wartość → kod z listy dozwolonych”).
+- **Nowa tabela biegacza**: strażnik katalogu w `supabase/tests/rls_isolation.test.sql` sam wymusi RLS i FK `user_id → auth.users on delete cascade` (test padnie, zanim zapomnisz). Dopisz w tym pliku przypadki izolacji dla nowej tabeli: jako inny biegacz (`set local role authenticated` + `request.jwt.claims` z `sub`) select/update/delete cudzego wiersza → 0 wierszy, insert z cudzym `user_id` → `42501`, kontrola „widzę własne dane”, a po `delete_own_account()` wiersze znikają kaskadą. Skutek update/delete sprawdzaj jako właściciel (`reset role`), nie przez licznik w tej samej roli.
+- **Dlaczego w SQL, nie przez HTTP**: serwisy filtrują listy jawnie po `user_id`, więc test przez aplikację przejdzie nawet bez polityki select — tylko test w bazie rozdziela te warstwy.
+- **Nowe pole lub trasa z walidacją**: przypadki granic w `src/lib/validation/<schemat>.test.ts` (wzorzec: `workout.test.ts`, `target-race.test.ts`) — po obu stronach limitu, asercja na kodzie z `*ErrorCode(issues)`, limity produktu jako literały (nie importowane stałe). Gdy pole ma `check` w bazie, dopisz granicę w `supabase/tests/check_constraints.test.sql` (`throws_ok … '23514'` / `lives_ok`).
+- **Parametry adresu** (`?error=`, `?notice=`, `next`): nowe klucze tylko przez istniejące funkcje z listy dozwolonych (`*ErrorMessage`, `*NoticeMessage`, `safeNextPath`) — ich testy już pilnują odbijania tekstu.
+- **Dowód, że test chroni**: na lokalnej bazie wprowadź prawdziwy wyciek (polityka `using (true)`, `grant … to anon`, tabela bez RLS, poluzowany `check`), uruchom `npm run test:db` — ma być czerwono; przywróć (definicja z migracji albo `npx supabase db reset`). Usunięcie polityki to nie wyciek — RLS wtedy odmawia wszystkiego.
 
 ### 6.4 Adding an e2e test
 
@@ -135,11 +139,14 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 
 ### 6.5 Running write tests safely
 
-- TBD — see §3 Phase 4 (wzorzec bezpiecznika odrzucającego cel produkcyjny).
+- **Testy SQL**: zawsze `npm run test:db` (`supabase test db --local`), nigdy `--linked` ani `--db-url` produkcji — repo jest powiązane z produkcyjnym projektem Supabase. Każdy plik w `supabase/tests/` to jedna transakcja `begin … rollback`, więc nie zostawia danych.
+- **Scenariusz HTTP**: `scripts/readiness-scenario.mjs` odmawia (kod 2) bez jawnego `BASE_URL`, dla hosta spoza localhost i gdy `.dev.vars` wskazuje Supabase spoza localhost; przerywa po nieudanej rejestracji/logowaniu. Nowy skrypt zapisujący kopiuje ten bezpiecznik jako pierwszą instrukcję.
+- **Smoke**: pełny tryb tylko lokalnie/CI (lessons.md); bezpiecznik dla `scripts/smoke.mjs` i hooki — TBD, see §3 Phase 4.
 
 ### 6.6 Per-rollout-phase notes
 
 - **Faza 1 (2026-12-02)**: ryzyko #3 było w większości pokryte już wcześniej (24 przypadki); dołożono tylko granice kategorii przez całą regułę, niecałkowite tygodnie i próg regularności. Lista i ocena dzielą jedną funkcję okna (`isCountedTowardScore`) — scenariusz to utrwala. Przy lokalnym uruchamianiu `TaskStop`/zamknięcie `npm` nie zabija procesu preview — sprawdź port i zatrzymaj PID z `.astro/preview.json`, inaczej testujesz stary build.
+- **Faza 2 (2026-12-02)**: odbijanie `?error=` / `?notice=` / `next` było już dobrze pokryte — realne luki to granice pól (54 nowe przypadki unit) i izolacja w samej bazie (pgTAP, 42 asercje). Pierwsza próba mutacji z planu („usuń politykę select”) nie była wyciekiem i słusznie nie czerwieniła testów — mutacje RLS muszą poszerzać dostęp. Baza świadomie nie ma `check` dla dat (trening z przyszłości, bieg z przeszłości) — to dotyczy tylko własnych danych biegacza.
 
 ## 7. What We Deliberately Don't Test
 

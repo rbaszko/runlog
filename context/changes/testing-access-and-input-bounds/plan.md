@@ -325,4 +325,4 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Manual
 
-- [ ] 5.2 §6.3 i §6.5 bez „TBD”, opisy wskazują istniejące pliki
+- [x] 5.2 §6.3 i §6.5 bez „TBD”, opisy wskazują istniejące pliki
