@@ -1,5 +1,7 @@
 # RunLog
 
+[![CI](https://github.com/rbaszko/runlog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rbaszko/runlog/actions/workflows/ci.yml)
+
 RunLog helps an ultra runner judge whether their training so far is enough to finish a specific race. The runner enters the target race (distance and elevation gain) and their workouts, and gets a deterministic readiness score built from a small set of rules.
 
 - **Production:** https://runlog.rbaszko.workers.dev
