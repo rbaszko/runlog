@@ -275,24 +275,24 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [x] 1.2 Lint przechodzi: `npm run lint`
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test` — 3d3158a
+- [x] 1.2 Lint przechodzi: `npm run lint` — 3d3158a
 
 #### Manual
 
-- [x] 1.3 Testy łapią regresję limitu (`MAX_DISTANCE_KM` 1001 → przypadek `1000,01` pada); zmiana wycofana
+- [x] 1.3 Testy łapią regresję limitu (`MAX_DISTANCE_KM` 1001 → przypadek `1000,01` pada); zmiana wycofana — 3d3158a
 
 ### Phase 2: Izolacja w bazie (pgTAP)
 
 #### Automated
 
-- [ ] 2.1 Testy SQL przechodzą lokalnie: `npm run test:db`
-- [ ] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 Testy SQL przechodzą lokalnie: `npm run test:db`
+- [x] 2.2 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 2.3 Strażnik katalogu łapie tabelę bez RLS (`public.tmp_no_rls`); tabela usunięta
-- [ ] 2.4 Test RLS łapie usuniętą politykę select `target_races`; polityka odtworzona
+- [x] 2.3 Strażnik katalogu łapie tabelę bez RLS (`public.tmp_no_rls`); tabela usunięta
+- [x] 2.4 Test RLS łapie usuniętą politykę select `target_races`; polityka odtworzona
 
 ### Phase 3: Limity bazy (pgTAP)
 
