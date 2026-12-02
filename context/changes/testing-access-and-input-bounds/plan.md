@@ -298,11 +298,11 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Automated
 
-- [x] 3.1 Testy SQL przechodzą lokalnie: `npm run test:db`
+- [x] 3.1 Testy SQL przechodzą lokalnie: `npm run test:db` — 45ccc19
 
 #### Manual
 
-- [x] 3.2 Test łapie usunięty `workouts_distance_km_check`; ograniczenie odtworzone
+- [x] 3.2 Test łapie usunięty `workouts_distance_km_check`; ograniczenie odtworzone — 45ccc19
 
 ### Phase 4: CI
 
