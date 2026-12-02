@@ -1,35 +1,65 @@
 // Scenariusz oceny gotowości (faza 1 planu testów, ryzyka #1 i #2): dane zapisane przez aplikację → wynik na
 // /target-race i oznaczenia na wszystkich stronach /workouts. Zero zależności, jak scripts/smoke.mjs.
 // Zapisuje dane (konta, treningi, bieg) — tylko lokalnie lub w CI z lokalnym Supabase, nigdy na produkcji.
-// Uruchomienie: BASE_URL=http://localhost:4321 node scripts/readiness-scenario.mjs
+// Uruchomienie lokalne: procedura „Local full smoke…” z context/foundation/lessons.md (lokalny Supabase w .dev.vars
+// przed buildem, preview na własnym wolnym porcie), potem: BASE_URL=http://localhost:<port> npm run scenario
 
-const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
+import { readFileSync } from "node:fs";
 
 // Bezpiecznik: przed jakimkolwiek żądaniem. Pełny smoke na produkcji zużył limit maili i założył śmieciowe konta
 // (context/foundation/lessons.md); ten scenariusz zapisuje jeszcze więcej danych.
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
-let baseHost;
-try {
-  baseHost = new URL(BASE_URL).hostname;
-} catch {
-  baseHost = "";
-}
-if (!LOCAL_HOSTS.has(baseHost)) {
-  console.error(
-    `Refusing to run: BASE_URL "${BASE_URL}" is not local (allowed hosts: ${[...LOCAL_HOSTS].join(", ")}).`,
-  );
+
+function refuse(...lines) {
+  for (const line of lines) console.error(line);
   console.error("This scenario writes accounts and workouts; run it only against a local preview with local Supabase.");
   process.exit(2);
+}
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+}
+
+// 1. Cel aplikacji: jawny i lokalny. Bez wartości domyślnej — localhost:4321 to zwykle serwer dev człowieka.
+const BASE_URL = process.env.BASE_URL;
+if (!BASE_URL) refuse("Refusing to run: BASE_URL is required (e.g. BASE_URL=http://localhost:4399).");
+if (!LOCAL_HOSTS.has(hostOf(BASE_URL))) {
+  refuse(`Refusing to run: BASE_URL "${BASE_URL}" is not local (allowed hosts: ${[...LOCAL_HOSTS].join(", ")}).`);
+}
+
+// 2. Cel Supabase: lokalny serwer czyta .dev.vars z katalogu repo. Gdy plik istnieje i wskazuje Supabase spoza
+// localhost (np. produkcyjny projekt człowieka), zapisy trafiłyby na produkcję mimo lokalnego BASE_URL.
+let devVars;
+try {
+  devVars = readFileSync(new URL("../.dev.vars", import.meta.url), "utf8");
+} catch {
+  devVars = null; // brak pliku: np. CI przed konfiguracją albo inne środowisko — nie ma czego sprawdzać
+}
+if (devVars !== null) {
+  const supabaseUrl = /^\s*SUPABASE_URL\s*=\s*["']?([^"'\s#]+)/m.exec(devVars)?.[1] ?? "";
+  if (!LOCAL_HOSTS.has(hostOf(supabaseUrl))) {
+    refuse(
+      `Refusing to run: .dev.vars points SUPABASE_URL at "${hostOf(supabaseUrl) || "(unreadable)"}", not a local Supabase.`,
+      "Swap .dev.vars to local Supabase before building (context/foundation/lessons.md).",
+    );
+  }
 }
 
 const runId = Date.now();
 const password = "Scenario-Test-Passw0rd!";
 
-// „Dziś” w strefie aplikacji (Europe/Warsaw), jak src/lib/dates.ts. Wszystkie daty liczone względem niego, więc
-// oczekiwany wynik nie zależy od dnia uruchomienia.
+// „Dziś” w strefie aplikacji (Europe/Warsaw), jak src/lib/dates.ts — wyznaczone raz na cały przebieg. Wszystkie daty
+// liczone względem niego, więc oczekiwany wynik nie zależy od dnia uruchomienia.
+const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(new Date());
+
+/** Data kalendarzowa `TODAY + offsetDays` (jak addDays w src/lib/dates.ts: Date.UTC, więc zmiana czasu nie przesuwa dni). */
 function warsawDate(offsetDays = 0) {
-  const shifted = new Date(Date.now() + offsetDays * 86_400_000);
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw" }).format(shifted);
+  const [year, month, day] = TODAY.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + offsetDays)).toISOString().slice(0, 10);
 }
 
 /** Klient HTTP z własnym cookie jarem — jeden na biegacza. */
@@ -70,7 +100,9 @@ async function expectRedirect(name, response, location) {
   check(name, response.status === 302 && response.location === location, `got ${response.status} ${response.location}`);
 }
 
+/** Rejestracja i logowanie; przy błędzie kończy skrypt, zanim zapisze treningi (zły cel albo zepsuty auth). */
 async function signUpAndIn(request, email) {
+  const failedBefore = failed;
   await expectRedirect(
     `signup ${email}`,
     await request("/api/auth/signup", { method: "POST", form: { email, password } }),
@@ -81,6 +113,10 @@ async function signUpAndIn(request, email) {
     await request("/api/auth/signin", { method: "POST", form: { email, password } }),
     "/workouts",
   );
+  if (failed > failedBefore) {
+    console.log("\nAborting: could not sign up and sign in, so no workouts were written.");
+    process.exit(1);
+  }
 }
 
 async function addWorkout(request, daysAgo, distanceKm, elevationGainM) {

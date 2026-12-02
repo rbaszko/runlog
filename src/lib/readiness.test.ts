@@ -278,7 +278,8 @@ describe("computeReadiness — regularność na progu 75%", () => {
     const result = scored(computeReadiness(workouts, race(), TODAY));
     const regularity = result.components.find((c) => c.key === "regularity");
     expect(regularity?.actual).toBeCloseTo(66.67, 2);
-    expect(regularity?.points).toBeLessThan(15);
+    // PRD: składowa proporcjonalnie do progu — 66,67% / 75% × 15 pkt = 13,334 → 13,33 (F1: punkty do 0,01).
+    expect(regularity?.points).toBe(13.33);
     expect(result.gaps).toContain("regularity");
   });
 });
