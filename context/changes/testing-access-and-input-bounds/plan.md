@@ -286,23 +286,23 @@ Nie dotyczy (bez zmian schematu). Próby mutacji robione wyłącznie na lokalnej
 
 #### Automated
 
-- [x] 2.1 Testy SQL przechodzą lokalnie: `npm run test:db`
-- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 Testy SQL przechodzą lokalnie: `npm run test:db` — 143d527
+- [x] 2.2 Lint przechodzi: `npm run lint` — 143d527
 
 #### Manual
 
-- [x] 2.3 Strażnik katalogu łapie tabelę bez RLS (`public.tmp_no_rls`); tabela usunięta
-- [x] 2.4 Test RLS łapie usuniętą politykę select `target_races`; polityka odtworzona
+- [x] 2.3 Strażnik katalogu łapie tabelę bez RLS (`public.tmp_no_rls`); tabela usunięta — 143d527
+- [x] 2.4 Test RLS łapie usuniętą politykę select `target_races`; polityka odtworzona — 143d527
 
 ### Phase 3: Limity bazy (pgTAP)
 
 #### Automated
 
-- [ ] 3.1 Testy SQL przechodzą lokalnie: `npm run test:db`
+- [x] 3.1 Testy SQL przechodzą lokalnie: `npm run test:db`
 
 #### Manual
 
-- [ ] 3.2 Test łapie usunięty `workouts_distance_km_check`; ograniczenie odtworzone
+- [x] 3.2 Test łapie usunięty `workouts_distance_km_check`; ograniczenie odtworzone
 
 ### Phase 4: CI
 
