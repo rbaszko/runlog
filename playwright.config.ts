@@ -18,7 +18,14 @@ function hostOf(url: string): string {
 if (!existsSync(".dev.vars")) {
   throw new Error("E2E: brak .dev.vars — ustaw lokalny Supabase (context/foundation/lessons.md, „Local full smoke…”).");
 }
-const supabaseUrl = /^\s*SUPABASE_URL\s*=\s*["']?([^"'\s#]+)/m.exec(readFileSync(".dev.vars", "utf8"))?.[1] ?? "";
+// Runtime (dotenv/wrangler) bierze OSTATNIE wystąpienie klucza — przy kilku wpisach nie zgadujemy, który zadziała.
+const supabaseUrls = [...readFileSync(".dev.vars", "utf8").matchAll(/^\s*SUPABASE_URL\s*=\s*["']?([^"'\s#]+)/gm)].map(
+  (match) => match[1],
+);
+if (supabaseUrls.length > 1) {
+  throw new Error(`E2E: SUPABASE_URL występuje w .dev.vars ${supabaseUrls.length} razy — zostaw jeden, lokalny wpis.`);
+}
+const supabaseUrl = supabaseUrls[0] ?? "";
 if (!LOCAL_HOSTS.has(hostOf(supabaseUrl))) {
   throw new Error(
     `E2E: .dev.vars wskazuje Supabase "${hostOf(supabaseUrl) || "(nieczytelny)"}", nie lokalny — testy zapisałyby dane poza lokalną bazą.`,
@@ -54,7 +61,10 @@ export default defineConfig({
     // Produkcyjny build + preview na porcie powyżej.
     command: `npm run build && npm run preview -- --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    // Zawsze własny serwer z bieżącego buildu: ponowne użycie działającego preview testowałoby stary build
+    // (np. sprzed celowego zepsucia) albo zbudowany z innym .dev.vars, którego bezpiecznik nie widzi.
+    // Inny działający preview tego projektu = głośny błąd Astro („Another astro preview server is already running”).
+    reuseExistingServer: false,
     timeout: 180_000,
     // Astro 7 przenosi preview do demona w tle, gdy wykryje agenta AI — trzymamy go na pierwszym planie.
     env: { ASTRO_PREVIEW_BACKGROUND: "1" },
