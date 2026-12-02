@@ -289,8 +289,8 @@ Nie dotyczy (bez zmian schematu i danych).
 
 #### Automated
 
-- [x] 4.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
+- [x] 4.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md` — 0e41818
 
 #### Manual
 
-- [x] 4.2 §6.1 i §6.2 bez „TBD — see §3 Phase 1”, opisy wskazują istniejące pliki
+- [x] 4.2 §6.1 i §6.2 bez „TBD — see §3 Phase 1”, opisy wskazują istniejące pliki — 0e41818
