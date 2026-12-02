@@ -92,16 +92,21 @@ Profil bazy testów: **sparse** — Vitest skonfigurowany, 9 plików testów sku
 
 ## 5. Quality Gates
 
-| Gate                                             | Where                   | Required?                    | Catches                                              |
-| ------------------------------------------------ | ----------------------- | ---------------------------- | ---------------------------------------------------- |
-| lint + typecheck (`npm run lint`, `astro check`) | local (pre-commit) + CI | required                     | składnia, typy                                       |
-| UI literals (`npm run lint:ui`)                  | local (pre-commit) + CI | required                     | surowe kolory i wartości w widokach                  |
-| unit (`npm test`)                                | local + CI              | required                     | regresje czystej logiki                              |
-| HTTP smoke z lokalnym Supabase                   | CI on PR (`smoke`)      | required (ruleset na `main`) | zepsuty przepływ auth i CRUD na zbudowanej aplikacji |
-| integration z lokalnym Supabase                  | CI on PR                | required after §3 Phase 1    | dane → ocena, RLS, walidacja tras                    |
-| e2e na krytycznych ścieżkach                     | CI on PR                | required after §3 Phase 3    | zepsute formularze i ścieżki w przeglądarce          |
-| bezpiecznik „nie zapisuj na produkcji”           | local + CI              | required after §3 Phase 4    | testy zapisujące wycelowane w produkcję              |
-| readonly smoke po deployu                        | po merge na `main`      | optional (ręcznie)           | błędy środowiska produkcyjnego                       |
+Dwie granice: **merge** na `main` chroni ruleset (PR wymagany, checki `ci` + `smoke`); **deploy** chroni `build:gated`, który Workers Builds uruchamia przed każdym deployem (`main` = produkcja). Testy wymagające Dockera (pgTAP, smoke, scenariusz, e2e) nie mogą trafić do `build:gated` — chroni je ruleset.
+
+| Gate                                                               | Where                                                                                           | Required?                   | Catches                                              |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------- |
+| lint (`npm run lint`; staged: `eslint --fix`)                      | pre-commit (staged `*.{ts,tsx,astro}`) + `build:gated` + CI `ci`                                | required (ruleset + deploy) | składnia, reguły ESLint                              |
+| UI literals (`npm run lint:ui`)                                    | pre-commit (staged) + `build:gated` + CI `ci`                                                   | required (ruleset + deploy) | surowe kolory i wartości w widokach                  |
+| typecheck (`astro check`)                                          | `build:gated` + CI `ci` (nie pre-commit)                                                        | required (ruleset + deploy) | typy                                                 |
+| unit (`npm test`)                                                  | `build:gated` + CI `ci`                                                                         | required (ruleset + deploy) | regresje czystej logiki, reguła bezpiecznika         |
+| pgTAP (`npm run test:db` = `supabase test db --local`)             | CI `smoke`                                                                                      | required (ruleset)          | izolacja danych (RLS), limity w bazie                |
+| HTTP smoke (`npm run smoke`) z lokalnym Supabase                   | CI `smoke`                                                                                      | required (ruleset)          | zepsuty przepływ auth i CRUD na zbudowanej aplikacji |
+| integration: scenariusz oceny (`npm run scenario`)                 | CI `smoke`                                                                                      | required (ruleset)          | dane → ocena, oznaczenia na liście                   |
+| e2e na krytycznych ścieżkach (`npm run test:e2e`)                  | CI `smoke`                                                                                      | required (ruleset)          | zepsute formularze i ścieżki w przeglądarce          |
+| bezpiecznik „nie zapisuj na produkcji” (`src/lib/local-target.ts`) | każde uruchomienie smoke `full` / scenariusza / e2e + CI `smoke` (krok `smoke.invalid` → kod 2) | required (ruleset)          | testy zapisujące wycelowane w produkcję              |
+| hooki agenta (Claude Code)                                         | per edit + koniec tury                                                                          | planned — §3 Phase 4        | błędy lint/typów/testów, zanim agent odda pracę      |
+| readonly smoke po deployu (`SMOKE_MODE=readonly`)                  | ręcznie po merge na `main`                                                                      | optional                    | błędy środowiska produkcyjnego                       |
 
 ## 6. Cookbook Patterns
 

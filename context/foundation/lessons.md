@@ -20,14 +20,14 @@
 
 - **Context**: `scripts/smoke.mjs` testuje cały flow auth (signup → signin → dashboard → signout).
 - **Problem**: Na produkcji pełny smoke tworzy użytkowników `smoke-*@example.com` w produkcyjnym Supabase, zużywa limit maili wbudowanego SMTP (~2/h) na odbite wiadomości i i tak pada na „signin accepts correct password”, bo potwierdzanie e-maila jest włączone.
-- **Rule**: Przeciw produkcji (`https://runlog.rbaszko.workers.dev`) uruchamiaj wyłącznie `SMOKE_MODE=readonly npm run smoke`. Pełny smoke tylko lokalnie lub w CI z lokalnym Supabase.
+- **Rule**: Przeciw produkcji (`https://runlog.rbaszko.workers.dev`) uruchamiaj wyłącznie `SMOKE_MODE=readonly BASE_URL=https://runlog.rbaszko.workers.dev npm run smoke`. Pełny smoke tylko lokalnie lub w CI z lokalnym Supabase. Od 2026-12-02 pełny smoke, scenariusz i e2e same odmawiają (kod 2, przed żądaniami) nielokalnego celu (`src/lib/local-target.ts`) — to druga linia, nie zamiennik tej reguły. Nowy skrypt zapisujący wywołuje `checkWriteTarget` jako pierwszą instrukcję.
 - **Applies to**: implement, impl-review
 
-## Workers Builds deploys every push to main; `build:gated` is the only gate
+## Workers Builds deploys every push to main; the ruleset guards the merge, `build:gated` guards the deploy
 
-- **Context**: Auto-deploy RunLog przez Cloudflare Workers Builds; GitHub Actions (`ci`, `smoke`) działa równolegle.
-- **Problem**: Workers Builds nie czeka na GitHub Actions, a w prywatnym repo na darmowym koncie GitHub nie wymusza ochrony gałęzi. Commit z zepsutym flow auth, który przechodzi lint i build, trafia na produkcję mimo czerwonego smoke.
-- **Rule**: Każdy push na `main` to deploy na produkcję. Pracuj przez PR-y i merguj dopiero przy zielonym CI. Nowe obowiązkowe kontrole dodawaj do `build:gated` w `package.json`, nie tylko do `ci.yml`. Po deployu uruchom readonly smoke; przy awarii `wrangler rollback` (za zgodą człowieka), potem fix forward.
+- **Context**: Auto-deploy RunLog przez Cloudflare Workers Builds; GitHub Actions (`ci`, `smoke`) działa równolegle. Repo jest publiczne, a ruleset na `main` wymaga PR i zielonych checków `ci` + `smoke`.
+- **Problem**: Workers Builds nie czeka na GitHub Actions — deployuje każdy push na `main`. Ruleset blokuje merge z czerwonym CI, ale nie widzi deployu; `build:gated` widzi deploy, ale nie uruchamia testów wymagających Dockera. (Do 2026-12-02 repo było prywatne bez ochrony gałęzi i `build:gated` było jedyną bramką.)
+- **Rule**: Każdy merge na `main` to deploy na produkcję — pracuj przez PR-y, merguj tylko przy zielonym `ci` + `smoke`. Nowa obowiązkowa kontrola bez Dockera trafia do `build:gated` **i** CI `ci`; z Dockerem (pgTAP, smoke, scenariusz, e2e) — do joba `smoke` (chroni ją ruleset). Po deployu uruchom readonly smoke; przy awarii `wrangler rollback` (za zgodą człowieka), potem fix forward.
 - **Applies to**: plan, implement, impl-review
 
 ## Local full smoke: own port, `.dev.vars` swapped before build, prove the target is local

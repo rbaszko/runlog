@@ -262,24 +262,24 @@ Hook końca tury dodaje czas `astro check` (kilkadziesiąt sekund) tylko w turac
 
 #### Automated
 
-- [x] 2.1 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
-- [x] 2.2 Odmowa bez żądań: brak `BASE_URL`, `smoke.invalid` i `localhost:4321` przy produkcyjnym `.dev.vars` → kod 2, zero linii `PASS`/`FAIL`
-- [x] 2.3 Readonly na produkcji działa: „All smoke steps passed”
-- [x] 2.4 Scenariusz odmawia przy produkcyjnym `.dev.vars` i przy `smoke.invalid` (kod 2)
-- [x] 2.5 Lokalnie z lokalnym Supabase: pełny smoke, scenariusz i `npm run test:e2e` zielone; `.dev.vars` przywrócony i przebudowany
-- [x] 2.6 Celowe zepsucie: bez wywołania bezpiecznika negatywny krok CI failuje; przywrócone
-- [ ] 2.7 CI na PR zielone (`ci`, `smoke` z nowym krokiem negatywnym)
+- [x] 2.1 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check` — 24d6a3f
+- [x] 2.2 Odmowa bez żądań: brak `BASE_URL`, `smoke.invalid` i `localhost:4321` przy produkcyjnym `.dev.vars` → kod 2, zero linii `PASS`/`FAIL` — 24d6a3f
+- [x] 2.3 Readonly na produkcji działa: „All smoke steps passed” — 24d6a3f
+- [x] 2.4 Scenariusz odmawia przy produkcyjnym `.dev.vars` i przy `smoke.invalid` (kod 2) — 24d6a3f
+- [x] 2.5 Lokalnie z lokalnym Supabase: pełny smoke, scenariusz i `npm run test:e2e` zielone; `.dev.vars` przywrócony i przebudowany — 24d6a3f
+- [x] 2.6 Celowe zepsucie: bez wywołania bezpiecznika negatywny krok CI failuje; przywrócone — 24d6a3f
+- [x] 2.7 CI na PR zielone (`ci`, `smoke` z nowym krokiem negatywnym) — 24d6a3f
 
 ### Phase 3: §5 i `lessons.md` zgodne z repo
 
 #### Automated
 
-- [ ] 3.1 Formatowanie dokumentów: `npx prettier --check` na test-plan.md i lessons.md
-- [ ] 3.2 Każda komenda wymieniona w §5 istnieje w `package.json` `scripts` lub `ci.yml`
+- [x] 3.1 Formatowanie dokumentów: `npx prettier --check` na test-plan.md i lessons.md
+- [x] 3.2 Każda komenda wymieniona w §5 istnieje w `package.json` `scripts` lub `ci.yml`
 
 #### Manual
 
-- [ ] 3.3 Przegląd §5 i wpisu lessons.md: każde zdanie zgodne z repo i rulesetem
+- [x] 3.3 Przegląd §5 i wpisu lessons.md: każde zdanie zgodne z repo i rulesetem
 
 ### Phase 4: Hooki agenta przez `/10x-configure-hook` + domknięcie dokumentacji
 
