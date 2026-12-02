@@ -265,14 +265,14 @@ Nie dotyczy (bez zmian schematu i danych).
 
 #### Automated
 
-- [x] 2.1 Bezpiecznik działa: `BASE_URL=https://runlog.rbaszko.workers.dev npm run scenario` kończy się kodem 2 bez żądania
-- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 Bezpiecznik działa: `BASE_URL=https://runlog.rbaszko.workers.dev npm run scenario` kończy się kodem 2 bez żądania — fbf9cf3
+- [x] 2.2 Lint przechodzi: `npm run lint` — fbf9cf3
 
 #### Manual
 
-- [x] 2.3 Scenariusz przechodzi lokalnie wg procedury z lessons.md
-- [x] 2.4 Scenariusz łapie regresję #1 (data przesunięta o 7 dni na `/target-race`); zmiana wycofana
-- [x] 2.5 Scenariusz łapie regresję #2 (offset strony +1 w `listWorkoutsPage`); zmiana wycofana
+- [x] 2.3 Scenariusz przechodzi lokalnie wg procedury z lessons.md — fbf9cf3
+- [x] 2.4 Scenariusz łapie regresję #1 (data przesunięta o 7 dni na `/target-race`); zmiana wycofana — fbf9cf3
+- [x] 2.5 Scenariusz łapie regresję #2 (offset strony +1 w `listWorkoutsPage`); zmiana wycofana — fbf9cf3
 
 ### Phase 3: CI
 
