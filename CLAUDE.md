@@ -16,6 +16,7 @@ This file provides guidance to AI Agent when working with code in this repositor
 - `npm run build` — production build (SSR via `@astrojs/cloudflare`)
 - `npm run preview` — preview production build
 - `npm test` — vitest unit tests (`src/**/*.test.ts`, pure modules in `src/lib/` only); part of `build:gated`
+- `npm run test:hooks` — proof for the Claude Code agent hooks (`.claude/hooks/`, registered in `.claude/settings.json`): per edit lint + UI literals of the edited file, end of turn lint of changed files + `npm test` + `astro check`. Run after changing a hook; not part of `build:gated`.
 - `npm run lint` — ESLint with type-checked rules
 - `npm run lint:fix` — auto-fix lint issues
 - `npm run format` — Prettier (includes prettier-plugin-astro + prettier-plugin-tailwindcss)

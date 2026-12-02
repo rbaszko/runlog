@@ -12,6 +12,7 @@
     "lint:fix": "eslint . --fix",
     "lint:ui": "node scripts/check-ui-literals.mjs",
     "test": "vitest run",
+    "test:hooks": "vitest run -c vitest.hooks.config.ts",
     "test:db": "supabase test db --local",
     "test:e2e": "playwright test",
     "format": "prettier --write .",

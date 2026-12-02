@@ -285,10 +285,10 @@ Hook końca tury dodaje czas `astro check` (kilkadziesiąt sekund) tylko w turac
 
 #### Automated
 
-- [ ] 4.1 Hook po edycji udowodniony próbką JSON (zepsuty plik → sygnał do agenta, czysty → cisza)
-- [ ] 4.2 Hook końca tury udowodniony próbką JSON (błąd typu → blokada, „already continued” → przepuszcza, czysto → przepuszcza)
-- [ ] 4.3 `.claude/settings.json` poprawny JSON z zachowanymi `permissions`
-- [ ] 4.4 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
+- [x] 4.1 Hook po edycji udowodniony próbką JSON (zepsuty plik → sygnał do agenta, czysty → cisza)
+- [x] 4.2 Hook końca tury udowodniony próbką JSON (błąd typu → blokada, „already continued” → przepuszcza, czysto → przepuszcza)
+- [x] 4.3 `.claude/settings.json` poprawny JSON z zachowanymi `permissions`
+- [x] 4.4 Lint, testy i typy przechodzą: `npm run lint && npm test && npx astro check`
 
 #### Manual
 
