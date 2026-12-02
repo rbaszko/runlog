@@ -43,6 +43,9 @@ jobs:
         run: |
           supabase start -x studio,imgproxy,mailpit,edge-runtime,logflare,vector,realtime,storage-api,postgres-meta,supavisor
           supabase status -o env | grep -E '^(API_URL|ANON_KEY)=' > supabase.env
+      # Testy SQL (pgTAP): izolacja danych biegaczy i limity w bazie. Zawsze --local — repo jest powiązane z produkcją.
+      - name: Run database tests (pgTAP) against local Supabase
+        run: supabase test db --local
       - name: Configure secrets for build and preview
         run: |
           source supabase.env
