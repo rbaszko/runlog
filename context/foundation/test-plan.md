@@ -67,7 +67,7 @@ Każdy wiersz to osobna faza, która otwiera własny folder zmiany przez `/10x-n
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ----------- | ------------------------------- |
 | 1   | Ocena: od danych do wyniku       | Udowodnić, że dla danych w bazie biegacz widzi wynik zgodny z PRD, a lista oznacza te same treningi, które liczy ocena | #1, #2, #3        | unit + integration (lokalny Supabase) | complete    | testing-readiness-data-to-score |
 | 2   | Granice dostępu i wejścia        | Udowodnić izolację danych dla każdej tabeli biegacza i odrzucanie złych danych po stronie serwera                      | #6, #7            | integration (RLS, trasy) + unit       | complete    | testing-access-and-input-bounds |
-| 3   | Krytyczne ścieżki w przeglądarce | Jeden–dwa scenariusze e2e: logowanie przez formularz, dodanie treningu i zmiana oceny                                  | #4, #1            | e2e                                   | not started | —                               |
+| 3   | Krytyczne ścieżki w przeglądarce | Jeden–dwa scenariusze e2e: logowanie przez formularz, dodanie treningu i zmiana oceny                                  | #4, #1            | e2e                                   | complete    | testing-browser-critical-paths  |
 | 4   | Bezpieczniki i bramki            | Testy zapisujące nie mogą trafić w produkcję; nowe testy wchodzą do `build:gated` i CI                                 | #5, cross-cutting | guard + hook + CI gates               | not started | —                               |
 
 ## 4. Stack
@@ -135,7 +135,12 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 
 ### 6.4 Adding an e2e test
 
-- TBD — see §3 Phase 3 (wzorzec „logowanie przez formularz → lista treningów”).
+- **Kiedy e2e**: tylko dla granicy przeglądarka ↔ trasa, której nie widzą unit, SQL ani scenariusz HTTP — wyspa React z natywnym POST (nazwy pól = `id`), hydratacja, przekierowania po wysłaniu formularza. Kody `?error=`, `next`, walidacja serwera i wynik z danych w bazie zostają na niższych warstwach.
+- **Jak**: `/10x-e2e <change-id> phase N` (eksploracja przez `playwright-cli`, przegląd pod 5 antywzorców, celowe zepsucie). Stos, port, polecenia i bezpiecznik: `context/foundation/test-stack.md` (`## E2E`). Uruchomienie: `npm run test:e2e`; lokalnie `.dev.vars` na lokalny Supabase przed buildem (lessons.md) — config odmawia startu przy nielokalnym Supabase.
+- **Wzorce** (`tests/e2e/`): `seed.spec.ts` (sesja z `setup`), `signin-wrong-password.spec.ts` i `signin-empty-fields.spec.ts` (niezalogowany: `test.use({ storageState: { cookies: [], origins: [] } })`), `readiness-form.spec.ts` (stan przez API, akcja przez UI). Locatory `getByRole`/`getByLabel` — „Hasło” zawsze z `{ exact: true }` (koliduje z „Pokaż hasło” i „Powtórz hasło”). Przed pierwszym wpisaniem do formularza tworzącego dane: `waitForHydration` (`tests/e2e/hydration.ts`), bez ponawiania.
+- **Dane**: test zapisujący zakłada własne konto (unikalny e-mail), seed przez `page.request` (te same ciasteczka co przeglądarka) z nagłówkiem `Origin` = `baseURL` (Astro `checkOrigin`), sprzątanie w `afterEach` przez `/api/account/delete` z asercją — działa też po czerwonym przebiegu. Daty względem „dziś” Warsaw, kalendarzowo.
+- **Wyrocznia**: teksty z list dozwolonych (kontrakt UI) albo wynik wyliczony ręcznie z PRD + F1, wpisany w komentarzu testu.
+- **Dowód, że test chroni**: zmień `id` pola formularza, usuń `client:load` albo komponent błędu, uruchom na zimnym serwerze (port wolny) — test ma paść na swojej asercji, nie na przekroczeniu czasu; przywróć i sprawdź brak pozostałości w `auth.users`.
 
 ### 6.5 Running write tests safely
 
@@ -147,6 +152,7 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 
 - **Faza 1 (2026-12-02)**: ryzyko #3 było w większości pokryte już wcześniej (24 przypadki); dołożono tylko granice kategorii przez całą regułę, niecałkowite tygodnie i próg regularności. Lista i ocena dzielą jedną funkcję okna (`isCountedTowardScore`) — scenariusz to utrwala. Przy lokalnym uruchamianiu `TaskStop`/zamknięcie `npm` nie zabija procesu preview — sprawdź port i zatrzymaj PID z `.astro/preview.json`, inaczej testujesz stary build.
 - **Faza 2 (2026-12-02)**: odbijanie `?error=` / `?notice=` / `next` było już dobrze pokryte — realne luki to granice pól (54 nowe przypadki unit) i izolacja w samej bazie (pgTAP, 42 asercje). Pierwsza próba mutacji z planu („usuń politykę select”) nie była wyciekiem i słusznie nie czerwieniła testów — mutacje RLS muszą poszerzać dostęp. Baza świadomie nie ma `check` dla dat (trening z przyszłości, bieg z przeszłości) — to dotyczy tylko własnych danych biegacza.
+- **Faza 3 (2026-12-02)**: lokalnie rejestracja od razu zakłada sesję (bez potwierdzania e-maila), więc setup czyści ciasteczka przed logowaniem przez formularz. Bez `client:load` formularz logowania nadal działa natywnym POST — brak hydratacji wykrywa tylko test walidacji klienta. `playwright-cli open` otwiera nową sesję bez ciasteczek; w obrębie sesji nawiguj `goto`. Astro 7 preview przy agencie AI ucieka do demona — `ASTRO_PREVIEW_BACKGROUND=1` trzyma go na pierwszym planie. W CI Astro 7 pozwala na jeden `astro preview` naraz w projekcie (niezależnie od portu) — przed e2e job `smoke` zatrzymuje preview ze smoke (`npx astro preview stop`); lokalnie przed `npm run test:e2e` nie może działać żaden inny preview tego projektu.
 
 ## 7. What We Deliberately Don't Test
 
