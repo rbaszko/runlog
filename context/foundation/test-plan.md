@@ -65,7 +65,7 @@ Każdy wiersz to osobna faza, która otwiera własny folder zmiany przez `/10x-n
 
 | #   | Phase name                       | Goal (one line)                                                                                                        | Risks covered     | Test types                            | Status      | Change folder                   |
 | --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ----------- | ------------------------------- |
-| 1   | Ocena: od danych do wyniku       | Udowodnić, że dla danych w bazie biegacz widzi wynik zgodny z PRD, a lista oznacza te same treningi, które liczy ocena | #1, #2, #3        | unit + integration (lokalny Supabase) | planned     | testing-readiness-data-to-score |
+| 1   | Ocena: od danych do wyniku       | Udowodnić, że dla danych w bazie biegacz widzi wynik zgodny z PRD, a lista oznacza te same treningi, które liczy ocena | #1, #2, #3        | unit + integration (lokalny Supabase) | complete    | testing-readiness-data-to-score |
 | 2   | Granice dostępu i wejścia        | Udowodnić izolację danych dla każdej tabeli biegacza i odrzucanie złych danych po stronie serwera                      | #6, #7            | integration (RLS, trasy) + unit       | not started | —                               |
 | 3   | Krytyczne ścieżki w przeglądarce | Jeden–dwa scenariusze e2e: logowanie przez formularz, dodanie treningu i zmiana oceny                                  | #4, #1            | e2e                                   | not started | —                               |
 | 4   | Bezpieczniki i bramki            | Testy zapisujące nie mogą trafić w produkcję; nowe testy wchodzą do `build:gated` i CI                                 | #5, cross-cutting | guard + hook + CI gates               | not started | —                               |
@@ -112,11 +112,18 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 - **Location**: obok modułu w `src/lib/`, nazwa `<moduł>.test.ts` (tylko czyste moduły, bez Supabase).
 - **Reference test**: `src/lib/readiness.test.ts` (przykład referencyjny z PRD = 85).
 - **Run locally**: `npm test`.
-- Wzorzec dla granic reguły (wartości z tabel PRD, nie z kodu): TBD — see §3 Phase 1.
+- **Granice reguły oceny**: oczekiwany wynik wylicz ręcznie z tabel PRD (Business Logic → Parametry reguły) i decyzji F1 (punkty składowych zaokrąglane do 0,01 przed sumą, `context/archive/2026-11-25-readiness-score/reviews/impl-review.md`), a wyliczenie wpisz w komentarz testu. Nigdy nie licz oczekiwanej wartości przez `computeReadiness` ani przepisany z niej wzór. Archiwalne „zaokrąglenie tylko końcowe” (`readiness-score/plan.md`) jest nieaktualne.
+- **Dane z kontrolowanymi składowymi**: bieg płaski (przewyższenie 25 pkt), data ≥ 12 tygodni od dziś (poziom 50%), po jednym treningu w 4 tygodniach (regularność 0 pkt) — zostają tylko najdłuższy trening i objętość. Wzorzec: `describe("computeReadiness — wynik na granicy kategorii")` w `src/lib/readiness.test.ts`.
+- **Dowód, że test chroni**: przed commitem zepsuj chronione zachowanie w `src/lib/readiness.ts` (np. usuń zaokrąglenie składowych), uruchom `npx vitest run src/lib/readiness.test.ts`, potwierdź czerwony wynik, przywróć `git checkout -- src/lib/readiness.ts`.
 
 ### 6.2 Adding an integration test (dane → ocena, lokalny Supabase)
 
-- TBD — see §3 Phase 1 (wzorzec „dane biegacza w bazie → wynik na stronie zgodny z ręcznym wyliczeniem z PRD”).
+- **Warstwa**: scenariusz HTTP na zbudowanej aplikacji (`npm run preview`) z lokalnym Supabase — bez Vitest i bez klienta Supabase w testach. Reference: `scripts/readiness-scenario.mjs` (`npm run scenario`), wzorzec techniczny jak `scripts/smoke.mjs` (cookie jar na biegacza, `redirect: "manual"`, `Origin`, formularz urlencoded).
+- **Dane**: zapisuj przez trasy aplikacji (`/api/workouts`, `/api/target-race`), daty licz względem „dziś” Europe/Warsaw, żeby wynik nie zależał od dnia uruchomienia. Unikalne e-maile na uruchomienie; bez sprzątania (lokalny Supabase jest efemeryczny).
+- **Wyrocznia**: niezależna od kodu — przykład referencyjny PRD (85, „Gotowy”) albo ręczne wyliczenie. Asercje na HTML: wynik z karty oceny, id z linków `/workouts/<id>/edit` (na stronach 2+ z `?page=N`), oznaczenie „Liczy się do oceny” / `sr-only` „Nie liczy się do oceny”.
+- **Bezpiecznik**: pierwsza instrukcja skryptu odrzuca `BASE_URL` spoza `localhost` / `127.0.0.1` / `[::1]` (kod 2, zero żądań).
+- **Lokalnie**: procedura z `context/foundation/lessons.md` („Local full smoke…”): `.dev.vars` na lokalny Supabase przed buildem, preview na własnym wolnym porcie, zatrzymanie własnego procesu po PID z `.astro/preview.json`. **CI**: job `smoke`, w tym samym kroku co start preview.
+- **Dowód, że test chroni**: zepsuj kod aplikacji, przebuduj, uruchom scenariusz — ma być czerwony; przywróć i przebuduj.
 
 ### 6.3 Adding a test for a new per-runner table or API route
 
@@ -132,7 +139,7 @@ Jak dodawać nowe testy w tym projekcie. Każda podsekcja wypełnia się po wdro
 
 ### 6.6 Per-rollout-phase notes
 
-(Uzupełniane po zakończeniu każdej fazy.)
+- **Faza 1 (2026-12-02)**: ryzyko #3 było w większości pokryte już wcześniej (24 przypadki); dołożono tylko granice kategorii przez całą regułę, niecałkowite tygodnie i próg regularności. Lista i ocena dzielą jedną funkcję okna (`isCountedTowardScore`) — scenariusz to utrwala. Przy lokalnym uruchamianiu `TaskStop`/zamknięcie `npm` nie zabija procesu preview — sprawdź port i zatrzymaj PID z `.astro/preview.json`, inaczej testujesz stary build.
 
 ## 7. What We Deliberately Don't Test
 
