@@ -1,10 +1,10 @@
 ---
 change_id: testing-readiness-data-to-score
 title: Testy oceny gotowości od danych w bazie do wyniku (faza 1 planu testów)
-status: impl_reviewed
+status: archived
 created: 2026-12-02
 updated: 2026-12-02
-archived_at: null
+archived_at: 2026-12-02T14:35:26Z
 ---
 
 ## Notes
