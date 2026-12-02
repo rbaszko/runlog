@@ -44,7 +44,7 @@
   --warning-foreground: oklch(0.414 0.112 45.904);
 }
 
-/* Wartości motywu RunLog (ciemny, fioletowy); źródło: context/archive/2026-11-24-ui-workouts-new/tokens.md, --success: context/archive/2026-11-24-ui-workouts-list/tokens.md, --warning: context/changes/readiness-score/tokens.md */
+/* Wartości motywu RunLog (ciemny, fioletowy); źródło: context/archive/2026-11-24-ui-workouts-new/tokens.md, --success: context/archive/2026-11-24-ui-workouts-list/tokens.md, --warning: context/archive/2026-11-25-readiness-score/tokens.md */
 .dark {
   --background: oklch(0.166 0.026 269.371);
   --background-raised: oklch(0.201 0.041 269.806);
