@@ -285,12 +285,12 @@ Nie dotyczy.
 
 #### Automated
 
-- [x] 3.1 E2E przechodzą lokalnie: `npm run test:e2e`
-- [x] 3.2 Lint przechodzi: `npm run lint`
+- [x] 3.1 E2E przechodzą lokalnie: `npm run test:e2e` — 863a9f6
+- [x] 3.2 Lint przechodzi: `npm run lint` — 863a9f6
 
 #### Manual
 
-- [x] 3.3 Test łapie zmianę `id` pola dystansu w `WorkoutForm`; zmiana wycofana
+- [x] 3.3 Test łapie zmianę `id` pola dystansu w `WorkoutForm`; zmiana wycofana — 863a9f6
 
 ### Phase 4: CI
 

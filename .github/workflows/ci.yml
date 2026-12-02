@@ -59,5 +59,19 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4321/ && break; sleep 1; done
           BASE_URL=http://localhost:4321 npm run smoke
           BASE_URL=http://localhost:4321 npm run scenario
+      # E2E (Playwright): własny build + preview na porcie 4399 (webServer w playwright.config.ts), lokalny Supabase
+      # z .dev.vars przygotowanego wyżej; config odmawia startu, gdy .dev.vars nie wskazuje lokalnego Supabase.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run E2E tests (Playwright) against local Supabase
+        run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
       - if: always()
         run: supabase stop --no-backup
