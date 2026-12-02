@@ -61,6 +61,10 @@ jobs:
           BASE_URL=http://localhost:4321 npm run scenario
       # E2E (Playwright): własny build + preview na porcie 4399 (webServer w playwright.config.ts), lokalny Supabase
       # z .dev.vars przygotowanego wyżej; config odmawia startu, gdy .dev.vars nie wskazuje lokalnego Supabase.
+      # Astro 7 pozwala na jeden `astro preview` naraz w projekcie (niezależnie od portu) — zatrzymujemy preview
+      # ze smoke (4321), żeby webServer Playwrighta mógł uruchomić własny na 4399.
+      - name: Stop smoke preview before E2E
+        run: npx astro preview stop
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run E2E tests (Playwright) against local Supabase

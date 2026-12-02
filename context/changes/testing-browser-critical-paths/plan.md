@@ -307,8 +307,8 @@ Nie dotyczy.
 
 #### Automated
 
-- [x] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md`
+- [x] 5.1 Format dokumentu poprawny: `npx prettier --check context/foundation/test-plan.md` — c97a119
 
 #### Manual
 
-- [x] 5.2 §6.4 bez „TBD”, opis wskazuje istniejące pliki
+- [x] 5.2 §6.4 bez „TBD”, opis wskazuje istniejące pliki — c97a119
