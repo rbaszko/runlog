@@ -254,25 +254,25 @@ Nie dotyczy (bez zmian schematu i danych).
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [x] 1.2 Lint przechodzi: `npm run lint`
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test` — 25194c0
+- [x] 1.2 Lint przechodzi: `npm run lint` — 25194c0
 
 #### Manual
 
-- [x] 1.3 Test F1 łapie regresję (usunięcie zaokrąglenia punktów → 28,58 km daje 79, test pada); zmiana wycofana
+- [x] 1.3 Test F1 łapie regresję (usunięcie zaokrąglenia punktów → 28,58 km daje 79, test pada); zmiana wycofana — 25194c0
 
 ### Phase 2: Scenariusz HTTP
 
 #### Automated
 
-- [ ] 2.1 Bezpiecznik działa: `BASE_URL=https://runlog.rbaszko.workers.dev npm run scenario` kończy się kodem 2 bez żądania
-- [ ] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 Bezpiecznik działa: `BASE_URL=https://runlog.rbaszko.workers.dev npm run scenario` kończy się kodem 2 bez żądania
+- [x] 2.2 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 2.3 Scenariusz przechodzi lokalnie wg procedury z lessons.md
-- [ ] 2.4 Scenariusz łapie regresję #1 (data przesunięta o 7 dni na `/target-race`); zmiana wycofana
-- [ ] 2.5 Scenariusz łapie regresję #2 (offset strony +1 w `listWorkoutsPage`); zmiana wycofana
+- [x] 2.3 Scenariusz przechodzi lokalnie wg procedury z lessons.md
+- [x] 2.4 Scenariusz łapie regresję #1 (data przesunięta o 7 dni na `/target-race`); zmiana wycofana
+- [x] 2.5 Scenariusz łapie regresję #2 (offset strony +1 w `listWorkoutsPage`); zmiana wycofana
 
 ### Phase 3: CI
 
