@@ -1,6 +1,6 @@
 // Reguła oceny gotowości (S-03). Źródło: context/foundation/prd.md → Business Logic → Parametry reguły.
 // Czysta funkcja bez Supabase: te same treningi, bieg i dzień zawsze dają ten sam wynik.
-// Decyzje doprecyzowujące PRD: context/changes/readiness-score/plan.md → „Decyzje”.
+// Decyzje doprecyzowujące PRD: context/archive/2026-11-25-readiness-score/plan.md → „Decyzje”.
 
 import { daysBetween, SCORING_WEEKS, scoringWeekIndex } from "@/lib/dates";
 import type {
