@@ -223,6 +223,8 @@ Uzupełnić §6.4 i §6.6 `context/foundation/test-plan.md`.
 
 ---
 
+**Nota po implementacji (impl-review F4)**: testy leżą w `tests/e2e/` (domyślny katalog `/10x-e2e-setup`), a nie `e2e/`; faza 2 to dwa pliki (`signin-wrong-password.spec.ts`, `signin-empty-fields.spec.ts` — reguła „jeden test na plik” z `/10x-e2e`) zamiast `signin.spec.ts`; faza 3 to `readiness-form.spec.ts`. Test złego hasła zakłada własne konto (izolacja) zamiast konta z setupu. Krok CI `npx astro preview stop` dodany po błędzie w CI (jeden preview Astro naraz). `reuseExistingServer` ustawione na `false` po impl-review F2, zgodnie z planem.
+
 ## Testing Strategy
 
 ### Unit Tests:
