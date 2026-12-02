@@ -274,12 +274,12 @@ Hook końca tury dodaje czas `astro check` (kilkadziesiąt sekund) tylko w turac
 
 #### Automated
 
-- [x] 3.1 Formatowanie dokumentów: `npx prettier --check` na test-plan.md i lessons.md
-- [x] 3.2 Każda komenda wymieniona w §5 istnieje w `package.json` `scripts` lub `ci.yml`
+- [x] 3.1 Formatowanie dokumentów: `npx prettier --check` na test-plan.md i lessons.md — 6e5f83b
+- [x] 3.2 Każda komenda wymieniona w §5 istnieje w `package.json` `scripts` lub `ci.yml` — 6e5f83b
 
 #### Manual
 
-- [x] 3.3 Przegląd §5 i wpisu lessons.md: każde zdanie zgodne z repo i rulesetem
+- [x] 3.3 Przegląd §5 i wpisu lessons.md: każde zdanie zgodne z repo i rulesetem — 6e5f83b
 
 ### Phase 4: Hooki agenta przez `/10x-configure-hook` + domknięcie dokumentacji
 
