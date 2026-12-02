@@ -63,12 +63,12 @@ High-impact × low-likelihood (np. awaria Supabase lub Cloudflare) należy do mo
 
 Każdy wiersz to osobna faza, która otwiera własny folder zmiany przez `/10x-new`. Status przechodzi od lewej do prawej przez wartości poniżej; orkiestrator aktualizuje go, gdy artefakty pojawiają się na dysku.
 
-| #   | Phase name                       | Goal (one line)                                                                                                        | Risks covered     | Test types                            | Status        | Change folder                   |
-| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ------------- | ------------------------------- |
-| 1   | Ocena: od danych do wyniku       | Udowodnić, że dla danych w bazie biegacz widzi wynik zgodny z PRD, a lista oznacza te same treningi, które liczy ocena | #1, #2, #3        | unit + integration (lokalny Supabase) | change opened | testing-readiness-data-to-score |
-| 2   | Granice dostępu i wejścia        | Udowodnić izolację danych dla każdej tabeli biegacza i odrzucanie złych danych po stronie serwera                      | #6, #7            | integration (RLS, trasy) + unit       | not started   | —                               |
-| 3   | Krytyczne ścieżki w przeglądarce | Jeden–dwa scenariusze e2e: logowanie przez formularz, dodanie treningu i zmiana oceny                                  | #4, #1            | e2e                                   | not started   | —                               |
-| 4   | Bezpieczniki i bramki            | Testy zapisujące nie mogą trafić w produkcję; nowe testy wchodzą do `build:gated` i CI                                 | #5, cross-cutting | guard + hook + CI gates               | not started   | —                               |
+| #   | Phase name                       | Goal (one line)                                                                                                        | Risks covered     | Test types                            | Status      | Change folder                   |
+| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------- | ----------- | ------------------------------- |
+| 1   | Ocena: od danych do wyniku       | Udowodnić, że dla danych w bazie biegacz widzi wynik zgodny z PRD, a lista oznacza te same treningi, które liczy ocena | #1, #2, #3        | unit + integration (lokalny Supabase) | planned     | testing-readiness-data-to-score |
+| 2   | Granice dostępu i wejścia        | Udowodnić izolację danych dla każdej tabeli biegacza i odrzucanie złych danych po stronie serwera                      | #6, #7            | integration (RLS, trasy) + unit       | not started | —                               |
+| 3   | Krytyczne ścieżki w przeglądarce | Jeden–dwa scenariusze e2e: logowanie przez formularz, dodanie treningu i zmiana oceny                                  | #4, #1            | e2e                                   | not started | —                               |
+| 4   | Bezpieczniki i bramki            | Testy zapisujące nie mogą trafić w produkcję; nowe testy wchodzą do `build:gated` i CI                                 | #5, cross-cutting | guard + hook + CI gates               | not started | —                               |
 
 ## 4. Stack
 

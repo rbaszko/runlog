@@ -227,6 +227,62 @@ describe("computeReadiness — punkty i uzasadnienie", () => {
   });
 });
 
+describe("computeReadiness — wynik na granicy kategorii", () => {
+  // Wyrocznia: ręczne wyliczenie z PRD (Business Logic → Parametry reguły) i decyzji F1
+  // (context/archive/2026-11-25-readiness-score/reviews/impl-review.md: punkty składowych zaokrąglane do 0,01 przed sumą).
+  // Bieg płaski 100 km za 100 dni (≥ 12 tyg. → oczekiwany poziom 50%): progi — najdłuższy 100 × 50% × 50% = 25 km,
+  // objętość 100 × 70% × 50% = 35 km/tydz.; przewyższenie płaskie = 25 pkt. 4 tygodnie po 1 treningu d km:
+  // najdłuższy = 30 × min(1, d/25), objętość (średnia 4 tygodni = d) = 30 × min(1, d/35), regularność 0/12 tyg. = 0 pkt.
+  const flatFarRace = race({ distanceKm: 100, elevationGainM: 0, raceDate: addDays(TODAY, 100) });
+
+  it.each([
+    // d, najdłuższy, objętość, suma → wynik, kategoria
+    [11.9, "14,28 + 10,20 + 25 = 49,48", 49, "Niegotowy"],
+    [11.91, "14,29 + 10,21 + 25 = 49,50", 50, "W trakcie przygotowań"],
+    [28.57, "30 + 24,49 + 25 = 79,49", 79, "W trakcie przygotowań"],
+    // F1: bez zaokrąglenia składowych suma to 30 + 24,497… + 25 = 79,497 → 79; z zaokrągleniem 24,50 → 79,50 → 80.
+    [28.58, "30 + 24,50 + 25 = 79,50", 80, "Gotowy"],
+  ])("4 tygodnie po %s km (%s) → %d pkt, %s", (distanceKm, _sum, score, category) => {
+    const workouts = [0, 1, 2, 3].map((week) => inWeek(week, 0, distanceKm));
+    const result = scored(computeReadiness(workouts, flatFarRace, TODAY));
+    expect(result.score).toBe(score);
+    expect(result.category).toBe(category);
+  });
+});
+
+describe("computeReadiness — niecałkowita liczba tygodni do startu", () => {
+  it("83 dni do startu: poziom 0,5 + (12 − 83/7)/10 × 0,5 ≈ 50,71%, próg najdłuższego treningu 25,36 km", () => {
+    // Wyrocznia: PRD — poziom rośnie liniowo od 50% (12 tyg.) do 100% (2 tyg.); tygodnie = dni / 7 bez zaokrąglenia.
+    // 83/7 = 11,857 tyg. → 0,5 + 0,142857/10 × 0,5 = 0,507143; próg = 100 km × 50% × 0,507143 = 25,357 → 25,36.
+    const workouts = [0, 1, 2, 3].map((week) => inWeek(week, 0, 10));
+    const result = scored(computeReadiness(workouts, race({ raceDate: addDays(TODAY, 83) }), TODAY));
+    expect(result.expectedLevel).toBeCloseTo(0.507143, 5);
+    expect(result.components.find((c) => c.key === "longestRun")?.threshold).toBe(25.36);
+  });
+});
+
+describe("computeReadiness — regularność na progu 75%", () => {
+  // Wyrocznia: PRD — 100% składowej, gdy ≥ 75% tygodni okna (9 z 12) ma co najmniej 3 treningi; próg bez skalowania.
+  const threePerWeek = (weeks: number[]) => weeks.flatMap((week) => [0, 1, 2].map((day) => inWeek(week, day, 10)));
+
+  it("9 z 12 tygodni z 3 treningami → 75%, pełne 15 pkt i mocna strona", () => {
+    const result = scored(computeReadiness(threePerWeek([0, 1, 2, 3, 4, 5, 6, 7, 8]), race(), TODAY));
+    const regularity = result.components.find((c) => c.key === "regularity");
+    expect(regularity?.actual).toBe(75);
+    expect(regularity?.points).toBe(15);
+    expect(result.strengths).toContain("regularity");
+  });
+
+  it("8 z 12 tygodni z 3 treningami (+1 trening w 9. tygodniu) → 66,67%, brak", () => {
+    const workouts = [...threePerWeek([0, 1, 2, 3, 4, 5, 6, 7]), inWeek(8, 0, 10)];
+    const result = scored(computeReadiness(workouts, race(), TODAY));
+    const regularity = result.components.find((c) => c.key === "regularity");
+    expect(regularity?.actual).toBeCloseTo(66.67, 2);
+    expect(regularity?.points).toBeLessThan(15);
+    expect(result.gaps).toContain("regularity");
+  });
+});
+
 describe("expectedLevel", () => {
   it.each([
     [20, 0.5],
