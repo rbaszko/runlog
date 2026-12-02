@@ -292,5 +292,5 @@ Hook końca tury dodaje czas `astro check` (kilkadziesiąt sekund) tylko w turac
 
 #### Manual
 
-- [ ] 4.5 W nowej sesji agent sam poprawia celowy błąd zgłoszony przez hook
-- [ ] 4.6 §5/§6.5/§6.6 przeczytane i zgodne z repo
+- [x] 4.5 W nowej sesji agent sam poprawia celowy błąd zgłoszony przez hook — ręcznie potwierdzone 2026-12-02
+- [x] 4.6 §5/§6.5/§6.6 przeczytane i zgodne z repo — ręcznie potwierdzone 2026-12-02
