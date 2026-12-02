@@ -274,23 +274,23 @@ Nie dotyczy.
 
 #### Automated
 
-- [x] 2.1 E2E przechodzą lokalnie: `npm run test:e2e`
-- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.1 E2E przechodzą lokalnie: `npm run test:e2e` — 97ad33d
+- [x] 2.2 Lint przechodzi: `npm run lint` — 97ad33d
 
 #### Manual
 
-- [x] 2.3 Test pustych pól łapie usunięcie `client:load` z `SignInForm`; zmiana wycofana
+- [x] 2.3 Test pustych pól łapie usunięcie `client:load` z `SignInForm`; zmiana wycofana — 97ad33d
 
 ### Phase 3: Ryzyko #1 — formularz treningu zmienia ocenę
 
 #### Automated
 
-- [ ] 3.1 E2E przechodzą lokalnie: `npm run test:e2e`
-- [ ] 3.2 Lint przechodzi: `npm run lint`
+- [x] 3.1 E2E przechodzą lokalnie: `npm run test:e2e`
+- [x] 3.2 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 3.3 Test łapie zmianę `id` pola dystansu w `WorkoutForm`; zmiana wycofana
+- [x] 3.3 Test łapie zmianę `id` pola dystansu w `WorkoutForm`; zmiana wycofana
 
 ### Phase 4: CI
 
