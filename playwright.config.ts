@@ -1,34 +1,18 @@
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+import { checkWriteTarget } from "./src/lib/local-target";
 
 // E2E na zbudowanej aplikacji (Astro + Cloudflare workerd) z LOKALNYM Supabase.
-// Testy zakładają konta i zapisują dane, więc przed startem sprawdzamy, dokąd trafią zapisy:
-// preview czyta .dev.vars (build kopiuje go do dist/server/.dev.vars) — musi wskazywać lokalny Supabase.
+// Testy zakładają konta i zapisują dane, więc przed startem sprawdzamy, dokąd trafią zapisy — ta sama reguła co
+// smoke i scenariusz (src/lib/local-target.ts). Sprawdzamy tylko .dev.vars w repo: webServer niżej sam robi build,
+// który kopiuje go do dist/server/.dev.vars, więc dist/ sprzed startu jest nieaktualny.
 // Lokalnie: procedura „Local full smoke…” z context/foundation/lessons.md (.dev.vars podmieniony PRZED buildem).
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return "";
-  }
-}
-
-if (!existsSync(".dev.vars")) {
-  throw new Error("E2E: brak .dev.vars — ustaw lokalny Supabase (context/foundation/lessons.md, „Local full smoke…”).");
-}
-// Runtime (dotenv/wrangler) bierze OSTATNIE wystąpienie klucza — przy kilku wpisach nie zgadujemy, który zadziała.
-const supabaseUrls = [...readFileSync(".dev.vars", "utf8").matchAll(/^\s*SUPABASE_URL\s*=\s*["']?([^"'\s#]+)/gm)].map(
-  (match) => match[1],
-);
-if (supabaseUrls.length > 1) {
-  throw new Error(`E2E: SUPABASE_URL występuje w .dev.vars ${supabaseUrls.length} razy — zostaw jeden, lokalny wpis.`);
-}
-const supabaseUrl = supabaseUrls[0] ?? "";
-if (!LOCAL_HOSTS.has(hostOf(supabaseUrl))) {
+const verdict = checkWriteTarget({
+  devVarsFiles: [{ label: ".dev.vars", content: existsSync(".dev.vars") ? readFileSync(".dev.vars", "utf8") : null }],
+});
+if (!verdict.ok) {
   throw new Error(
-    `E2E: .dev.vars wskazuje Supabase "${hostOf(supabaseUrl) || "(nieczytelny)"}", nie lokalny — testy zapisałyby dane poza lokalną bazą.`,
+    `E2E: ${verdict.reasons.join(" ")} Testy zapisałyby dane poza lokalną bazą — ustaw lokalny Supabase (context/foundation/lessons.md, „Local full smoke…”).`,
   );
 }
 

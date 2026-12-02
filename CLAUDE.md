@@ -16,10 +16,11 @@ This file provides guidance to AI Agent when working with code in this repositor
 - `npm run build` — production build (SSR via `@astrojs/cloudflare`)
 - `npm run preview` — preview production build
 - `npm test` — vitest unit tests (`src/**/*.test.ts`, pure modules in `src/lib/` only); part of `build:gated`
+- `npm run test:hooks` — proof for the Claude Code agent hooks (`.claude/hooks/`, registered in `.claude/settings.json`): per edit lint + UI literals of the edited file, end of turn lint of changed files + `npm test` + `astro check`. Run after changing a hook; not part of `build:gated`.
 - `npm run lint` — ESLint with type-checked rules
 - `npm run lint:fix` — auto-fix lint issues
 - `npm run format` — Prettier (includes prettier-plugin-astro + prettier-plugin-tailwindcss)
-- `npm run smoke` — dependency-free auth-flow smoke test (`scripts/smoke.mjs`) against a running server, `BASE_URL` env (default `http://localhost:4321`). Run after dependency upgrades; CI runs it against the production preview with a local Supabase.
+- `npm run smoke` — dependency-free auth-flow smoke test (`scripts/smoke.mjs`) against a running server. `BASE_URL` is required (no default, exit 2 without it); the default `SMOKE_MODE=full` writes data and refuses (exit 2, before any request) a non-local `BASE_URL` or a non-local Supabase in `.dev.vars` (`src/lib/local-target.ts`). Against production only `SMOKE_MODE=readonly`. Run after dependency upgrades; CI runs it against the production preview with a local Supabase.
 
 Pre-commit hooks: husky + lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` and `prettier --write` on `*.{json,css,md}`.
 

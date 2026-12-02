@@ -5,48 +5,33 @@
 // przed buildem, preview na własnym wolnym porcie), potem: BASE_URL=http://localhost:<port> npm run scenario
 
 import { readFileSync } from "node:fs";
+import { checkWriteTarget } from "../src/lib/local-target.ts";
 
 // Bezpiecznik: przed jakimkolwiek żądaniem. Pełny smoke na produkcji zużył limit maili i założył śmieciowe konta
-// (context/foundation/lessons.md); ten scenariusz zapisuje jeszcze więcej danych.
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
-
-function refuse(...lines) {
-  for (const line of lines) console.error(line);
-  console.error("This scenario writes accounts and workouts; run it only against a local preview with local Supabase.");
-  process.exit(2);
-}
-
-function hostOf(url) {
+// (context/foundation/lessons.md); ten scenariusz zapisuje jeszcze więcej danych. Ta sama reguła co smoke i E2E
+// (src/lib/local-target.ts): jawny lokalny BASE_URL (bez domyślnego — localhost:4321 to zwykle serwer dev człowieka)
+// i każdy istniejący .dev.vars, który serwer może czytać (repo, dist/server), z jednym lokalnym SUPABASE_URL.
+function readOptional(relativePath) {
   try {
-    return new URL(url).hostname;
+    return readFileSync(new URL(relativePath, import.meta.url), "utf8");
   } catch {
-    return "";
+    return null;
   }
 }
 
-// 1. Cel aplikacji: jawny i lokalny. Bez wartości domyślnej — localhost:4321 to zwykle serwer dev człowieka.
-const BASE_URL = process.env.BASE_URL;
-if (!BASE_URL) refuse("Refusing to run: BASE_URL is required (e.g. BASE_URL=http://localhost:4399).");
-if (!LOCAL_HOSTS.has(hostOf(BASE_URL))) {
-  refuse(`Refusing to run: BASE_URL "${BASE_URL}" is not local (allowed hosts: ${[...LOCAL_HOSTS].join(", ")}).`);
-}
-
-// 2. Cel Supabase: lokalny serwer czyta .dev.vars z katalogu repo. Gdy plik istnieje i wskazuje Supabase spoza
-// localhost (np. produkcyjny projekt człowieka), zapisy trafiłyby na produkcję mimo lokalnego BASE_URL.
-let devVars;
-try {
-  devVars = readFileSync(new URL("../.dev.vars", import.meta.url), "utf8");
-} catch {
-  devVars = null; // brak pliku: np. CI przed konfiguracją albo inne środowisko — nie ma czego sprawdzać
-}
-if (devVars !== null) {
-  const supabaseUrl = /^\s*SUPABASE_URL\s*=\s*["']?([^"'\s#]+)/m.exec(devVars)?.[1] ?? "";
-  if (!LOCAL_HOSTS.has(hostOf(supabaseUrl))) {
-    refuse(
-      `Refusing to run: .dev.vars points SUPABASE_URL at "${hostOf(supabaseUrl) || "(unreadable)"}", not a local Supabase.`,
-      "Swap .dev.vars to local Supabase before building (context/foundation/lessons.md).",
-    );
-  }
+const BASE_URL = process.env.BASE_URL ?? "";
+const verdict = checkWriteTarget({
+  baseUrl: BASE_URL,
+  devVarsFiles: [
+    { label: ".dev.vars", content: readOptional("../.dev.vars") },
+    { label: "dist/server/.dev.vars", content: readOptional("../dist/server/.dev.vars") },
+  ],
+});
+if (!verdict.ok) {
+  for (const reason of verdict.reasons) console.error(`Refusing to run: ${reason}`);
+  console.error("This scenario writes accounts and workouts; run it only against a local preview with local Supabase.");
+  console.error("Swap .dev.vars to local Supabase before building (context/foundation/lessons.md).");
+  process.exit(2);
 }
 
 const runId = Date.now();
